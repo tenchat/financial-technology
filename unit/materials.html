@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>模拟卷与打印资料中心 · 金融科技</title>
+  <style>
+    :root {
+      --theme: #0066cc;
+      --theme-dark: #004999;
+      --theme-light: #edf5ff;
+      --theme-soft: #f5f9ff;
+      --red: #c9182b;
+      --red-light: #fff1f2;
+      --gold: #a85500;
+      --gold-light: #fff7eb;
+      --green: #16794c;
+      --green-light: #edfbf4;
+      --purple: #6d28d9;
+      --purple-light: #f5f0ff;
+      --teal: #0f766e;
+      --teal-light: #f0fdfa;
+      --paper: #f5f5f7;
+      --surface: rgba(255, 255, 255, 0.86);
+      --ink: #1d1d1f;
+      --ink-muted: #515154;
+      --ink-subtle: #6e6e73;
+      --border: rgba(0, 0, 0, 0.08);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.03), 0 0 1px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background:
+        radial-gradient(60% 420px at 15% 0%, rgba(0, 102, 204, 0.06), transparent 65%),
+        radial-gradient(50% 360px at 85% 4%, rgba(90, 200, 250, 0.07), transparent 65%),
+        var(--paper);
+      line-height: 1.68;
+      padding: 32px 24px 64px;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    .hero { margin-bottom: 22px; }
+    .kicker-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+      background: rgba(0, 102, 204, 0.1); color: var(--theme);
+    }
+    .pill.red { background: rgba(201, 24, 43, 0.1); color: var(--red); }
+    .hero h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 8px;
+    }
+    .hero p { color: var(--ink-muted); font-size: 0.95rem; max-width: 820px; }
+
+    .seg-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px;
+      border-radius: 16px; background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+      backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+      margin-bottom: 22px;
+    }
+    .seg-btn {
+      border: none; background: transparent; color: var(--ink-muted);
+      padding: 8px 15px; border-radius: 10px; font-size: 0.86rem; font-weight: 600;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .seg-btn:hover { background: rgba(0, 102, 204, 0.06); color: var(--theme); }
+    .seg-btn.active {
+      background: var(--theme); color: #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 102, 204, 0.25);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .doc-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(0, 102, 204, 0.28);
+    }
+    .doc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .badge {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: var(--theme-light); color: var(--theme);
+    }
+    .badge.exam { background: var(--red-light); color: var(--red); }
+    .badge.ans { background: var(--green-light); color: var(--green); }
+    .badge.plan { background: var(--gold-light); color: var(--gold); }
+    .badge.card { background: var(--purple-light); color: var(--purple); }
+    .badge.slide { background: var(--teal-light); color: var(--teal); }
+    .doc-num { font-size: 0.75rem; color: var(--ink-subtle); font-weight: 600; }
+    .doc-card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.01em; word-break: break-word; }
+    .doc-card p { font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 14px; flex: 1; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .act-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: 1px solid var(--border);
+      background: #ffffff; color: var(--ink); transition: all 0.16s ease;
+    }
+    .act-btn.primary {
+      background: var(--theme); color: #ffffff; border-color: var(--theme);
+    }
+    .act-btn.primary:hover { background: var(--theme-dark); }
+    .act-btn:hover:not(.primary) { border-color: var(--theme); color: var(--theme); background: var(--theme-soft); }
+
+    .preview-panel {
+      display: none;
+      margin-top: 24px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .preview-panel.open { display: block; }
+    .preview-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 18px; border-bottom: 1px solid var(--border);
+      background: var(--theme-soft);
+    }
+    .preview-title { font-size: 0.95rem; font-weight: 700; color: var(--theme-dark); }
+    .preview-controls { display: flex; gap: 8px; }
+    .preview-frame { width: 100%; height: 78vh; border: none; background: #ffffff; display: block; }
+
+    @media (max-width: 720px) {
+      body { padding: 20px 14px 48px; }
+      .hero h1 { font-size: 1.55rem; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="kicker-row">
+        <span class="pill">PRINT SUITE · 14 份 LaTeX 印刷级 PDF + 7 讲官方原课件</span>
+        <span class="pill red">严格对齐闭卷考情（15单选 + 30简答 + 30判断 + 25综合 = 100分）</span>
+      </div>
+      <h1>📄 模拟卷、讲义与打印资料中心</h1>
+      <p>一站汇总《金融科技》全套 LaTeX 精排印刷资料（合计 166 页，全部通过质检与双次编译零报错）及 7 讲官方原始课件 PDF：知识点汇总（含 7 张原创 TikZ 矢量机制图）、66 题章节练习、5 套无重叠闭卷仿真模拟卷与独立评分答案册、双面一页纸考前速查卡与 7 天倒计时复习计划。支持一键页内预览、新标签打开或直接下载打印。</p>
+    </section>
+
+    <div class="seg-bar" role="tablist">
+      <button class="seg-btn active" type="button" data-filter="all">全部资料 (21)</button>
+      <button class="seg-btn" type="button" data-filter="core">讲义 / 练习 / 速查 / 计划 (4)</button>
+      <button class="seg-btn" type="button" data-filter="exam">模拟试卷 A–E (5)</button>
+      <button class="seg-btn" type="button" data-filter="ans">独立答案册 A–E (5)</button>
+      <button class="seg-btn" type="button" data-filter="slide">官方原始课件 (7)</button>
+    </div>
+
+    <section class="grid" id="docGrid"></section>
+
+    <section class="preview-panel" id="previewPanel">
+      <div class="preview-head">
+        <span class="preview-title" id="previewTitle">PDF 在线预览</span>
+        <div class="preview-controls">
+          <a class="act-btn" id="previewOpenNew" href="#" target="_blank" rel="noopener">↗️ 新标签打开</a>
+          <button class="act-btn" id="previewClose" type="button">✕ 关闭预览</button>
+        </div>
+      </div>
+      <iframe class="preview-frame" id="previewFrame" title="PDF 预览"></iframe>
+    </section>
+  </div>
+
+  <script>
+    const docs = [
+      {
+        num: '01 · 29页', cat: 'core', badge: '🔥 核心讲义 · 含7张TikZ图', badgeClass: '',
+        title: '01_知识点汇总.pdf',
+        file: '../复习资料_PDF/01_知识点汇总.pdf',
+        desc: '全书 7 讲深度考点汇总（前 5 讲重墨精讲 + 第 6-7 讲特色融合），内含 7 张原创 TikZ 矢量机制图（ABCD 生态、CAP 三角、云分层、神经网络、链式哈希、数字人民币双层运营、RegTech 闭环）、对比表与易错陷阱。'
+      },
+      {
+        num: '02 · 45页', cat: 'core', badge: '章节练习 · 66题', badgeClass: '',
+        title: '02_章节练习.pdf',
+        file: '../复习资料_PDF/02_章节练习.pdf',
+        desc: '按第 1–7 讲分章编排共 66 道闭卷真题风格练习（26 单选 + 19 判断 + 14 简答 + 7 案例/综合），每题后紧跟参考答案与采分解析，适合逐章通关巩固。'
+      },
+      {
+        num: '13 · 2页', cat: 'core', badge: '⚡ 双面一页速查卡', badgeClass: 'card',
+        title: '13_考前速查卡.pdf',
+        file: '../复习资料_PDF/13_考前速查卡.pdf',
+        desc: 'A4 双栏高密度 2 页（正反打印仅 1 张纸带去考场外速背）：ABCD 定位、四大概念辨析、5V/CAP/云分层/ANI-AGI-ASI/四类链、数字人民币、Top 10 陷阱与高分答题模板。'
+      },
+      {
+        num: '14 · 4页', cat: 'core', badge: '📅 7天冲刺计划', badgeClass: 'plan',
+        title: '14_复习计划.pdf',
+        file: '../复习资料_PDF/14_复习计划.pdf',
+        desc: '按前 5 讲红灯加权排布的 7 天三段式倒计时复习计划（含 D-1 纯复盘日与限时模考安排，可编辑 14_复习计划.plan.json 后按实际考试日期一键重排）。'
+      },
+      {
+        num: '03 · 7页', cat: 'exam', badge: '模拟卷 A · 基础夯实', badgeClass: 'exam',
+        title: '03_模拟卷A.pdf',
+        file: '../复习资料_PDF/03_模拟卷A.pdf',
+        desc: '重点考查第 1 讲（导论与六大理论）+ 第 2 讲（大数据 5V/CAP/可视化）；25 分综合题聚焦 2026 年微众银行与京东供应链金融大数据风控。留足答题空间与空白草稿区。'
+      },
+      {
+        num: '04 · 10页', cat: 'ans', badge: '答案册 A', badgeClass: 'ans',
+        title: '04_模拟卷A_答案.pdf',
+        file: '../复习资料_PDF/04_模拟卷A_答案.pdf',
+        desc: '模拟卷 A 独立评分答案册：单选 A/B/C/D 四项逐项解析，判断标明【立场+理由采分点+反向论证说明】，简答与综合题附完整案例展开示范。'
+      },
+      {
+        num: '05 · 7页', cat: 'exam', badge: '模拟卷 B · 核心技术', badgeClass: 'exam',
+        title: '05_模拟卷B.pdf',
+        file: '../复习资料_PDF/05_模拟卷B.pdf',
+        desc: '重点考查第 3 讲（云计算 IaaS/PaaS/SaaS/五部署/东数西算辨析）+ 第 4 讲（AI 分类/发展史/五大技术/机器学习/神经网络）；25 分综合题聚焦金融云与大模型风控。'
+      },
+      {
+        num: '06 · 9页', cat: 'ans', badge: '答案册 B', badgeClass: 'ans',
+        title: '06_模拟卷B_答案.pdf',
+        file: '../复习资料_PDF/06_模拟卷B_答案.pdf',
+        desc: '模拟卷 B 独立评分答案册：详解 IaaS/PaaS 职责边界、东数西算非科技部定义、神经网络三层与反向传播及 2026 年金融云与 AI 幻觉治理采分点。'
+      },
+      {
+        num: '07 · 7页', cat: 'exam', badge: '模拟卷 C · 链与应用', badgeClass: 'exam',
+        title: '07_模拟卷C.pdf',
+        file: '../复习资料_PDF/07_模拟卷C.pdf',
+        desc: '以第 5 讲（区块链全技术栈）为核心，有机融入第 6 讲（数字人民币/DeFi/财富科技）与第 7 讲（伦理与 RegTech）；25 分综合题聚焦类淘宝平台数字人民币智能合约防跑路。'
+      },
+      {
+        num: '08 · 8页', cat: 'ans', badge: '答案册 C', badgeClass: 'ans',
+        title: '08_模拟卷C_答案.pdf',
+        file: '../复习资料_PDF/08_模拟卷C_答案.pdf',
+        desc: '模拟卷 C 独立评分答案册：涵盖四类链对比、智能合约防跑路机制、数字人民币 1.0/2.0 双层运营、区块链三难困境与监管沙盒整改采分标准。'
+      },
+      {
+        num: '09 · 7页', cat: 'exam', badge: '模拟卷 D · 提高卷', badgeClass: 'exam',
+        title: '09_模拟卷D.pdf',
+        file: '../复习资料_PDF/09_模拟卷D.pdf',
+        desc: '全书 7 讲跨章高频联动与易错辨析提高卷（前 5 讲占比 >84%）：专攻金融科技 vs 科技金融、New Banking、CAP vs 区块链共识、数字人民币 vs 微信支付宝等高频易混点。'
+      },
+      {
+        num: '10 · 11页', cat: 'ans', badge: '答案册 D', badgeClass: 'ans',
+        title: '10_模拟卷D_答案.pdf',
+        file: '../复习资料_PDF/10_模拟卷D_答案.pdf',
+        desc: '模拟卷 D 独立评分答案册：逐题拆解干扰项与失分陷阱，配备常见扣分警示框，开放性综合题标注“参考思路，不唯一”并给出分层高分框架。'
+      },
+      {
+        num: '11 · 8页', cat: 'exam', badge: '模拟卷 E · 挑战卷', badgeClass: 'exam',
+        title: '11_模拟卷E.pdf',
+        file: '../复习资料_PDF/11_模拟卷E.pdf',
+        desc: '全书高阶综合与 2026 前沿决策挑战卷：以 pay/invest/save/borrow/lend 视角整合 ABCD，融入正反双向高阶思辨判断题及 2026 加密货币私钥攻破与 AI 密码学监管前沿案例。'
+      },
+      {
+        num: '12 · 12页', cat: 'ans', badge: '答案册 E', badgeClass: 'ans',
+        title: '12_模拟卷E_答案.pdf',
+        file: '../复习资料_PDF/12_模拟卷E_答案.pdf',
+        desc: '模拟卷 E 独立评分答案册：判断题同时提供主流与反向自圆其说双高分范式，综合题提供“安全伦理—技术架构决策—监管治理”三维满分剖析。'
+      },
+      {
+        num: 'PPT-01 · 63页', cat: 'slide', badge: '原始课件 · ★★★★★', badgeClass: 'slide',
+        title: '第1讲 金融科技导论.pdf',
+        file: '../pdf/第1讲 金融科技导论.pdf',
+        desc: '重庆大学经管学院刘定副教授官方原始课件：课程安排、金融科技内涵与核心价值、ABCD 定位、1.0–4.0 演进与六大理论基础。'
+      },
+      {
+        num: 'PPT-02 · 79页', cat: 'slide', badge: '原始课件 · ★★★★★', badgeClass: 'slide',
+        title: '第2讲 金融科技的核心技术-大数据.pdf',
+        file: '../pdf/第2讲 金融科技的核心技术-大数据.pdf',
+        desc: '官方原始课件：大数据定义与 5V 特征、三类数据、Hadoop MapReduce、分布式系统 CAP 定理、数据可视化、特征工程与京东供应链金融案例。'
+      },
+      {
+        num: 'PPT-03 · 87页', cat: 'slide', badge: '原始课件 · ★★★★★', badgeClass: 'slide',
+        title: '第3讲 金融科技的核心技术-云计算.pdf',
+        file: '../pdf/第3讲 金融科技的核心技术-云计算.pdf',
+        desc: '官方原始课件：云计算定义与 NIST 特征、IaaS/PaaS/SaaS 与智能云 MaaS、部署模式、虚拟化/容器/微服务及工行/百信/富途/众安/银联金融云案例。'
+      },
+      {
+        num: 'PPT-04 · 124页', cat: 'slide', badge: '原始课件 · ★★★★★', badgeClass: 'slide',
+        title: '第4讲 金融科技的核心技术-人工智能.pdf',
+        file: '../pdf/第4讲 金融科技的核心技术-人工智能.pdf',
+        desc: '官方原始课件：ANI/AGI/ASI 分类、1956 以来发展史、三大技术层次、七大关键技术、机器学习分类、神经网络与深度学习、大模型与金融应用案例。'
+      },
+      {
+        num: 'PPT-05 · 147页', cat: 'slide', badge: '原始课件 · ★★★★★', badgeClass: 'slide',
+        title: '第5讲 金融科技的核心技术-区块链.pdf',
+        file: '../pdf/第5讲 金融科技的核心技术-区块链.pdf',
+        desc: '官方原始课件：区块链本质与四大特性、五层架构、比特交易与挖矿、四类链、分布式账本/加密算法/共识机制/智能合约、数字资产与国家政策。'
+      },
+      {
+        num: 'PPT-06 · 92页', cat: 'slide', badge: '原始课件 · ★★★★', badgeClass: 'slide',
+        title: '第6讲 金融科技的现实应用.pdf',
+        file: '../pdf/第6讲 金融科技的现实应用.pdf',
+        desc: '官方原始课件：数字货币与数字人民币（1.0/2.0、双层运营、可控匿名、三大子系统）、去中心化金融 DeFi 与三难困境、财富科技 WealthTech。'
+      },
+      {
+        num: 'PPT-07 · 57页', cat: 'slide', badge: '原始课件 · ★★★', badgeClass: 'slide',
+        title: '第7讲 金融科技伦理与监管.pdf',
+        file: '../pdf/第7讲 金融科技伦理与监管.pdf',
+        desc: '官方原始课件：金融科技安全威胁与对策、AI 幻觉/算法黑箱/大数据杀熟/隐私等伦理风险、监管科技 RegTech、监管沙盒、国际实践与我国网格式监管框架。'
+      }
+    ];
+
+    const grid = document.getElementById('docGrid');
+    const previewPanel = document.getElementById('previewPanel');
+    const previewTitle = document.getElementById('previewTitle');
+    const previewFrame = document.getElementById('previewFrame');
+    const previewOpenNew = document.getElementById('previewOpenNew');
+    const previewClose = document.getElementById('previewClose');
+
+    function render(filter = 'all') {
+      grid.innerHTML = '';
+      docs.forEach(d => {
+        if (filter !== 'all' && d.cat !== filter) return;
+        const card = document.createElement('article');
+        card.className = 'doc-card';
+        card.innerHTML = `
+          <div>
+            <div class="doc-top">
+              <span class="badge ${d.badgeClass}">${d.badge}</span>
+              <span class="doc-num">${d.num}</span>
+            </div>
+            <h3>${d.title}</h3>
+            <p>${d.desc}</p>
+          </div>
+          <div class="doc-actions">
+            <button class="act-btn primary" type="button" data-preview="${encodeURI(d.file)}" data-title="${d.title}">👁️ 页内预览</button>
+            <a class="act-btn" href="${encodeURI(d.file)}" target="_blank" rel="noopener">↗️ 打开</a>
+            <a class="act-btn" href="${encodeURI(d.file)}" download>⬇️ 下载</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('[data-preview]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const src = btn.dataset.preview;
+          previewTitle.textContent = `PDF 在线预览：${btn.dataset.title}`;
+          previewFrame.src = src;
+          previewOpenNew.href = src;
+          previewPanel.classList.add('open');
+          previewPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+
+    document.querySelectorAll('.seg-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.seg-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        render(b.dataset.filter);
+      });
+    });
+
+    previewClose.addEventListener('click', () => {
+      previewPanel.classList.remove('open');
+      previewFrame.src = 'about:blank';
+    });
+
+    render('all');
+  </script>
+</body>
+</html>

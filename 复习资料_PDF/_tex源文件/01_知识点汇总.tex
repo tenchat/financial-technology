@@ -1,0 +1,1025 @@
+\documentclass[12pt,a4paper,fontset=fandol]{ctexart}
+
+% === Packages ===
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,CJKbookmarks=true]{hyperref}
+\usepackage{geometry}
+\geometry{left=2.2cm,right=2.2cm,top=2.4cm,bottom=2.4cm}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,decorations.pathreplacing,patterns,backgrounds}
+\usepackage{array,multirow,booktabs,tabularx}
+\usepackage{enumitem}
+\usepackage[normalem]{ulem}
+
+% === Fix headheight warning ===
+\setlength{\headheight}{14.5pt}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+
+% === Math Operators ===
+\DeclareMathOperator{\cov}{Cov}
+\newcommand{\plim}{\operatorname{plim}}
+
+% === Colors (12+ defined) ===
+\definecolor{boxorange}{RGB}{255,140,0}
+\definecolor{bgorange}{RGB}{255,247,235}
+\definecolor{boxblue}{RGB}{0,102,204}
+\definecolor{bgblue}{RGB}{235,244,255}
+\definecolor{boxgreen}{RGB}{0,128,64}
+\definecolor{bggreen}{RGB}{235,252,240}
+\definecolor{boxred}{RGB}{204,0,0}
+\definecolor{bgred}{RGB}{255,238,238}
+\definecolor{boxpurple}{RGB}{128,0,128}
+\definecolor{bgpurple}{RGB}{247,236,255}
+\definecolor{boxgray}{RGB}{90,90,90}
+\definecolor{bggray}{RGB}{246,246,246}
+\definecolor{noteyellow}{RGB}{255,253,225}
+
+% === tcolorbox styles (all 6 breakable) ===
+\newtcolorbox{keybox}[1][]{colback=bgorange,colframe=boxorange,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{defbox}[1][]{colback=bgblue,colframe=boxblue,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{warnbox}[1][]{colback=bgred,colframe=boxred,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{formulabox}[1][]{colback=bggray,colframe=boxgray,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{infobox}[1][]{colback=bgpurple,colframe=boxpurple,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{notebox}[1][]{colback=noteyellow,colframe=boxorange,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+
+% === Text Labels (no emoji) ===
+\newcommand{\core}[1]{\textbf{\textcolor{boxred}{[核心] #1}}}
+\newcommand{\key}[1]{\textbf{\textcolor{boxorange}{[重点] #1}}}
+\newcommand{\nb}[1]{\textbf{\textcolor{boxblue}{[注意] #1}}}
+\newcommand{\correct}{\textbf{\textcolor{boxgreen}{[对]}}}
+\newcommand{\incorrect}{\textbf{\textcolor{boxred}{[错]}}}
+\newcommand{\exam}[1]{\textbf{\textcolor{boxpurple}{[考点] #1}}}
+\newcommand{\tip}[1]{\textcolor{boxgreen}{[提示] #1}}
+
+% === Table Column Helper ===
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.28}
+
+% === Headers (English only) ===
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{FinTech Course Review}
+\fancyhead[R]{Ch.\thesection}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% === Metadata ===
+\title{\textbf{\Large 《金融科技》期末闭卷复习全套知识点汇总讲义}\\[6pt]
+\large 涵盖第 1 讲至第 7 讲核心理论、ABCD 技术栈、对比速查与 7 张机理架构图}
+\author{重庆大学《金融科技》期末备考整理（严格对齐课件与期末复习纪要）}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+% === Step 0 考试情报简报 ===
+\begin{keybox}[Step 0 考试情报简报（闭卷满分 100 分）]
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \core{考试形式与题型分值}：实行\textbf{闭卷考试}，严禁携带任何书籍或资料入场，总分 \textbf{100 分}，由四大题型构成：
+  \begin{itemize}[leftmargin=*,nosep]
+    \item \textbf{单项选择题}：5 题 $\times$ 3 分 = \textbf{15 分}（\textbf{无考点提示}；部分表述可能翻新，切忌死记硬背选项，务必仔细审题抓关键词）；
+    \item \textbf{简答题}：3 题 $\times$ 10 分 = \textbf{30 分}（\textbf{标明考点提示}；主要考基本概念，\textbf{绝不能只写一句话}，必须先答核心定义与要点，再\textbf{结合课堂案例、新闻或自做案例适当展开}）；
+    \item \textbf{判断题}：3 题 $\times$ 10 分 = \textbf{30 分}（\textbf{标明考点提示}；\textbf{必须先明确立场（对/错）再阐述理由}；缺少立场或理由最多得一半分，\textbf{蒙对不给分}；若立场与参考答案相反但逻辑严密能说服老师，亦可视为能力体现得分）；
+    \item \textbf{开放性综合题}：1 题 $\times$ 25 分 = \textbf{25 分}（基于 \textbf{2026 年全球金融科技真实新闻案例}提炼背景材料，设多小问综合考查，需调动经济金融知识与科技思想分层展开）。
+  \end{itemize}
+  \item \core{核心考查范围与权重分配}：
+  \begin{itemize}[leftmargin=*,nosep]
+    \item \textbf{前 5 讲为核心重点}：第 1 讲（金融科技导论与理论基础）+ 第 2--5 讲（ABCD 四大核心技术：大数据、云计算、人工智能、区块链）。侧重\textbf{科技理论与核心技术思想（idea）}，不要求手推复杂公式或写代码；
+    \item \textbf{第 6--7 讲融入综合题与特色点}：后两讲单独出大题概率较低，但老师明确点名\textbf{数字人民币（CBDC vs 私人数字货币）、DeFi、财富科技}以及\textbf{技术双刃剑属性、AI 幻觉、算法黑箱与歧视、网络安全（私钥/接口安全）、隐私保护与监管科技（RegTech）}，极易作为 25 分综合案例题的子问与判断题陷阱。
+  \end{itemize}
+\end{enumerate}
+\end{keybox}
+
+\begin{warnbox}[考场失分红线与高分答题铁律]
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{判断题三步铁律}：（1）首行顶格写清“\textbf{正确}”或“\textbf{错误}”；（2）指出题干中偷换概念或原理错误之处；（3）给出准确表述并补一句案例或机制解释。
+  \item \textbf{简答题展开公式}：核心定义（2 分）+ 分点机理/特征（4--5 分）+ 真实案例展开（3--4 分，如微众银行、京东供应链融资、工行金融云、众安保险、Wealthfront、蚂蚁双链通、数字人民币、淘宝等）。
+  \item \textbf{综合题万能分析骨架}：先按金融基本活动（\texttt{pay/invest/save/borrow/lend}）拆解场景，再对应 ABCD 四大技术底座说明降本增效与普惠价值，最后用“技术双刃剑 + 伦理与 RegTech 监管”拔高收尾。
+\end{itemize}
+\end{warnbox}
+
+\tableofcontents
+\newpage
+
+% ====================================================================
+% 第 1 讲：金融科技导论
+% ====================================================================
+\section{第 1 讲：金融科技导论}
+
+\begin{notebox}[本讲考情定位与核心重难点]
+\textbf{模块定位}：模块 1《认识金融科技》，属于\textbf{前 5 讲核心重点}。\\
+\textbf{重点}：金融科技的内涵与核心价值、发展历程（全球 1.0--4.0 与中国路径）、理论基础、六大作用；\\
+\textbf{难点}：金融科技的\textbf{六大理论基础}（金融中介、信息不对称、交易成本、破坏性创新、网络效应、金融功能论）；\\
+\textbf{极高频辨析}：\textbf{金融科技（FinTech）vs 科技金融（TechFin）}、\textbf{New Banking（微众银行）vs Digital Banking}。
+\end{notebox}
+
+\subsection{金融科技的内涵、基本活动与核心价值}
+
+\begin{defbox}[官方权威定义与范式革命本质]
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \core{金融稳定理事会（FSB，2016 年 3 月）}：国际组织首次初步定义——运用技术手段来推动金融创新，对金融市场、机构及服务产生显著影响的\textbf{业务模式、技术应用以及流程和产品}。
+  \item \core{中国人民银行（2019 年 8 月）}：《金融科技（FinTech）发展规划（2019---2021 年）》延续 FSB 界定——金融科技是\textbf{基于技术的金融创新}，利用现代科技成果\textbf{优化或创新金融产品、经营模式和业务流程}。
+  \item \key{范式革命本质}：绝非“金融+科技”的简单叠加，也不仅是“将线下业务搬到线上”，而是深刻改变金融服务的\textbf{生产方式、交付渠道、风险定价模式和竞争格局}，推动金融业从\textbf{“以机构为中心”向“以用户为中心”}转变。
+  \item \key{三大具体表现}：（1）\textbf{去中介化}（P2P、DeFi 绕开传统银行）；（2）\textbf{业务自动化}（基于区块链的智能合约自动履约）；（3）\textbf{新组织形态}（如\textbf{微众银行}属于 \textbf{New Banking / Neobank}，而\textbf{不是 Digital Banking}）。
+\end{enumerate}
+\end{defbox}
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item \exam{金融基本活动（五大核心动词）}：分析科技如何赋能金融，应紧扣最基本的金融功能展开——\textbf{支付（\texttt{pay or get paid}）}、\textbf{投资或储蓄（\texttt{invest or save}）}、\textbf{借贷（\texttt{borrow or lend}）}以及\textbf{保险（Insurance）}。
+  \item \exam{两大核心价值与作用机制}：
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item \textbf{可获得性（Accessibility）}：降低准入门槛，使金融服务更具包容性（普惠金融）；
+      \item \textbf{便利性（Convenience）}：简化流程、减少摩擦、整合无缝体验。
+      \item \textbf{总括}：以\textbf{更低的成本}、\textbf{更方便的方式}让更多人享受到金融服务；核心作用机制是\textbf{缓解信息不对称、降低交易成本}。
+    \end{enumerate}
+  \item \exam{高分引用名言}：PayPal CEO Dan Schulman：“\textit{We're not trying to reinvent the wheel; we're trying to perfect it.}”（基本功能未变，科技使其更完美）；Bill Gates：“\textit{Banking is necessary, banks are not.}”（银行业务必需，传统银行机构非必需）。
+  \item \nb{看待金融科技的四个视角}：业务视角、技术视角、属性视角（本质是“金融”还是“科技”虽有争议，但强监管下“凡金融必持牌”）、参与者视角（科技公司、持牌金融机构、互联网金融公司）。
+\end{itemize}
+
+\subsection{高频概念辨析：金融科技 vs 科技金融 vs 互联网金融 vs 数字金融}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{L{2.0cm}YYYY}
+\toprule
+\textbf{维度} & \textbf{金融科技（FinTech）} & \textbf{科技金融（TechFin）} & \textbf{互联网金融} & \textbf{数字金融} \\
+\midrule
+\textbf{核心落脚点} & \textbf{金融}（技术赋能金融） & \textbf{金融服务于科技型企业}（金融支持科技） & \textbf{金融业态}（互联网为渠道） & \textbf{金融体系全面数字化转型} \\
+\textbf{关系定位} & 核心驱动力、更广泛的中性概念 & 出发点和目标（支持科技创新） & 早期形态和\textbf{子集} & 最终结果和\textbf{高级形态} \\
+\textbf{核心关键词} & 技术驱动金融创新、ABCD 重构产品/模式/流程 & \textbf{投早、投小、投长期、投硬科技}；\textbf{耐心资本、长期资本} & 线下业务搬至线上（PC/移动端） & 利用数字技术适配数字经济发展需求 \\
+\textbf{政策/案例} & 蚂蚁集团、微众银行、智能投顾、大数据风控 & 2023 中央金融工作会议\textbf{“五篇大文章”首位}；科创板、VC/PE & 早期网银、余额宝、P2P、第三方支付 & 数字人民币、全流程数字化银行、开放银行 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{ABCD 四大核心技术定位与生态架构图}
+
+金融科技四大底层技术（ABCD）构成“\textbf{算力（C）+ 数据（D）+ 算法决策（A）+ 信任底座（B）}”的完整闭环，体现“以技术为骨、以数据为血、以用户为中心”的发展图景：
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=0.45cm,
+  techbox/.style={rectangle,rounded corners=4pt,draw=#1,fill=#1!12,thick,minimum width=3.3cm,minimum height=1.35cm,align=center,font=\small},
+  midbox/.style={rectangle,rounded corners=5pt,draw=boxgray,fill=bggray,thick,minimum width=14.4cm,minimum height=0.85cm,align=center,font=\small\bfseries},
+  actbox/.style={rectangle,rounded corners=3pt,draw=boxblue,fill=bgblue,minimum width=2.15cm,minimum height=0.85cm,align=center,font=\footnotesize},
+  valbox/.style={rectangle,rounded corners=5pt,draw=boxgreen,fill=bggreen,thick,minimum width=14.4cm,minimum height=0.85cm,align=center,font=\small\bfseries}
+]
+  % Layer 1: ABCD
+  \node[techbox=boxblue] (C) at (0,0) {\textbf{C 云计算}\\提供弹性算力\\（如水、电、气）};
+  \node[techbox=boxorange] (D) at (3.7,0) {\textbf{D 大数据}\\提供数据资源\\（生产资料/血液）};
+  \node[techbox=boxpurple] (A) at (7.4,0) {\textbf{A 人工智能}\\决策分析引擎\\（风控/反欺诈/投顾）};
+  \node[techbox=boxred] (B) at (11.1,0) {\textbf{B 区块链}\\去中心化信任骨架\\（防篡改/价值传递）};
+
+  % Layer 2: Mechanism
+  \node[midbox] (M) at (5.55,1.8) {核心作用机制：缓解信息不对称（逆向选择/道德风险） $\oplus$ 大幅降低交易成本（搜寻/执行/监督）};
+
+  % Arrows ABCD -> M
+  \foreach \n in {C,D,A,B} {
+    \draw[-{Stealth[length=2.5mm]},thick,boxgray] (\n.north) -- (\n.north |- M.south);
+  }
+
+  % Layer 3: Financial Activities
+  \node[actbox] (P1) at (-0.25,3.3) {\textbf{支付}\\Pay / Get Paid};
+  \node[actbox] (P2) at (2.07,3.3) {\textbf{投资}\\Invest};
+  \node[actbox] (P3) at (4.39,3.3) {\textbf{储蓄}\\Save};
+  \node[actbox] (P4) at (6.71,3.3) {\textbf{借入}\\Borrow};
+  \node[actbox] (P5) at (9.03,3.3) {\textbf{贷出}\\Lend};
+  \node[actbox] (P6) at (11.35,3.3) {\textbf{保险}\\Insurance};
+
+  \foreach \p in {P1,P2,P3,P4,P5,P6} {
+    \draw[-{Stealth[length=2.2mm]},thick,boxblue] (\p.south |- M.north) -- (\p.south);
+  }
+
+  % Layer 4: Core Values
+  \node[valbox] (V) at (5.55,4.7) {核心价值目标：更低成本 + 更高效率 $\longrightarrow$ 可获得性（普惠金融）与便利性（以用户为中心）};
+  \foreach \p in {P1,P2,P3,P4,P5,P6} {
+    \draw[-{Stealth[length=2.2mm]},thick,boxgreen] (\p.north) -- (\p.north |- V.south);
+  }
+\end{tikzpicture}
+\par\medskip
+{\small\textbf{图 1-1：金融科技 ABCD 核心技术生态架构与金融基本活动赋能机制图}}
+\end{center}
+
+\subsection{金融科技的发展演进（全球 1.0--4.0 与中国路径）}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{L{2.2cm}L{2.2cm}L{2.6cm}Y}
+\toprule
+\textbf{全球阶段} & \textbf{时间范围} & \textbf{核心特征} & \textbf{标志性起点与里程碑案例} \\
+\midrule
+\textbf{FinTech 1.0} & 1866--1967 & 金融业务\textbf{电子化} & 起点：\textbf{1866 年跨大西洋电报电缆}；银行电报汇款、1950s 信用卡 \\
+\textbf{FinTech 2.0} & 1967--2008 & 金融\textbf{信息化} & 起点：\textbf{1967 年巴克莱银行 ATM}；1970s NASDAQ 与 SWIFT；1980s 网银；1998 年 PayPal \\
+\textbf{FinTech 3.0} & 2008--2020 & 技术与金融\textbf{深度融合} & 2007 年 iPhone 移动载体；\textbf{2008 年比特币白皮书}；BigTech 入局、移动支付（支付宝/微信/印度 UPI）、TechFin 崛起 \\
+\textbf{FinTech 4.0} & 2020 年至今 & \textbf{智能化}与范式革命 & AI 全面赋能、区块链金融成熟（DeFi/稳定币/NFT/CBDC）、新型银行 Neobank、监管科技 RegTech \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item \key{中国金融科技四阶段路径}：\textbf{电子化}（1970s--2000s 初，中国银行引进理光-8 型主机）$\to$ \textbf{线上化}（2005--2010，PC 端网银）$\to$ \textbf{互联网金融兴起}（2011--2015，资产/交易/支付/资金四端互联）$\to$ \textbf{深度融合与智能化}（2016 年至今）。
+  \item \nb{两大顶层规划与四大未来趋势}：央行《金融科技发展规划（2019--2021 年）》与《金融科技发展规划（2022--2025 年）》；未来趋向\textbf{更大范围、更加智能、更加安全、更加普惠}。
+\end{itemize}
+
+\subsection{金融科技的六大理论基础（本讲难点）}
+
+\begin{keybox}[六大核心理论基础精讲（简答与综合题高分理论库）]
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \core{金融中介理论}：传统中介存在源于市场\textbf{摩擦（交易成本 + 信息不对称）}，履行期限转换、信息处理、降低交易成本、分散风险四大功能。FinTech 大幅降低摩擦，催生\textbf{去中介化}（DeFi、P2P）或\textbf{再中介化}（大型科技平台成为新型数字中介）。
+  \item \core{信息不对称理论}：交易双方信息不均引发事前\textbf{逆向选择}与事后\textbf{道德风险}。FinTech 通过大数据挖掘社交、消费等\textbf{替代数据（Alternative Data）与数字足迹（Digital Footprints）}（如 Berg et al. 2020；Chang et al. 2025 实时视频分析）构建精准信用画像，并借区块链不可篡改账本降低验证成本。
+  \item \core{交易成本理论}：科斯（Coase）与威廉姆森（Williamson）指出\textbf{交易成本决定企业与市场的边界}。云计算、自动化流程与智能合约大幅压降\textbf{搜寻、谈判、执行、监督成本}，重塑金融组织形态与边界。
+  \item \core{破坏性创新理论与长尾/普惠逻辑}：克莱顿$\cdot$克里斯坦森（Clayton Christensen）提出，颠覆者以更简单、便捷、廉价的服务从边缘/低端市场切入。FinTech 首先覆盖传统银行忽视的\textbf{长尾客户}（中小微企业、信用白户），再逐步向上侵蚀主流核心业务（如余额宝倒逼银行存款理财改革）。
+  \item \core{网络效应（Network Effects）}：用户越多，网络价值越高，通过\textbf{用户粘性}与\textbf{数据价值}形成正向循环。区分两类：\textbf{直接网络效应}（同边用户增加直接提效，如微信转账）与\textbf{间接网络效应}（一边用户扩大带动互补边价值上升，如支付宝商户与消费者）。
+  \item \core{金融功能论（Merton 1995）}：金融机构形态可变，但核心功能稳定。FinTech 优化了\textbf{资金配置}（大数据精准匹配）、\textbf{风险管理}（AI 识别预警）、\textbf{信息处理}（区块链可信溯源）与\textbf{支付清算}（移动支付/数字货币）四大核心功能。
+\end{enumerate}
+\end{keybox}
+
+\subsection{作用、伦理挑战、术语对照与易错避坑}
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item \key{六大作用}：（1）提高可及性与效率；（2）降低成本费用；（3）推动金融创新；（4）增强透明度与安全性；（5）支持普惠金融；（6）促进可持续金融（绿色/ESG）。
+  \item \key{技术双刃剑与五大风险}：AI 幻觉、算法黑箱与歧视、网络安全（比特币私钥/接口被攻破大跌）、隐私泄露、前沿监管挑战（两大 AI 公司被用于违规研究密码学）与监管科技（RegTech）。
+\end{itemize}
+
+\begin{infobox}[第 1 讲高频辨析与核心术语速查]
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{New Banking vs Digital Banking}：微众银行属原生科技基因的 \textbf{New Banking（新型银行/Neobank）}，无实体网点；传统大行手机银行属 Digital Banking。
+  \item \textbf{核心术语}：FSB（金融稳定理事会）、FinTech（金融科技）、TechFin（科技金融）、RegTech（监管科技）、InsurTech（保险科技）、CBDC（央行数字货币）、DeFi（去中心化金融）、BigTech（大型科技公司）、Disintermediation（去中介化）/ Re-intermediation（再中介化）、Adverse Selection（逆向选择）/ Moral Hazard（道德风险）。
+\end{itemize}
+\end{infobox}
+
+\begin{warnbox}[第 1 讲判断题高频陷阱清单]
+\begin{enumerate}[leftmargin=*,nosep]
+  \item “微众银行属于传统银行的 Digital Banking。” \incorrect\ 属 \textbf{New Banking}（新组织形态）。
+  \item “金融科技的核心目标是通过耐心资本投早投小支持硬科技企业。” \incorrect\ 这是\textbf{科技金融}的内涵。
+  \item “互联网金融范围比金融科技更广，金融科技是其子集。” \incorrect\ 恰相反，\textbf{互联网金融是金融科技的早期子集}，数字金融是最终高级形态。
+  \item “金融科技彻底消除了信息不对称与金融风险。” \incorrect\ 只能\textbf{大幅缓解}，且技术是双刃剑，会衍生 AI 幻觉、算法黑箱、网络安全等新风险。
+  \item “1967 年巴克莱银行推出 ATM 标志着金融科技 1.0 开始。” \incorrect\ 1967 年 ATM 是 \textbf{2.0（信息化）}起点；1.0 始于 1866 年跨大西洋电报电缆。
+\end{enumerate}
+\end{warnbox}
+
+\newpage
+
+% ====================================================================
+% 第 2 讲：金融科技的核心技术——大数据
+% ====================================================================
+\section{第 2 讲：金融科技的核心技术——大数据}
+
+\begin{notebox}[本讲考情定位与核心重难点]
+\textbf{模块定位}：模块 2《核心技术（ABCD）》中的 \textbf{D（Big Data）}，核心定位为\textbf{提供海量、多样化的数据资源}，属前 5 讲核心重点。\\
+\textbf{复习纪要明确点名考点}：大数据定义（选择题指向 D: Big Data）、\textbf{5V 特征（Volume 为 PB 级别起）}、\textbf{分布式系统 CAP 定理（不可能三角）}、\textbf{数据可视化是一门独立技术}、科学精神类应用问题（言之有理即可）。
+\end{notebox}
+
+\subsection{大数据定义、5V（+1V）特征与新型生产要素}
+
+\begin{defbox}[大数据定义与新型生产要素定位]
+\begin{itemize}[leftmargin=*,nosep]
+  \item \core{官方定义}：在\textbf{数据量、数据类型、处理速度和价值密度}方面超越传统数据处理技术和架构能力的海量、多样化数据集合；形式多样且\textbf{不限于数字}（涵盖文本、图像、音频、视频等）。
+  \item \key{对金融机构的五大价值}：（1）风险管理与信用评估；（2）个性化金融服务与智能投顾；（3）运营效率与成本控制；（4）市场洞察与战略决策；（5）欺诈检测和安全。
+  \item \key{新型生产要素}：数据不仅是数字化、智能化社会的基石，而且深入到\textbf{生产、分配、流通、消费与社会治理}全环节；国家出台《关于构建数据基础制度更好发挥数据要素作用的意见》（“\textbf{数据二十条}”，2022）。
+\end{itemize}
+\end{defbox}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{L{2.3cm}L{2.1cm}L{2.5cm}Y}
+\toprule
+\textbf{特征维度} & \textbf{英文原词} & \textbf{核心关键词} & \textbf{课件原口径与金融场景体现} \\
+\midrule
+\textbf{第 1V：数据量} & \textbf{Volume} & 规模大、\textbf{PB 级别起} & 快速增长的海量数据（如银行全量交易流水、全网电商征信数据） \\
+\textbf{第 2V：多样性} & \textbf{Variety} & 类型丰富、不限于数字 & 结构化 + 非结构化（文本/图像/音频/视频），来源含社交、IoT、移动应用 \\
+\textbf{第 3V：速度} & \textbf{Velocity} & 增速快、\textbf{实时处理} & \textbf{实时处理数据流}而非静态数据集（如高频量化交易、毫秒级反欺诈） \\
+\textbf{第 4V：价值} & \textbf{Value} & \textbf{价值密度低} & 总价值高但单条信息密度低，需挖掘隐藏模式（百万日志中藏少数欺诈） \\
+\textbf{第 5V：准确性} & \textbf{Veracity} & 真实性要求高 & 靠清洗、整合、验证确保数据真实可靠（剔除虚假流水防止授信误判） \\
+\textbf{拓展第 6V} & \textbf{Variability} & 动态持续变化 & 数据含义、上下文与采集方式持续变化（同热词在不同周期情绪不同） \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{数据分类、全生命周期关键技术与 Hadoop MapReduce}
+
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \key{三类数据与存储}：
+    \begin{itemize}[leftmargin=*,nosep]
+      \item \textbf{结构化数据}（二维表，如交易流水、财报）$\to$ \textbf{关系型数据库}（PostgreSQL）；
+      \item \textbf{半结构化数据}（JSON、XML、网页日志）$\to$ \textbf{NoSQL 数据库}、分布式文件系统；
+      \item \textbf{非结构化数据}（文本、图像、音频、视频）$\to$ \textbf{分布式文件系统（HDFS）}、云存储、NoSQL（提供结构化数据无法单独捕捉的洞察力）。
+    \end{itemize}
+  \item \core{大数据全生命周期五大关键技术环节}：
+    \begin{itemize}[leftmargin=*,nosep]
+      \item \textbf{（1）数据收集}：来源为管理信息系统（MIS）、Web 与物理信息系统；技术为\textbf{网络爬虫、传感器网络、日志记录}；
+      \item \textbf{（2）数据存取}：云存储、分布式文件系统（HDFS）、NoSQL 与关系型数据库；
+      \item \textbf{（3）数据预处理}：四大操作——\textbf{数据清理、数据集成、数据归约、数据转换}；
+      \item \textbf{（4）数据分析}：数据挖掘与统计分析（假设检验、回归分析、聚类分析、\textbf{主成分分析 PCA}）及机器学习；
+      \item \textbf{（5）数据可视化（独立技术！）}：课件强调“\textbf{既是科学，更是艺术}”，生理基础是人脑对视觉信息的处理远强于纯文本/数字；含四步工作流（\textbf{连接/导入数据 $\to$ 数据处理 $\to$ 探索式分析 $\to$ 可视化设计}）；代表工具：\textbf{Tableau、D3.js、国产 FineBI}。
+    \end{itemize}
+\end{enumerate}
+
+\begin{formulabox}[Hadoop MapReduce 分布式并行计算五步流程（简答难点）]
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{数据输入与切片}：\texttt{InputFormat} 将大数据集切分为逻辑输入分片（\texttt{InputSplit}），切片大小通常与 \textbf{HDFS} 块大小匹配；
+  \item \textbf{Map（映射）阶段}：各 Map 任务读取分片并转化为\textbf{键值对 \texttt{<key, value>}}，按键分区发往 Reduce 节点；
+  \item \textbf{Shuffle（洗牌）阶段}：核心桥梁，执行\textbf{数据复制、解码、排序和合并}，将同一键的值汇集排序；
+  \item \textbf{Reduce（归约）阶段}：Reducer 函数对同一键对应的所有值进行\textbf{聚合处理}，生成最终键值对；
+  \item \textbf{输出存储与容错}：结果写回 \textbf{HDFS}；整体体现\textbf{数据并行处理}与节点故障容错机制。
+\end{enumerate}
+\end{formulabox}
+
+\subsection{分布式系统核心原理：CAP 定理“不可能三角”}
+
+\begin{center}
+\begin{tikzpicture}[
+  vertex/.style={circle,draw=#1,fill=#1!16,very thick,minimum size=2.3cm,align=center,font=\small\bfseries},
+  edgebox/.style={rectangle,rounded corners=3pt,draw=#1,fill=white,thick,align=center,font=\footnotesize,inner sep=4pt}
+]
+  \node[vertex=boxblue] (C) at (0,3.8) {\textbf{C}\\一致性\\Consistency};
+  \node[vertex=boxgreen] (A) at (-4.3,-0.6) {\textbf{A}\\可用性\\Availability};
+  \node[vertex=boxorange] (P) at (4.3,-0.6) {\textbf{P}\\分区容错性\\Partition Tol.};
+
+  \draw[very thick,boxgray] (C) -- (A);
+  \draw[very thick,boxgray] (C) -- (P);
+  \draw[very thick,boxgray] (A) -- (P);
+
+  \node[edgebox=boxblue] at (-2.75,1.85) {\textbf{CA 组合}（舍 P）\\传统关系型数据库\\PostgreSQL（单机/局域网）};
+  \node[edgebox=boxred] at (2.85,1.85) {\textbf{CP 组合}（舍 A）\\谷歌 Bigtable\\金融实时交易与清算系统};
+  \node[edgebox=boxgreen] at (0,-1.35) {\textbf{AP 组合}（舍强 C）\\亚马逊 DynamoDB\\社交媒体与数据分析平台};
+
+  \node[rectangle,rounded corners=4pt,draw=boxred,fill=bgred,align=center,font=\footnotesize\bfseries,inner sep=5pt] at (0,1.05) {CAP 不可能三角\\面临网络分区时\\三者不可同时满足\\只能三选二};
+\end{tikzpicture}
+\par\medskip
+{\small\textbf{图 2-1：分布式系统 CAP 定理“不可能三角”与金融架构权衡示意图}}
+\end{center}
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item \core{三要素定义}：\textbf{一致性（C）}指所有节点在同一时间点数据视图一致；\textbf{可用性（A）}指系统在任何情况下都能响应请求（即使部分节点故障）；\textbf{分区容错性（P）}指子网络通信中断（网络分区）时系统仍能继续运行。
+  \item \exam{金融权衡逻辑}：金融核心实时交易与资金清算宁可短暂拒绝服务也不能账目出错，故倾向 \textbf{CP（Bigtable）}；舆情监测或数据分析平台优先保证持续响应，容忍短时数据延迟一致，故倾向 \textbf{AP（DynamoDB）}；传统集中式关系数据库（PostgreSQL）属 \textbf{CA}。
+\end{itemize}
+
+\subsection{金融大数据获取、处理链路与科学精神}
+
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \key{获取渠道与物联网金融}：传统金融数据库（国内：\textbf{国泰安、锐思、万德、CCER}；国际：\textbf{晨星、Wind、Bloomberg、Moody's}）+ 网络爬虫 + 物联网传感器（智能穿戴、智能货架、\textbf{GPS 与 RFID}）。\textbf{物联网金融}整合\textbf{物流、资金流、信息流（三流合一）}，案例为《集成了 5G 与物联网的抵质押物管理技术方案》。
+  \item \core{金融大数据处理三大核心步骤}：
+    \begin{itemize}[leftmargin=*,nosep]
+      \item \textbf{步骤一：编码（Encoding）与嵌入（Embedding）}：编码将分类变量转为数值，含\textbf{序号编码}（0=红, 1=蓝, 2=绿，可能隐含虚假顺序）、\textbf{独热编码 One-hot}（稀疏二进制向量，消除序关系但易维度灾难）、\textbf{二进制编码}（000/001/010，兼顾低维与无序）。\textbf{嵌入（Embedding）}将高维离散特征映射为低维连续稠密向量并保留语义（文本：\textbf{Word2Vec、BERT}；图像：\textbf{CNN}，ImageNet 发起人为斯坦福大学\textbf{李飞飞}）。
+      \item \textbf{步骤二：数据预处理}：含\textbf{数据清洗}（去异常值、补缺失值、去重、纠错、归一化）与\textbf{数据集成}（处理时间戳与单位不一致）。
+      \item \textbf{步骤三：特征工程（“特征决定了机器学习模型的上限”）}：五步——\textbf{特征创建 $\to$ 特征转换 $\to$ 特征提取（如 PCA）$\to$ 特征选择（减少过度拟合 Overfitting）$\to$ 评估迭代}；主流工具为 Pandas、Scikit-learn、Spark MLlib、H2O.ai；三大好处是\textbf{提高模型性能、降低计算成本、更好的可解释性}。
+    \end{itemize}
+  \item \exam{科学精神（相关性 vs 因果性）}：大数据擅长从全样本中挖掘\textbf{统计相关性}，但\textbf{相关不等于因果}；必须重视数据真实性（Veracity）防“垃圾进、垃圾出”，结合经济学因果推断与“人机协同（man + machine）”批判性审视黑箱输出。
+\end{enumerate}
+
+\subsection{金融大数据应用案例、风险与易错避坑}
+
+\begin{keybox}[课件精讲核心案例：京东供应链融资五步闭环]
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{长期合作}：签订长期采购协议，保障交易数据真实连续；
+  \item \textbf{数据驱动信用评估}：结合商城海量采销数据与应收账款历史构建信用模型；
+  \item \textbf{自动化融资}：在线申请、自动核额放款，\textbf{最快 3 分钟到账}；
+  \item \textbf{闭环还款}：商品售出后，京东内部财务系统\textbf{自动从销售结算款中扣贷}，大幅降低道德风险；
+  \item \textbf{物流与资金流实时风控}：核心企业强控制力有效缓释违约风险。
+\end{enumerate}
+\end{keybox}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{L{1.8cm}L{3.5cm}Y}
+\toprule
+\textbf{金融业态} & \textbf{核心应用场景} & \textbf{数据来源与落地机制} \\
+\midrule
+\textbf{银行业} & 客户画像、风险管控、运营优化 & 整合社交/电商/产业链数据画像；中小企业信用评分、反欺诈与反洗钱；业务自动化降本 \\
+\textbf{证券业} & 量化投资、智能投顾、合规监控 & 分析市场数据、新闻与社交情绪预测走势；机器学习定制组合；识别异常交易与市场操纵 \\
+\textbf{保险业} & 风险评估定价、反欺诈、理赔优化 & 结合健康记录与可穿戴设备定制健康险/寿险；分析历史索赔与社交行为识别骗保；快速理赔 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{warnbox}[第 2 讲判断题高频陷阱清单]
+\begin{enumerate}[leftmargin=*,nosep]
+  \item “大数据仅指数字数据量大（TB 级），不含图片和视频。” \incorrect\ 形式多样\textbf{不限于数字}，且为 \textbf{PB 级别起}。
+  \item “Value 特征指大数据单条信息价值密度高。” \incorrect\ 大数据\textbf{价值密度低}，需挖掘提炼隐藏模式。
+  \item “现代分布式集群可同时满足 C、A、P 三者。” \incorrect\ 违背 \textbf{CAP 不可能三角}。
+  \item “数据可视化只是分析后的美化附属，不算独立技术。” \incorrect\ 被视为\textbf{一门独立技术}，既是科学更是艺术。
+  \item “PostgreSQL 属 CP 型，DynamoDB 属 CP 型。” \incorrect\ 正确对应：\textbf{Bigtable $\to$ CP}、\textbf{DynamoDB $\to$ AP}、\textbf{PostgreSQL $\to$ CA}。
+\end{enumerate}
+\end{warnbox}
+
+\newpage
+
+% ====================================================================
+% 第 3 讲：金融科技的核心技术——云计算
+% ====================================================================
+\section{第 3 讲：金融科技的核心技术——云计算}
+
+\begin{notebox}[本讲考情定位与核心重难点]
+\textbf{模块定位}：模块 2《核心技术（ABCD）》中的 \textbf{C（Cloud Computing）}，核心定位为\textbf{提供算力，使算力像水、电、气一样拧开即用、按量付费}，属前 5 讲核心重点。\\
+\textbf{复习纪要明确点名考点}：基本原理五大关键词（\textbf{按需获取算力、远程访问、按量付费、资源池化、弹性伸缩}）、\textbf{IaaS/PaaS/SaaS 三种服务模式}、\textbf{五大部署模式（含专属云）}、\textbf{“东数西算”非科技部定义}。
+\end{notebox}
+
+\subsection{定义、水电气比喻与机构定义辨析}
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item \core{通用定义}：通过互联网\textbf{远程访问}庞大计算资源集合，用户\textbf{按需获取}算力、存储或应用服务，\textbf{无需了解和管理底层软硬件细节}，仅\textbf{按实际使用量付费}（CAPEX 转 OPEX）。
+  \item \core{NIST（2011）标准定义}：允许随时随地、便捷地、随需应变地从\textbf{可配置计算资源共享池}获取资源，并能以极少管理工作量实现快速供应与释放。
+  \item \core{中国科技部（2012）定义}：《中国云科技发展“十二五”专项规划》将\textbf{云计算}界定为互联网时代信息基础设施与应用服务模式的重要形态，是新一代信息技术集约化发展的必然趋势，以“资源聚合和虚拟化、应用服务和专业化、按需供给和灵便使用”提供高效能、低成本、低功耗服务。
+  \item \nb{最高频陷阱——“东数西算”}：“东数西算”是国家优化全国算力布局的重大战略，属于\textbf{不同机构给出的定义，非科技部定义}！
+\end{itemize}
+
+\subsection{云计算的核心特征（NIST 五大特征 + 四大扩展特征）}
+
+\begin{defbox}[NIST 五大基本特征与四大扩展特征]
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{按需自助服务（On-Demand Self-Service）}：用户自行申请和管理资源，\textbf{无需人工干预}；
+  \item \textbf{广泛的网络接入（Broad Network Access）}：多终端（桌面/移动）随时随地接入；
+  \item \textbf{资源池化（Resource Pooling）}：计算/存储/网络汇集为虚拟化共享池，用户\textbf{无需了解物理位置}；
+  \item \textbf{快速弹性伸缩（Rapid Elasticity）}：按负载自动（Automatic Scaling）快速扩容或缩容；
+  \item \textbf{可度量服务（Measured Service）}：监控计量资源消耗，提供清晰的\textbf{服务级别协议（SLA）}。
+  \item \textbf{四大扩展特征}：\textbf{易于维护}、\textbf{经济适用}、\textbf{安全性}（备份/加密/访问控制）、\textbf{随用随付（Pay-as-you-go）}。
+\end{enumerate}
+\end{defbox}
+
+\subsection{三大核心服务模式（IaaS / PaaS / SaaS）与智能云演进}
+
+\begin{center}
+\begin{tikzpicture}[
+  layer/.style={rectangle,draw=white,thick,minimum width=3.1cm,minimum height=0.58cm,align=center,font=\scriptsize\bfseries},
+  hdr/.style={rectangle,rounded corners=3pt,draw=boxgray,fill=bggray,thick,minimum width=3.1cm,minimum height=0.72cm,align=center,font=\footnotesize\bfseries}
+]
+  % Column Headers
+  \node[hdr] (H1) at (0,5.2) {传统自建 IT\\（全自管）};
+  \node[hdr] (H2) at (3.6,5.2) {\textbf{IaaS}\\基础设施即服务};
+  \node[hdr] (H3) at (7.2,5.2) {\textbf{PaaS}\\平台即服务};
+  \node[hdr] (H4) at (10.8,5.2) {\textbf{SaaS}\\软件即服务};
+
+  % Stack layers helper: 7 layers from y=0.6 to 4.35
+  \foreach \x/\usr in {0/7, 3.6/4, 7.2/2, 10.8/0} {
+    \foreach \idx/\lbl in {1/物理硬件与网络, 2/虚拟化层, 3/操作系统 OS, 4/中间件与数据库, 5/运行环境, 6/应用代码, 7/业务数据} {
+      \pgfmathsetmacro{\y}{0.45 + (\idx-1)*0.63}
+      \pgfmathtruncatemacro{\isusr}{(\idx > (7-\usr)) ? 1 : 0}
+      \ifnum\isusr=1
+        \node[layer,fill=boxorange!28,text=black] at (\x,\y) {\lbl};
+      \else
+        \node[layer,fill=boxblue!25,text=black] at (\x,\y) {\lbl};
+      \fi
+    }
+  }
+
+  % Footer examples
+  \node[align=center,font=\scriptsize,text width=3.1cm] at (0,-0.35) {重资产投入\\运维成本高};
+  \node[align=center,font=\scriptsize,text width=3.1cm] at (3.6,-0.35) {\textbf{最灵活}\\AWS / 阿里云 / Azure};
+  \node[align=center,font=\scriptsize,text width=3.1cm] at (7.2,-0.35) {\textbf{专注写代码与数据}\\GAE / Heroku / Serverless};
+  \node[align=center,font=\scriptsize,text width=3.1cm] at (10.8,-0.35) {\textbf{免安装即用}\\Salesforce / 钉钉 / Zoom};
+
+  % Legend
+  \node[rectangle,fill=boxorange!28,draw=boxorange,minimum width=0.5cm,minimum height=0.3cm] at (2.8,-1.15) {};
+  \node[right,font=\scriptsize\bfseries] at (3.15,-1.15) {用户自行管理};
+  \node[rectangle,fill=boxblue!25,draw=boxblue,minimum width=0.5cm,minimum height=0.3cm] at (6.4,-1.15) {};
+  \node[right,font=\scriptsize\bfseries] at (6.75,-1.15) {云服务商托管运维};
+\end{tikzpicture}
+\par\medskip
+{\small\textbf{图 3-1：云计算 IaaS / PaaS / SaaS 服务分层与管理责任边界对比图}}
+\end{center}
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item \exam{通用云向“智能云”演进}：\textbf{AIaaS}（人工智能即服务）、\textbf{AIPaaS}（AI 开发部署平台）、\textbf{MaaS}（模型即服务，\textbf{是 AIaaS 的子集}，强调大模型即用性，2022 年 LLM 爆发后云竞争从“卖算力”升级为“卖 AI 模型”）、\textbf{AISaaS}（AI 增强型终端应用，如智能客服）。
+\end{itemize}
+
+\subsection{五大部署模式对比（含专属云）}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{L{1.9cm}L{3.1cm}L{2.5cm}Y}
+\toprule
+\textbf{部署模式} & \textbf{归属与服务对象} & \textbf{安全与成本弹性} & \textbf{典型代表与金融场景} \\
+\midrule
+\textbf{公有云} & 第三方所有、面向公众多租户共享 & 成本最低、弹性最强；共享设施隔离度较低 & 阿里云、腾讯云、AWS；\textbf{众安保险}核心业务系统上阿里云 \\
+\textbf{私有云} & 专为\textbf{单一组织}构建（内部或\textbf{第三方托管}） & 安全性与控制权极高；前期成本高 & 大型商行核心系统、\textbf{中信百信银行}（基于百度智能云私有云） \\
+\textbf{社区云} & 服务于特定社区或行业成员 & 满足行业共性合规标准，成本共担 & \textbf{上海基层治理“社区云”}、行业金融云 \\
+\textbf{混合云} & 结合私有云与公有云，数据应用灵活流动 & 兼顾核心安全与外围弹性；跨云管理复杂 & 大中型金融机构主流选择（核心账务私有云 + 营销获客公有云） \\
+\textbf{专属云} & 为单一客户独享隔离的物理资源 & 物理级隔离合规 + 较好弹性运维 & \textbf{富途证券“金融专有云”}（依托腾讯云） \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{基本原理、九大核心技术与发展演进}
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item \core{基本原理}：将计算任务通过网络自动分拆至大量分布式计算机并行处理并汇总回传；核心关键词为\textbf{按需获取算力、远程访问、按量付费、资源池化、弹性伸缩}，并实行集中化统一监控管理。
+  \item \key{九大核心技术}：（1）\textbf{虚拟化技术}（实现云计算的关键，单物理机运行多独立 VM）；（2）\textbf{分布式存储}；（3）\textbf{面向服务的架构 SOA}（“一切皆服务”，自治、可重用、松耦合；单体架构“把鸡蛋放一个篮子” vs SOA“分篮存放、标准接口协同”；\textbf{微服务}由 SOA 演进衍生）；（4）\textbf{网格计算}（聚合成逻辑“超级计算机”）；（5）\textbf{分布式资源管理}；（6）\textbf{分布式编程模型}（MapReduce）；（7）\textbf{分布式数据管理}（BigTable/HBase）；（8）\textbf{平台管理技术}（监控/安全/计费）；（9）\textbf{智能管理平台}（\textbf{Docker} 容器化 + \textbf{Kubernetes/K8s} 编排，实现故障自愈与自动扩缩容）。
+  \item \nb{里程碑与四大未来趋势}：1965 年 Strachey 提出虚拟化 $\to$ 1999 年 Salesforce 开启 SaaS $\to$ \textbf{2006 年 AWS S3/EC2 标志 IaaS 商用，同年 Google CEO Eric Schmidt 首提“云计算”} $\to$ 2011 年 NIST 标准 $\to$ 2013 年 Docker $\to$ 2022 年大模型驱动 MaaS。未来趋向：更高安全隐私、\textbf{边缘计算 + 云计算}（下沉至数据源头降延迟）、\textbf{绿色云计算}、\textbf{量子云计算}。
+\end{itemize}
+
+\subsection{金融云五大标杆案例、安全合规与易错避坑}
+
+\begin{keybox}[金融领域五大标杆云案例（简答与综合题素材库）]
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{中国工商银行金融云}：基于 OpenStack 自研，覆盖 IaaS/PaaS/SaaS 三层；采用“\textbf{两地三中心}”高可用布局（分钟级调度）+ 容器分布式架构（秒级弹性伸缩），支撑春节红包、“双 11”峰值数万交易/秒。
+  \item \textbf{中信百信银行}：国内首个独立法人直销银行牌照（中信 70\% + 百度 30\%）；依托百度智能云建\textbf{私有云}，打造“百信金融大脑”，开放超 3000 个 API 接口对接 400 个生活场景。
+  \item \textbf{富途证券}：依托腾讯云建\textbf{金融专有云}，定制 \textbf{DDoS 攻击防护和协同防御方案}，高频交易高峰期弹性扩容、非高峰期缩容控成本。（另：阿里云行情服务接入 Tick 级数据）。
+  \item \textbf{众安保险}：中国首家互联网保险公司，核心系统搭建在\textbf{阿里云}上，实现与监管数据实时对接与“两地三中心”秒级灾备切换；结合 \textbf{OCR + 深度学习}自动识别医疗理赔单据。
+  \item \textbf{中国银联“银联云”}：2020 年推出，\textbf{多地多中心智网互联}，强调\textbf{从硬件到软件全栈自主可控}，支撑“云闪付”。（注：电子支付含 8 步流程与 7 类参与者，含认证中心 CA 与支付网关）。
+\end{enumerate}
+\end{keybox}
+
+\begin{warnbox}[第 3 讲判断题高频陷阱清单]
+\begin{enumerate}[leftmargin=*,nosep]
+  \item “东数西算”是我国科技部给出的云计算官方定义。 \incorrect\ 属不同机构定义/国家算力战略，\textbf{非科技部定义}。
+  \item “PaaS 用户需自行搭建数据库和中间件；SaaS 是最灵活的模式。” \incorrect\ PaaS 厂商已搭好运行环境/数据库/中间件，用户只管代码和数据；\textbf{IaaS 最灵活}。
+  \item “私有云必须建在企业自有物理机房，且公有云无法支撑持牌金融机构核心系统。” \incorrect\ 私有云可置于\textbf{第三方托管地点}；众安保险核心系统即搭建在阿里云公有云上。
+  \item “资源池化要求用户明确指定底层服务器物理位置。” \incorrect\ 用户\textbf{无需了解}物理位置即可按需访问。
+  \item “MaaS 包含 AIaaS，且边缘计算将彻底取代云计算。” \incorrect\ \textbf{MaaS 是 AIaaS 的子集}；边缘计算是与云计算\textbf{协同互补}。
+\end{enumerate}
+\end{warnbox}
+
+\newpage
+% ====================================================================
+% 第 4 讲：金融科技的核心技术——人工智能
+% ====================================================================
+\section{第 4 讲：金融科技的核心技术——人工智能}
+
+\begin{notebox}[本讲考情定位与核心重难点]
+\textbf{模块定位}：模块 2《核心技术（ABCD）》中的 \textbf{A（Artificial Intelligence）}，核心定位为\textbf{决策引擎（负责决策分析，如判断是否欺诈）}，属前 5 讲核心重点。\\
+\textbf{复习纪要明确点名考点}：追求\textbf{超越人类的超级智能}、按能力/Level 分类（\textbf{ANI / AGI / ASI}）、\textbf{1950 年代以来多峰多谷}、未来趋势（\textbf{量子计算、具身智能}）、\textbf{五大核心关键技术}（类比人类能力）、\textbf{机器学习三大/四大分类}、\textbf{神经网络基本结构（输入层/隐藏层/输出层）}。
+\end{notebox}
+
+\subsection{人工智能的定义与多维分类体系}
+
+\begin{defbox}[AI 定义与按能力/按功能分类]
+\begin{itemize}[leftmargin=*,nosep]
+  \item \core{核心定义}：通过计算机系统\textbf{模仿、增强、扩展并最终追求超越人类的超级智能}的一门计算机分支科学，旨在创造能以类似人类智能方式作出反应的智能机器。
+  \item \core{按能力/智能程度（Level）分类}：
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item \textbf{弱人工智能（ANI）}：执行特定任务、高度专业化、\textbf{缺乏泛化能力}；\textbf{已实现}并广泛应用（如 \textbf{AlphaGo}、语音助手、推荐系统）；
+      \item \textbf{强人工智能（AGI）}：可执行人类能执行的任何智力任务，具备跨领域学习适应能力；\textbf{当前研究热点}，技术挑战巨大；
+      \item \textbf{超人工智能（ASI）}：在几乎所有认知任务上远超最聪明人类，理论上可\textbf{自我改进并持续进化}；处于\textbf{理论探讨阶段}。
+    \end{enumerate}
+  \item \key{按功能（Functionality）四分类}：（1）\textbf{反应式 AI}（仅据当前输入反应、无记忆，如 \textbf{IBM 深蓝}）；（2）\textbf{有限记忆 AI}（利用短暂历史数据优化即时决策，如\textbf{自动驾驶}）；（3）\textbf{心智理论 AI}（理解人类情感动机，初步探索）；（4）\textbf{自我意识 AI}（意识到自身存在，科幻范畴）。
+\end{itemize}
+\end{defbox}
+
+\subsection{发展历程（多峰多谷）、三大技术层次与七大关键技术}
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item \key{1950 年代以来“多峰多谷”演进}：历经六阶段与三次浪潮，\textbf{并非一帆风顺}——\textbf{第一次浪潮}（1956 达特茅斯会议、逻辑推理 $\to$ 1973 莱特希尔报告引发首次“AI 冬天”）；\textbf{第二次浪潮}（1980s 专家系统如 DENDRAL、1986 Hinton 引入反向传播 $\to$ 知识获取成本高与日本第五代机失败致二次低谷；注：\textbf{2024 年诺贝尔物理学奖}授予 Hopfield 与 Hinton）；\textbf{第三次浪潮}（1993 至今，大数据+算力+深度学习，2012 AlexNet、AlphaGo 战胜李世石）。
+  \item \exam{未来四大趋势}：迈向强 AI/认知智能、\textbf{多模态学习}、\textbf{量子计算与 AI 结合（Quantum AI）}、\textbf{具身智能（Embodied AI）}、AI for Science、情感计算与\textbf{脑机接口（BCI）}。
+  \item \key{AI 三大技术层次（技术金字塔）}：\textbf{计算智能}（数据与规则，数字世界内运作）$\to$ \textbf{感知智能}（视觉/听觉等感官，能看能听与物理世界交互）$\to$ \textbf{认知智能}（知识理解、推理与高自主性决策）。
+\end{itemize}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{L{2.5cm}L{2.4cm}L{3.8cm}Y}
+\toprule
+\textbf{关键技术} & \textbf{类比人类能力} & \textbf{核心定位与机制} & \textbf{金融典型应用} \\
+\midrule
+\textbf{1. 机器学习（核心）} & 学习与归纳经验 & AI 底层基石，无明确编程下从数据总结规律 & 信用评分（FICO）、智能投顾（Wealthfront）、反欺诈 \\
+\textbf{2. 知识图谱（核心）} & 记忆联想与推理 & 结构化语义知识库，基本单元为\textbf{实体-关系-实体三元组}（自顶向下/自底向上） & 金融风控（分析股东结构与关联交易网络预警欺诈） \\
+\textbf{3. 自然语言处理 NLP（核心）} & 听懂、能说 & \textbf{“AI 皇冠上的明珠”}，演进至 Transformer（BERT/ChatGPT） & 24/7 智能客服、情感分析、投研研报生成与合同审查 \\
+\textbf{4. 人机交互 HMI/HCI（核心）} & 沟通与协作 & 用户中心设计（GUI/语音/触控/情感/脑机多模态） & 手机银行语音交互、网点智能服务机器人 \\
+\textbf{5. 计算机视觉 CV（核心）} & 能看（视觉感知） & 图像识别、物体检测、语义分割、图像生成（GANs） & 车险定损车辆损伤识别、OCR 证件单据提取 \\
+6. 生物特征识别 & 识人辨貌 & 生理（指纹/虹膜/人脸）或行为（声纹/步态）验证 & 远程人脸开户、指纹支付、高安全虹膜核验 \\
+7. AR / VR（同属 XR） & 沉浸式交互 & \textbf{AR} 现实叠加虚拟（Pokemon Go）；\textbf{VR} 完全虚拟环境 & 虚拟营业厅、沉浸式金融产品展示与培训 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{机器学习核心原理与四大分类}
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item \core{机器学习定义与六步工作流}：让计算机在\textbf{没有明确编程}的情况下通过经验（数据）学习改善行为（如垃圾邮件分类、挑西瓜）。工作流：数据收集 $\to$ 数据预处理 $\to$ 模型选择 $\to$ 模型训练（\textbf{梯度下降}寻优）$\to$ 评估与优化（验证集、\textbf{损失函数}、\textbf{交叉验证}调超参数、检\textbf{泛化能力}）$\to$ 部署。
+\end{itemize}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{L{2.2cm}L{2.6cm}L{3.6cm}Y}
+\toprule
+\textbf{学习类型} & \textbf{训练数据特征} & \textbf{核心机制与场景} & \textbf{代表算法} \\
+\midrule
+\textbf{监督学习} & \textbf{带标签}（labelled） & 学习输入到输出映射；分类与回归预测 & 线性/逻辑回归、SVM、决策树、随机森林、神经网络 \\
+\textbf{无监督学习} & \textbf{未标记}（unlabeled） & 自主发现内在结构；聚类、降维、关联规则 & \textbf{K-means 聚类}、\textbf{主成分分析 PCA}、分层聚类 \\
+\textbf{半监督学习} & 少量标记 + 大量未标记 & 缓解标注成本高问题；文本/图像分类 & 标签传播算法（LPA）、生成对抗网络（GANs） \\
+\textbf{强化学习} & 与环境交互获取反馈 & 试错策略以\textbf{最大化累积奖励}；游戏/自动驾驶 & Q-learning、深度 Q 网络（DQN）、策略梯度法 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{神经网络基本结构与深度学习}
+
+\begin{center}
+\begin{tikzpicture}[
+  innode/.style={circle,draw=boxblue,fill=bgblue,thick,minimum size=0.68cm,font=\scriptsize\bfseries},
+  hidnode/.style={circle,draw=boxorange,fill=bgorange,thick,minimum size=0.68cm,font=\scriptsize\bfseries},
+  outnode/.style={circle,draw=boxgreen,fill=bggreen,thick,minimum size=0.68cm,font=\scriptsize\bfseries},
+  lossbox/.style={rectangle,rounded corners=3pt,draw=boxred,fill=bgred,thick,minimum width=2.2cm,minimum height=1.2cm,align=center,font=\scriptsize\bfseries}
+]
+  % Input layer
+  \foreach \i in {1,2,3} {
+    \node[innode] (I\i) at (0, 3.2 - \i*0.95) {$x_{\i}$};
+  }
+  % Hidden layer 1
+  \foreach \j in {1,2,3,4} {
+    \node[hidnode] (H1\j) at (3.0, 3.65 - \j*0.95) {$h^{(1)}_{\j}$};
+  }
+  % Hidden layer 2
+  \foreach \k in {1,2,3,4} {
+    \node[hidnode] (H2\k) at (6.0, 3.65 - \k*0.95) {$h^{(2)}_{\k}$};
+  }
+  % Output layer
+  \foreach \m in {1,2} {
+    \node[outnode] (O\m) at (9.0, 2.75 - \m*0.95) {$\hat{y}_{\m}$};
+  }
+  % Loss box
+  \node[lossbox] (L) at (11.8, 1.32) {损失函数\\$L(\hat{y}, y)$\\衡量预测误差};
+
+  % Connections
+  \foreach \i in {1,2,3} {
+    \foreach \j in {1,2,3,4} {
+      \draw[boxgray!65,thin] (I\i) -- (H1\j);
+    }
+  }
+  \foreach \j in {1,2,3,4} {
+    \foreach \k in {1,2,3,4} {
+      \draw[boxgray!65,thin] (H1\j) -- (H2\k);
+    }
+  }
+  \foreach \k in {1,2,3,4} {
+    \foreach \m in {1,2} {
+      \draw[boxgray!65,thin] (H2\k) -- (O\m);
+    }
+  }
+  \draw[-{Stealth[length=2.2mm]},thick,boxgreen] (O1.east) -- (L.west);
+  \draw[-{Stealth[length=2.2mm]},thick,boxgreen] (O2.east) -- (L.west);
+
+  % Layer labels
+  \node[font=\footnotesize\bfseries,boxblue,align=center] at (0,-0.8) {输入层\\Input Layer};
+  \node[font=\footnotesize\bfseries,boxorange,align=center] at (4.5,-0.8) {隐藏层（多层即深度学习）\\权重 $w_{ij}$ + 偏置 $b$ + 激活函数（ReLU/Sigmoid/tanh）};
+  \node[font=\footnotesize\bfseries,boxgreen,align=center] at (9.0,-0.8) {输出层\\Output Layer};
+
+  % Forward & Backprop arrows
+  \draw[-{Stealth[length=2.8mm]},very thick,boxblue] (0.5,3.55) -- node[above,font=\scriptsize\bfseries] {前向传播（Feedforward）：逐层加权求和与非线性激活} (8.6,3.55);
+  \draw[-{Stealth[length=2.8mm]},very thick,boxred,dashed] (11.8,0.5) |- (11.8,-1.55) -- node[below,font=\scriptsize\bfseries] {反向传播（Backpropagation）：计算梯度，沿梯度反方向迭代更新权重与偏置} (3.0,-1.55) -- (3.0,-1.15);
+\end{tikzpicture}
+\par\medskip
+{\small\textbf{图 4-1：人工神经网络三层基本结构与前向/反向传播迭代学习闭环图}}
+\end{center}
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item \core{深度学习（Deep Learning）}：是\textbf{机器学习的一个子集}，包含\textbf{多个隐藏层}，最大优势在于\textbf{自动特征提取（Automatic Feature Extraction）}与强大表达能力；代表架构为 \textbf{CNN}（图像）、\textbf{RNN 与 Transformer}（NLP）。\textbf{三大缺点}：\textbf{算力需求高、训练时间长、可解释性差（算法黑箱）}。
+  \item \key{金融应用与标杆案例}：银行（智能客服、人脸/指纹/虹膜生物验证、智能投顾、反诈风控）；证券（智能投顾 \textbf{Wealthfront}、信用风控 \textbf{FICO}、\textbf{生成式 AI} 撰写研报与模拟策略）；保险（车险图像损伤精准定损、OCR 自动理赔、动态保费定价、无中介化推广）。
+  \item \key{大模型与伦理风险}：警惕\textbf{AI 幻觉}（看似合理实则错误）、\textbf{算法黑箱与歧视}、数据隐私及\textbf{两大 AI 公司被违规用于密码学研究}等前沿监管问题。
+\end{itemize}
+
+\begin{warnbox}[第 4 讲判断题高频陷阱清单]
+\begin{enumerate}[leftmargin=*,nosep]
+  \item “AlphaGo 战胜世界冠军说明其已达到强人工智能（AGI）水平。” \incorrect\ 缺乏泛化能力，仍属\textbf{弱人工智能（ANI）}。
+  \item “AI 自 1950 年代以来平稳发展、一帆风顺。” \incorrect\ 经历\textbf{多峰多谷}（两次“AI 冬天”）。
+  \item “无监督学习不需要数据；K-means 与 PCA 属于监督学习。” \incorrect\ 无监督学习同样需要大量\textbf{未标记数据}；K-means 与 PCA 属\textbf{无监督学习}。
+  \item “激活函数用于保持线性计算，反向传播用于输出预测结果。” \incorrect\ 激活函数用于\textbf{引入非线性}；前向传播输出结果，反向传播沿梯度反方向\textbf{更新权重与偏置}。
+  \item “深度学习等同于机器学习，且具有极强可解释性。” \incorrect\ 深度学习是机器学习的\textbf{子集}，缺点之一正是\textbf{可解释性差（算法黑箱）}。
+\end{enumerate}
+\end{warnbox}
+
+\newpage
+
+% ====================================================================
+% 第 5 讲：金融科技的核心技术——区块链
+% ====================================================================
+\section{第 5 讲：金融科技的核心技术——区块链}
+
+\begin{notebox}[本讲考情定位与核心重难点]
+\textbf{模块定位}：模块 2《核心技术（ABCD）》中的 \textbf{B（Blockchain）}，核心定位为\textbf{建立信任与传播价值}，属前 5 讲核心重点。\\
+\textbf{复习纪要明确点名考点}：去中心化数字账本本质、\textbf{四大核心特性}（去中心化/不可篡改/透明/安全）、关键技术（分布式账本、加密技术含公私钥、共识机制 PoW/PoS、\textbf{智能合约防卷款跑路}）、\textbf{四大链类型及应用场景}、比特币典型例子、\textbf{数字人民币（CBDC vs 私人数字货币）}及结合现实案例（如\textbf{淘宝}）。
+\end{notebox}
+
+\subsection{本质定义、核心价值、五层架构与链式防篡改机理}
+
+\begin{defbox}[区块链本质定义与核心价值]
+\begin{itemize}[leftmargin=*,nosep]
+  \item \core{本质定义}：一种\textbf{去中心化的数字记账技术}（底层本质也是数据库），通过 P2P 网络中多节点“集体共同记账”，将数据打包进按时间顺序以\textbf{前区块加密哈希值}相连的区块中，实现全程留痕、可追溯与几乎不可篡改（\textbf{“无限长火车”比喻}：篡改任一车厢货物会改变挂钩哈希，导致后续整列挂钩断开）。
+  \item \key{演进源头与核心价值}：雏形为 Haber \& Stornetta（1990）时间戳哈希链；\textbf{2008 年中本聪}提出比特币白皮书，2009 年上线。核心价值在于无需第三方中介建立\textbf{“数据信用”与“物的信用”}（课件案例：树图公链 + 蚂蚁数科 + 巡鹰集团将 4000 个换电柜转化为\textbf{我国首个公链 RWA 项目}）。
+  \item \key{四大核心特性}：\textbf{去中心化、不可篡改性、透明性、安全性}（衍生属性：无信任要求 Trustlessness、无单点故障的韧性 Resilience）。
+  \item \nb{五层平台架构（+激励层）}：\textbf{数据层}（区块/哈希/签名）$\to$ \textbf{网络层}（P2P 通信）$\to$ \textbf{共识层}（PoW/PoS/PBFT）$\to$ \textbf{合约层}（智能合约）$\to$ \textbf{应用层}（DApp/界面）；另含\textbf{激励层}（挖矿奖励）。
+\end{itemize}
+\end{defbox}
+
+\begin{center}
+\begin{tikzpicture}[
+  blk/.style={rectangle,rounded corners=3pt,draw=boxblue,fill=bgblue,thick,minimum width=3.9cm,minimum height=2.95cm,align=left,font=\scriptsize},
+  hdrbar/.style={rectangle,fill=boxblue,text=white,minimum width=3.9cm,minimum height=0.48cm,font=\scriptsize\bfseries,align=center}
+]
+  % Block 0
+  \node[blk] (B0) at (0,0) {};
+  \node[hdrbar,anchor=north] at (B0.north) {创世区块 Block 0};
+  \node[anchor=north west,font=\scriptsize,align=left] at ($(B0.north west)+(0.12,-0.55)$) {
+    \textbf{PrevHash}: \texttt{000000...}\\
+    \textbf{Timestamp}: $t_0$\\
+    \textbf{Nonce}: 2083236893\\
+    \textbf{Merkle Root}: \texttt{4a5e1e...}\\[3pt]
+    \rule{3.5cm}{0.3pt}\\
+    \textbf{区块体（交易数据）}\\
+    Tx0: 创世铸币交易
+  };
+
+  % Block 1
+  \node[blk] (B1) at (5.1,0) {};
+  \node[hdrbar,anchor=north] at (B1.north) {区块 Block 1};
+  \node[anchor=north west,font=\scriptsize,align=left] at ($(B1.north west)+(0.12,-0.55)$) {
+    \textbf{PrevHash}: \textcolor{boxblue}{\textbf{Hash(B0)}}\\
+    \textbf{Timestamp}: $t_1$\\
+    \textbf{Nonce}: 2573394689\\
+    \textbf{Merkle Root}: \texttt{0e3e23...}\\[3pt]
+    \rule{3.5cm}{0.3pt}\\
+    \textbf{区块体（交易数据）}\\
+    Tx1, Tx2, \textcolor{boxred}{\textbf{Tx3（若被篡改）}}
+  };
+
+  % Block 2
+  \node[blk] (B2) at (10.2,0) {};
+  \node[hdrbar,anchor=north] at (B2.north) {区块 Block 2};
+  \node[anchor=north west,font=\scriptsize,align=left] at ($(B2.north west)+(0.12,-0.55)$) {
+    \textbf{PrevHash}: \textcolor{boxblue}{\textbf{Hash(B1)}}\\
+    \textbf{Timestamp}: $t_2$\\
+    \textbf{Nonce}: 1639830024\\
+    \textbf{Merkle Root}: \texttt{9b0fc9...}\\[3pt]
+    \rule{3.5cm}{0.3pt}\\
+    \textbf{区块体（交易数据）}\\
+    Tx4, Tx5, Tx6...
+  };
+
+  % Chain links
+  \draw[-{Stealth[length=2.6mm]},very thick,boxblue] (B1.west |- 0,0.65) -- node[above,font=\scriptsize\bfseries] {哈希指针} (B0.east |- 0,0.65);
+  \draw[-{Stealth[length=2.6mm]},very thick,boxblue] (B2.west |- 0,0.65) -- node[above,font=\scriptsize\bfseries] {哈希指针} (B1.east |- 0,0.65);
+
+  % Tamper warning banner
+  \node[rectangle,rounded corners=3pt,draw=boxred,fill=bgred,thick,text width=13.7cm,align=center,font=\scriptsize\bfseries] (W) at (5.1,-2.25) {防篡改雪崩效应：若篡改 Block 1 中 Tx3 $\longrightarrow$ Block 1 哈希值剧变 $\longrightarrow$ 与 Block 2 中 PrevHash 不匹配导致链条断裂！\\攻击者须重算 Block 1 及之后全部区块的工作量证明（PoW），在算力与经济成本上几乎不可能。};
+  \draw[-{Stealth[length=2.2mm]},thick,boxred,dashed] (5.1,-1.48) -- (W.north);
+\end{tikzpicture}
+\par\medskip
+{\small\textbf{图 5-1：区块链链式哈希区块结构与不可篡改防伪机理图}}
+\end{center}
+
+\subsection{五大核心技术、比特币原理与四大链类型}
+
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \key{分布式账本（DLT）与 P2P 网络}：核心思想为“\textbf{数学共识取代人类信任}”，可结合\textbf{零知识证明（ZKP）}在透明账本中保护隐私；P2P 网络无中心服务器，节点既是客户端又是服务器。
+  \item \core{加密技术（非对称加密与哈希函数）}：
+    \begin{itemize}[leftmargin=*,nosep]
+      \item \textbf{对称加密}（加解密同密钥，如 AES/DES，密钥分发难）vs \textbf{非对称加密}（公钥 + 私钥，如 RSA/ECC）；
+      \item \textbf{小白与小红经典例证（必背防混！）}：\textbf{保密通信}用\textbf{接收方公钥加密、接收方私钥解密}；\textbf{数字签名}用\textbf{发送方私钥签名、接收方用发送方公钥验证}；
+      \item \textbf{哈希函数（数字指纹，如 SHA-256 输出 64 字符）六大特征}：\textbf{确定性、固定长度输出、极速计算、雪崩效应、不可逆性、抗碰撞性}。
+    \end{itemize}
+  \item \key{比特币四步交易与 PoW 挖矿}：创建并私钥签名 $\to$ 广播验证（验签名、验余额、\textbf{防双花}）$\to$ 进入交易池（mempool）并竞争 PoW 试错随机数 \textbf{Nonce}（\textbf{难于计算，易于验证}；每 10 分钟出块，总量恒定 \textbf{2100 万枚}）$\to$ 获区块奖励与手续费。PoW 本质是将\textbf{物理成本转化为数字安全}。
+  \item \core{智能合约（Smart Contracts）}：1994 年尼克$\cdot$萨博提出，“\textbf{代码即法律}”，具备自动执行、不可篡改、透明、去中心化特性；将资金锁定在链上合约，满足履约条件方自动划转，\textbf{从技术上避免“卷款跑路”与违约赖账}。
+\end{enumerate}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{L{1.9cm}L{2.5cm}L{3.1cm}Y}
+\toprule
+\textbf{区块链类型} & \textbf{控制主体与准入} & \textbf{去中心化与效率} & \textbf{代表平台与典型场景} \\
+\midrule
+\textbf{公有链} & 无单一控制、完全开放 & 去中心化最高、效率较慢 & 比特币、以太坊、树图公链；加密货币、DApp \\
+\textbf{私有链} & 单一组织完全控制 & 去中心化最低、速度最快 & 企业内部数据库管理、内部审计、高隐私场景 \\
+\textbf{联盟链} & 多机构共管、预选节点共识 & 多中心折中、效率较高 & \textbf{FISCO BCOS、长安链、蚂蚁链、LinkEye}；银行间清算等 B2B 场景 \\
+\textbf{混合链} & 公有+私有双层融合 & 兼顾透明与可控 & 供应链管理、金融服务、医疗健康、物联网 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item \nb{五大共识机制速查}：\textbf{PoW}（算力竞争，能耗大，比特币）、\textbf{PoS}（按持币量与时间，节能但可能“富者愈富”，以太坊 2.0）、\textbf{DPoS}（投票选代表，更快但更集中，EOS）、\textbf{PBFT}（实用拜占庭容错，需至少 \textbf{2/3 诚实节点}，适合联盟链 Hyperledger Fabric）、\textbf{PoET}（随机等待抽签，Sawtooth）。
+  \item \nb{1.0 / 2.0 / 3.0 演进（Melanie Swan）}：1.0 加密货币（比特币/莱特币/瑞波币）$\to$ 2.0 智能合约（2013 Vitalik Buterin 提出以太坊）$\to$ 3.0 大规模应用（可编程社会、价值互联网、DAO）。
+\end{itemize}
+
+\subsection{数字资产、数字货币分类、金融场景与易错避坑}
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item \key{NFT（非同质化代币）}：唯一标识、\textbf{不可分割}、可验证所有权，解决数字资产“无限复制、无真正所有权”痛点。
+  \item \core{数字货币四分对比}：\textbf{电子货币}（支付宝/微信/银行卡，法币电子化、不基于区块链）；\textbf{虚拟货币}（Q 币/游戏币，平台发行、不基于区块链）；\textbf{私人加密货币}（比特币/以太币，去中心化、币值波动大、无国家背书）；\textbf{法定数字货币 CBDC（数字人民币）}（\textbf{央行发行、中心化、央行直接负债、国家信用背书}，分零售型与批发型）。
+  \item \key{六大金融标杆案例}：跨境支付（\textbf{Ripple / XRP} 桥接替代传统 SWIFT）；供应链金融（\textbf{蚂蚁“双链通”}多级应收账款拆分转让）；证券交易（\textbf{T0、瑞士 SDX、纳斯达克 Linq}）；保险（\textbf{安盛 AXA Fizzy} 航班延误超 2 小时自动赔付）；征信（\textbf{LinkEye} 联盟链解多头借贷）；电商现实关联（如\textbf{淘宝}商品防伪溯源、智能合约担保防跑路）。
+  \item \nb{政策与风险}：2019 年 10 月 24 日中央政治局第十八次集体学习高度重视区块链，出台国标 GB/T 42752-2023；警惕\textbf{私钥/接口被攻破}（比特币暴跌案例）与不可寻回风险。
+\end{itemize}
+
+\begin{warnbox}[第 5 讲判断题高频陷阱清单]
+\begin{enumerate}[leftmargin=*,nosep]
+  \item “非对称加密中发送方用公钥签名、接收方用私钥验证。” \incorrect\ 数字签名是\textbf{发送方私钥签名、接收方用发送方公钥验证}。
+  \item “央行数字货币（数字人民币）与比特币一样是完全去中心化的。” \incorrect\ CBDC 是\textbf{中心化}的央行直接负债。
+  \item “支付宝和 Q 币属于基于区块链的数字货币。” \incorrect\ 二者分别为电子货币和虚拟货币，均\textbf{不基于区块链}。
+  \item “PoW 中其他节点验证 Nonce 同样需耗费巨大算力。” \incorrect\ PoW 特征是\textbf{难于计算、易于验证}，仅需一次哈希运算即可验证。
+  \item “银行间清算最适合部署在完全开放的公有链上。” \incorrect\ 最适合多机构共管的\textbf{联盟链}。
+\end{enumerate}
+\end{warnbox}
+
+\newpage
+
+% ====================================================================
+% 第 6 讲：金融科技的现实应用
+% ====================================================================
+\section{第 6 讲：金融科技的现实应用}
+
+\begin{notebox}[本讲考情定位与核心重难点]
+\textbf{考情定位}：复习纪要指出后两讲整体次重点，但明确点名本讲三大必看特色考点——\textbf{（1）数字人民币（DC/EP, e-CNY）}、\textbf{（2）去中心化金融（DeFi）}、\textbf{（3）财富科技（WealthTech）}，是解答 \textbf{25 分现实案例综合题} 的核心素材库。
+\end{notebox}
+
+\subsection{数字货币本质重构与数字人民币（e-CNY）双层运营体系}
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item \key{数字货币四特征与分类}：纯数字化、依赖电子系统、\textbf{部分类型具备可编程性}、交易效率高；按功能分为货币类（比特币/莱特币）、匿名币（Dash/Monero/Zcash）与\textbf{稳定币}（\textbf{USDT} 锚定美元但有储备透明度质疑、\textbf{DAI} 锚定一篮子资产、Libra/Diem）。
+  \item \nb{早期探索与双花问题}：1982 盲签名 $\to$ 1996 e-gold $\to$ 1998 戴伟 B-money $\to$ 2005 尼克$\cdot$萨博 Bitgold，均\textbf{未能解决“双花问题”}；直到 \textbf{2008 年比特币}解决去中心化与账本一致性。
+  \item \key{数字货币对货币本质的五句话重构}：用\textbf{数学证明}代替信任；用\textbf{代码}代替中介；稀缺性从政策转向数学；金融普惠从服务变为权利；货币从静态变为\textbf{可编程}。
+  \item \nb{数字支付包含关系}：从广义上讲，\textbf{数字支付是电子支付的一个子集}（切忌考反！）。
+\end{itemize}
+
+\begin{keybox}[特色必背：数字人民币（DC/EP 与 e-CNY）核心考点]
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \core{性质与版本演进}：央行发行的法定加密数字货币，具有\textbf{无限法偿性}（不得拒收），与实物人民币 1:1 兑换。\textbf{1.0 版本}旨在替代流通纸币 \textbf{M0}；\textbf{2.0 版本}已定位为\textbf{数字存款}。
+  \item \core{与支付宝/微信支付的本质区别}：支付宝、微信支付使用\textbf{商业银行存款货币}结算，属 \textbf{M1/M2} 级别数字化，\textbf{不具有 M0 级别法律效力}与无限法偿性。
+  \item \core{双层运营与可控匿名}：实行“\textbf{中央银行—商业银行}”双层运营体系（含央行发行系统、商行 e-CNY 系统、认证系统三大子系统）；采用\textbf{可控匿名性}（小额保护隐私，大额/可疑交易监管可追踪反洗钱）。个人可开数字钱包 1:1 兑付，企业支持\textbf{母子钱包}、H5 支付与免密协议支付。
+  \item \nb{研发历程}：2014 成立研究小组 $\to$ 2016 成立数研所 $\to$ 2017 年末确立双层运营与 M0 定位 $\to$ 2019--2020 深圳/苏州/雄安/成都试点（现扩至 17 省市 26 地区）$\to$ 2021 年 7 月发布研发进展白皮书。
+\end{enumerate}
+\end{keybox}
+
+\begin{center}
+\begin{tikzpicture}[
+  sysbox/.style={rectangle,rounded corners=4pt,draw=#1,fill=#1!12,thick,align=center,font=\scriptsize\bfseries,inner sep=6pt},
+  arr/.style={-{Stealth[length=2.4mm]},thick,#1}
+]
+  % Layer 1: PBOC
+  \node[sysbox=boxred,minimum width=13.2cm,minimum height=1.25cm] (PBOC) at (0,3.6) {};
+  \node[font=\footnotesize\bfseries,boxred] at (0,4.02) {第一层：中国人民银行（中心化发行与宏观调控，国家信用背书）};
+  \node[sysbox=boxred,fill=white,minimum width=3.8cm] (ISS) at (-4.1,3.35) {央行发行系统\\（生成与回笼 e-CNY）};
+  \node[sysbox=boxred,fill=white,minimum width=3.8cm] (ACS) at (0,3.35) {ACS 会计数据集中系统\\（扣除商业银行准备金）};
+  \node[sysbox=boxred,fill=white,minimum width=3.8cm] (AUTH) at (4.1,3.35) {认证系统\\（可控匿名与反洗钱监测）};
+
+  % Layer 2: Commercial Banks
+  \node[sysbox=boxblue,minimum width=13.2cm,minimum height=1.05cm] (CB) at (0,1.25) {\textbf{第二层：指定运营机构（六大国有银行、网商银行、招商银行等商业银行 e-CNY 系统）}\\向央行缴存 100\% 准备金获取 e-CNY $\quad\vert\quad$ 面向公众与企业提供 1:1 兑换、钱包开立与流通服务};
+
+  % Layer 3: Users
+  \node[sysbox=boxgreen,minimum width=5.9cm,minimum height=0.95cm] (U1) at (-3.6,-0.9) {\textbf{个人用户数字钱包}\\1:1 充值兑换 / 扫码支付 / 提现回银行卡};
+  \node[sysbox=boxorange,minimum width=5.9cm,minimum height=0.95cm] (U2) at (3.6,-0.9) {\textbf{企业用户对公钱包}\\母子钱包管理 / H5 支付 / 子钱包推送};
+
+  % Arrows Layer 1 <-> Layer 2
+  \draw[arr=boxred] (-2.8,2.98) -- node[left,font=\scriptsize,align=right] {1. 发行流程\\ACS 扣准备金后发放} (-2.8,1.78);
+  \draw[arr=boxblue] (2.8,1.78) -- node[right,font=\scriptsize,align=left] {2. 兑换变更请求\\请求变更 e-CNY 所有权} (2.8,2.98);
+
+  % Arrows Layer 2 <-> Layer 3
+  \draw[arr=boxgreen] (-3.6,0.72) -- node[left,font=\scriptsize] {分发 e-CNY} (U1.north);
+  \draw[arr=boxgreen] (-2.2,-0.42) -- node[right,font=\scriptsize] {现金/存款 1:1 兑换} (-2.2,0.72);
+  \draw[arr=boxorange] (3.6,0.72) -- node[right,font=\scriptsize] {对公结算与推送} (U2.north);
+\end{tikzpicture}
+\par\medskip
+{\small\textbf{图 6-1：数字人民币（e-CNY）“中央银行—商业银行”双层运营与发行兑换机制图}}
+\end{center}
+
+\subsection{去中心化金融（DeFi）与区块链三难困境}
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item \core{DeFi 定义与六大特性}：建立在区块链与智能合约之上、消除传统银行/交易所中介的点对点金融体系；六特性为\textbf{去中心化、无需许可（Permissionless）、透明性、匿名性、全球覆盖、可编程性（“货币乐高”）}。
+  \item \key{四大应用与四大风险}：应用包括\textbf{去中心化借贷、去中心化交易所（DEX）、稳定币、资产代币化}；四大风险为：（1）市场风险与高杠杆投机；（2）技术风险（\textbf{智能合约漏洞、预言机操纵、网络拥堵}）；（3）监管执法困难（责任主体难定）；（4）\textbf{再集中化风险}（在云服务、大数据池、大型矿池/验证者环节形成更不透明、更少监管的新集中点）。
+  \item \core{区块链三难困境（Vitalik Buterin）与四大缓解方案}：\textbf{安全性、去中心化、可扩展性（TPS，比特币仅约 7 TPS）}三者难以兼得。缓解方案：（1）\textbf{PoW 转 PoS}（以太坊 2.0）；（2）\textbf{分片（Sharding）}并行处理；（3）\textbf{状态通道}（比特币闪电网络、以太坊雷电网络，提速但\textbf{牺牲部分去中心化}）；（4）\textbf{侧链（Sidechains）}。
+  \item \exam{ICO vs STO vs IPO 辨析}：\textbf{ICO} 代币仅代表使用权/投票权，\textbf{不赋予公司所有权或股票}，缺乏证券法监管；\textbf{STO（证券型代币发行）}具有证券属性、\textbf{受各国证券法监管}，代表股票/债券/房地产等现实资产权益；\textbf{IPO} 为传统证券交易所发行股票。另有区块链供应链金融（围绕核心企业发行通证）、P2P 借贷与区块链众筹。
+\end{itemize}
+
+\subsection{财富科技（WealthTech）与易错避坑}
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item \core{财富科技定义与三大案例}：运用 \textbf{AI、大数据、机器学习、区块链}升级传统财富管理；案例包括\textbf{智能投顾}（\textbf{Betterment、Wealthfront}，按风险偏好自动配置组合）、资产管理预测优化、\textbf{数字经纪平台}（\textbf{Robinhood}，低/零佣金交易股票与 ETFs）。
+  \item \key{四大影响与四大挑战}：积极影响——（1）提升服务效率；（2）增强普惠水平（服务\textbf{“长尾客户”}）；（3）降低成本；（4）提高客户满意度。现实挑战——\textbf{数据安全与隐私保护、监管合规、技术人才短缺、算法偏见/透明度与问责问题}。
+\end{itemize}
+
+\begin{warnbox}[第 6 讲判断题高频陷阱清单]
+\begin{enumerate}[leftmargin=*,nosep]
+  \item “数字人民币与支付宝、微信支付一样属 M1/M2，且像比特币一样完全匿名。” \incorrect\ 数字人民币具\textbf{无限法偿性}（1.0 替代 M0，2.0 定位数字存款），采用\textbf{可控匿名}。
+  \item “从广义上讲，电子支付是数字支付的子集。” \incorrect\ \textbf{数字支付是电子支付的子集}。
+  \item “DeFi 彻底消除了任何形式的中心化风险。” \incorrect\ 存在显著\textbf{再集中化风险}（云服务/矿池/验证者）。
+  \item “参与 ICO 与 IPO 一样可获得公司股票和所有权。” \incorrect\ ICO 不获公司股票所有权；具证券属性并受证券法监管的是 \textbf{STO}。
+  \item “闪电网络等状态通道在不牺牲去中心化的前提下提升可扩展性。” \incorrect\ 状态通道会\textbf{牺牲部分去中心化}。
+\end{enumerate}
+\end{warnbox}
+
+\newpage
+
+% ====================================================================
+% 第 7 讲：金融科技伦理与监管
+% ====================================================================
+\section{第 7 讲：金融科技伦理与监管}
+
+\begin{notebox}[本讲考情定位与核心重难点]
+\textbf{考情定位}：模块 4《伦理与监管》，虽整体属次重点，但复习纪要反复强调\textbf{技术双刃剑属性、AI 幻觉、算法黑箱与歧视、网络安全与密码学安全、隐私保护与 RegTech（监管科技）}，是 \textbf{25 分开放性综合题} 风险剖析与治理对策子问的必用框架。
+\end{notebox}
+
+\subsection{技术双刃剑、三大安全威胁与七大伦理失范}
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item \core{技术双刃剑与科技向善}：技术本身中性，用得好降本增效普惠金融，用不好沦为诈骗作恶工具；必须坚持\textbf{“用的是正道、正义的”}，实现\textbf{金融效率与正义的有机统一}。
+  \item \key{三大安全威胁与七大对策}：
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item \textbf{网络安全威胁}：\textbf{DDoS 攻击}、\textbf{勒索病毒}、\textbf{钓鱼攻击}、渗透攻击，以及\textbf{密码学安全}（比特币私钥/接口被攻破大跌；两大 AI 公司被违规用于密码学研究）；
+      \item \textbf{数据安全威胁}：\textbf{数据泄露}、\textbf{第三方外包风险}、\textbf{API 接口漏洞}；
+      \item \textbf{业务安全威胁}：应用服务仿冒、网络金融钓鱼、\textbf{内部威胁}、监管合规平衡。
+      \item \textbf{七大安全对策}：沙盒监管（2017 贵阳区块链金融沙盒）、试点推广、先进加密、多因素身份验证、定期风险评估、员工安全培训、第三方尽职调查与审计。
+    \end{enumerate}
+  \item \core{七大伦理失范与三大伦理原则}：
+    \begin{itemize}[leftmargin=*,nosep]
+      \item \textbf{失范表现}：（1）\textbf{大数据杀熟与算法歧视}（精准宰割高粘性用户、继承历史数据偏差导致信贷歧视）；（2）\textbf{算法黑箱}（不可解释，消费者不知拒贷原因、监管难问责）；（3）\textbf{AI 幻觉}（输出看似合理实则错误）；（4）\textbf{隐私侵犯}（无同意收集/超范围数据滥用与泄露）；（5）\textbf{消费者操纵}（利用行为偏差诱导高风险决策）；（6）诚信缺失；（7）沦为金融犯罪工具（如利用区块链不可篡改实施诈骗）。
+      \item \textbf{三大伦理原则}：\textbf{诚信、公正和平等（普惠性）}；\textbf{向上向善和尊重人权（以人为本）}；\textbf{负责任的创新}。重要文件：央行《金融领域科技伦理指引》（2022）。
+    \end{itemize}
+\end{itemize}
+
+\subsection{金融科技监管、RegTech 与四大监管模式}
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item \core{监管核心命题与八大挑战}：好的监管在于\textbf{在金融安全与金融效率中寻找平衡}。八大挑战：跨界融合挑战分业监管、法律滞后创新、算法黑箱难评估、去中心化致监管真空（早期 P2P 野蛮生长）、监管人才技术不足、高频大数据加重负荷、跨地域加速风险传播（中小银行高息互联网存款突破地域限制）、跨国监管标准不一。
+  \item \core{监管科技（RegTech）与智能监管（SupTech）}：
+    \begin{itemize}[leftmargin=*,nosep]
+      \item \textbf{RegTech 定义}：基于大数据、AI 的穿透式监管与合规方法，\textbf{既服务监管部门也服务金融机构合规}；
+      \item \textbf{四大特点}：\textbf{自动化、实时监测、数据分析、系统集成}（无缝对接 CRM/会计软件）；
+      \item \textbf{五大应用}：\textbf{反洗钱（AML）、欺诈检测、审计跟踪、身份验证（KYC）、自动监管报告}；
+      \item \textbf{智能监管（SupTech）}：侧重监管当局侧用自动化与机器学习实现动态实时异常监测。
+    \end{itemize}
+\end{itemize}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{L{2.5cm}L{3.5cm}Y}
+\toprule
+\textbf{四大监管模式} & \textbf{核心机制与特点} & \textbf{国际与国内代表实践} \\
+\midrule
+\textbf{监管沙盒} & 提供受控“安全空间”，经\textbf{申请 $\to$ 测试 $\to$ 评估}三阶段验证创新 & \textbf{英国 FCA（2016.5 首推）}、新加坡 MAS、2017 贵阳沙盒、2019.12 央行多城试点 \\
+\textbf{区块链监管 Regchain} & \textbf{“声誉链 + 交易链”双重架构}，实时监控、数据共享、提透明降成本 & 去中心化穿透式实时监管 \\
+\textbf{创新中心} & 监管部门设专门平台，提供政策咨询与合规指导 & 北京市金融科技示范区（一站式服务） \\
+\textbf{创新加速器} & 政府提供\textbf{资金、技术、市场准入、合规指导}助企业规模化 & 政府主导孵化与加速计划 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item \nb{五国国际监管速记}：\textbf{美国 CFPB}（相对宽松、\textbf{无异议函政策}、功能性监管）；\textbf{德国}（“命令与服从”、\textbf{规则型监管}）；\textbf{英国 FCA}（2016.5 首推\textbf{监管沙盒}）；\textbf{日本}（\textbf{包容式}架构）；\textbf{新加坡 MAS}（监管沙盒）。
+  \item \key{我国金融科技监管演进与“网格式”框架}：三阶段——\textbf{鼓励创新}（2013--2015）$\to$ \textbf{加强监管}（2016 互金专项整治、法制化）$\to$ \textbf{综合监管与创新支持并重}（2017.5 央行成立金融科技委员会、2019.12 监管沙盒试点）。监管模式形成垂直“\textbf{中央为主、地方为辅}”+ 水平“\textbf{条块结合}”的\textbf{“网格式”监管}；趋势为\textbf{“规则+原则”}、中国监管沙盒、\textbf{RegTech 与“穿透式”监管}、立体化协同监管。
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[
+  rbox/.style={rectangle,rounded corners=4pt,draw=#1,fill=#1!12,thick,align=left,font=\scriptsize,inner sep=5pt},
+  cbox/.style={rectangle,rounded corners=4pt,draw=#1,fill=#1!15,thick,align=center,font=\scriptsize\bfseries,inner sep=5pt},
+  arr/.style={-{Stealth[length=2.3mm]},thick,#1}
+]
+  % Left: Risks
+  \node[rbox=boxred,text width=4.0cm] (R) at (0,0) {
+    \textbf{\textcolor{boxred}{金融科技双刃剑风险源}}\\[2pt]
+    1. \textbf{安全威胁}：DDoS/勒索/API漏洞/私钥密码学安全\\
+    2. \textbf{伦理失范}：AI 幻觉、算法黑箱、大数据杀熟与歧视、隐私侵犯、消费者操纵\\
+    3. \textbf{监管挑战}：跨界融合、法律滞后、跨地域外溢
+  };
+
+  % Middle Top: Sandbox
+  \node[cbox=boxorange,text width=4.1cm] (S) at (5.3,1.25) {
+    \textbf{监管沙盒安全空间}\\
+    申请 $\to$ 受控测试 $\to$ 评估\\
+    （平衡安全与效率）
+  };
+
+  % Middle Bottom: RegTech
+  \node[cbox=boxblue,text width=4.1cm] (T) at (5.3,-1.05) {
+    \textbf{监管科技（RegTech）引擎}\\
+    自动化 $\vert$ 实时监测 $\vert$ 数据分析 $\vert$ 集成\\
+    应用：KYC / AML / 反欺诈 / 审计跟踪
+  };
+
+  % Right: Governance
+  \node[rbox=boxgreen,text width=4.0cm] (G) at (10.6,0) {
+    \textbf{\textcolor{boxgreen}{立体化协同治理目标}}\\[2pt]
+    1. \textbf{穿透式与动态监管}：看清资金来源、中间环节与投向\\
+    2. \textbf{“网格式”框架}：中央为主地方为辅 + 条块结合\\
+    3. \textbf{科技向善}：诚信公正、以人为本、负责任创新
+  };
+
+  % Arrows
+  \draw[arr=boxred] (R.east) -- (S.west);
+  \draw[arr=boxred] (R.east) -- (T.west);
+  \draw[arr=boxorange] (S.east) -- (G.west);
+  \draw[arr=boxblue] (T.east) -- (G.west);
+  \draw[arr=boxpurple,dashed] (G.south) |- (10.6,-2.55) -- node[below,font=\scriptsize\bfseries,boxpurple] {动态反馈闭环：迭代修订“规则 + 原则”监管政策，推动国际标准协同（FSB/IMF）} (0,-2.55) -- (R.south);
+\end{tikzpicture}
+\par\medskip
+{\small\textbf{图 7-1：金融科技双刃剑风险与 RegTech 穿透式监管动态闭环图}}
+\end{center}
+
+\begin{warnbox}[第 7 讲判断题高频陷阱清单]
+\begin{enumerate}[leftmargin=*,nosep]
+  \item “AI 基于客观历史数据自动决策，可彻底消除信贷歧视。” \incorrect\ 会继承数据/模型偏差引发\textbf{算法歧视}，且存在\textbf{算法黑箱}与\textbf{AI 幻觉}。
+  \item “监管沙盒等于对金融科技企业放任不管、零监管。” \incorrect\ 是在\textbf{受控安全空间}内经申请、测试、评估三阶段隔离风险的审慎测试。
+  \item “RegTech 只供监管部门使用，与金融机构无关。” \incorrect\ RegTech 兼顾\textbf{监管部门穿透监测}与\textbf{金融机构合规自动化}（KYC/AML/自动报送）。
+  \item “传统分业监管可完全覆盖金融科技跨界业务。” \incorrect\ 易产生监管真空（如 P2P、高息互联网存款），需转向\textbf{功能性、穿透式、跨界协同监管}。
+\end{enumerate}
+\end{warnbox}
+
+\end{document}

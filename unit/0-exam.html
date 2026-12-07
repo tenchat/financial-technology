@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>考情总览与备考攻略 · 金融科技</title>
+  <link rel="stylesheet" href="../unit.css">
+  <link rel="stylesheet" href="../theme-apple-frost.css">
+  <style>
+    .btn-outline {
+      border: 1px solid var(--theme);
+      background: var(--theme-soft);
+      color: var(--theme);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .btn-outline:hover {
+      background: var(--theme);
+      color: #ffffff;
+    }
+    .btn-outline.btn-xs {
+      padding: 3px 10px;
+      font-size: 0.74rem;
+    }
+    .term-name {
+      font-weight: 700;
+      color: var(--theme-dark);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+    .mini-box {
+      background: var(--theme-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .mini-box h4 {
+      margin: 0 0 6px !important;
+      padding: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      color: var(--theme-dark);
+      font-size: 0.94rem;
+    }
+    .flow-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 10px 0;
+      padding: 12px 14px;
+      background: var(--theme-soft);
+      border: 1px dashed var(--theme);
+      border-radius: 12px;
+      font-weight: 700;
+      color: var(--theme-dark);
+      font-size: 0.9rem;
+    }
+    .flow-step {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .flow-arrow {
+      color: var(--theme);
+      font-weight: 800;
+    }
+    .nav-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body data-unit-id="0">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">考前总纲 · 期末复习课堂纪要 × 7 讲官方课件精炼</span>
+        <span class="hero-star-pill s5">★★★★★ 必读</span>
+      </div>
+      <h1>《金融科技》考情总览、核心权重与闭卷高分攻略</h1>
+      <div class="hero-tags">
+        <span class="hero-tag">🔒 闭卷考试（严禁带书）</span>
+        <span class="hero-tag">💯 15选择 + 30简答 + 30判断 + 25综合</span>
+        <span class="hero-tag">🔥 核心重点：前 5 讲（导论 + ABCD）</span>
+        <span class="hero-tag">⚠️ 判断必先给立场再说理由</span>
+        <span class="hero-tag">🎓 重庆大学经管学院 · 刘定副教授</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="blueprint">题型与范围</button>
+        <button class="nav-tab" type="button" data-target="key-terms">🎯 高频辨析与术语</button>
+        <button class="nav-tab" type="button" data-target="stars">📊 全书星级权重图</button>
+        <button class="nav-tab" type="button" data-target="pitfalls">⚠️ 失分红线与避坑</button>
+        <button class="nav-tab" type="button" data-target="templates">📝 高分答题模板</button>
+        <button class="nav-tab" type="button" data-target="summary-doc">📋 期末复习纪要</button>
+      </div>
+      <div class="nav-tools">
+        <button class="recite-btn" id="reciteToggle" type="button">🧠 默写模式</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <!-- Section 1: Blueprint -->
+    <section class="section active" id="section-blueprint">
+      <div class="card kp-card" data-stars="5">
+        <div class="card-header">
+          <h2>一、期末闭卷考试题型与分值分布（总计 100 分）</h2>
+          <span class="star-badge s5">★★★★★ 核心考情</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>题型</th>
+                <th>题量</th>
+                <th>分值</th>
+                <th>考点提示</th>
+                <th>考查重点与作答策略（源自《复习重点.md》）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>一、选择题</strong></td>
+                <td>5 题</td>
+                <td><strong>15 分</strong>（3分/题）</td>
+                <td>❌ 无提示</td>
+                <td>部分题目表述可能与以往不同，<strong>切忌凭记忆秒选</strong>，必须逐字仔细审题。高频考查大数据定义、东数西算归属、IaaS/PaaS/SaaS、ANI/AGI/ASI、四类链等基础概念。</td>
+              </tr>
+              <tr>
+                <td><strong>二、简答题</strong></td>
+                <td>3 题</td>
+                <td><strong>30 分</strong>（10分/题）</td>
+                <td>✅ 有提示</td>
+                <td>主要考查基本概念与技术思想，<strong>绝不能只写一句话</strong>！必须结合课上讲的例子、新闻或小组案例进行<strong>适当展开</strong>（如微众银行、京东供应链、工行金融云、数字人民币等）。</td>
+              </tr>
+              <tr>
+                <td><strong>三、判断题</strong></td>
+                <td>3 题</td>
+                <td><strong>30 分</strong>（10分/题）</td>
+                <td>✅ 有提示</td>
+                <td><strong>最高失分红线</strong>：必须<strong>先给出明确立场（对/错）</strong>，再阐述理由；未给立场或未给理由最多得一半分，<strong>蒙对不给分</strong>。若参考答案为“错”，但你能用严密逻辑说服老师其“对”成立，同样可得分！</td>
+              </tr>
+              <tr>
+                <td><strong>四、开放性综合题</strong></td>
+                <td>1 大题（多小问）</td>
+                <td><strong>25 分</strong></td>
+                <td>背景材料自足</td>
+                <td>基于 <strong>2026 年全球金融科技真实新闻案例</strong>提炼，提供详尽背景材料；要求运用金融基本活动（<code>pay/invest/save/borrow/lend</code>）、ABCD 核心技术及伦理监管视角分小问充分展开。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout exam">
+          <div class="callout-title">🔥 课程定位与四大模块考核权重（必读）</div>
+          <p><strong>1. 考核范围划分</strong>：课程侧重<strong>科技理论与核心技术思想（技术 idea）</strong>，不考写代码或硬推公式。<strong>前 5 讲（金融科技导论 + 大数据 + 云计算 + 人工智能 + 区块链）为相对核心重点</strong>；后 2 讲（现实应用 + 伦理与监管）整体考查比重较低，但<strong>数字人民币、DeFi、财富科技、淘宝等现实案例、AI 幻觉、算法黑箱/歧视、网络安全、隐私与 RegTech</strong> 极易融入判断题与 25 分开放性综合题！</p>
+          <div class="flow-chain">
+            <span class="flow-step">模块1：内涵与理论（第1讲 ★★★★★）</span><span class="flow-arrow">→</span>
+            <span class="flow-step">模块2：核心技术 ABCD（第2–5讲 ★★★★★）</span><span class="flow-arrow">→</span>
+            <span class="flow-step">模块3：现实应用（第6讲 ★★★★）</span><span class="flow-arrow">→</span>
+            <span class="flow-step">模块4：伦理与监管（第7讲 ★★★）</span>
+          </div>
+          <p><strong>2. 贯穿全卷的价值主线</strong>：老师反复强调<strong>技术的“双刃剑”属性</strong>——用得好带来效率提升与普惠金融，用不好则沦为作恶或欺诈工具；答题时（尤其综合题和伦理判断题）务必体现<strong>科技向善、守正创新与穿透式监管</strong>意识。</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="mini-box">
+            <h4>☁️ 云计算 (Cloud)</h4>
+            <p><strong>提供算力</strong>，让算力像水、电、气一样按需获取、弹性伸缩。</p>
+          </div>
+          <div class="mini-box">
+            <h4>📊 大数据 (Big Data)</h4>
+            <p><strong>提供数据资源</strong>，PB 级起、海量多样化，缓解信息不对称。</p>
+          </div>
+          <div class="mini-box">
+            <h4>🧠 人工智能 (AI)</h4>
+            <p><strong>决策引擎</strong>，模拟并追求超越人类智能，负责风控、定价与反欺诈。</p>
+          </div>
+          <div class="mini-box">
+            <h4>🔗 区块链 (Blockchain)</h4>
+            <p><strong>信任骨架</strong>，去中心化数字账本，解决陌生环境下的信任与价值传递。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Key Terms & Contrasts -->
+    <section class="section" id="section-key-terms">
+      <div class="card kp-card" data-stars="5">
+        <div class="card-header">
+          <h2>二、高频核心概念与易混辨析速背（配合右上角 🧠 默写模式）</h2>
+          <span class="star-badge s5">★★★★★ 必背核心</span>
+        </div>
+        <p style="margin-bottom:12px;">点击右上角 <strong>🧠 默写模式</strong> 可将下表所有加粗关键词打模糊遮罩，点击任意一处独立揭晓自测！</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:18%;">考点板块</th>
+                <th style="width:24%;">高频概念 / 辨析对</th>
+                <th>标准口径与必背关键词</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>第1讲 · 导论</td>
+                <td><span class="term-name">金融科技 vs 科技金融</span></td>
+                <td><strong>金融科技（FinTech）</strong>落脚点是<strong>金融</strong>，指<strong>技术驱动的金融创新</strong>；<strong>科技金融（Tech Finance）</strong>落脚点是<strong>金融服务于科技型企业</strong>，关键词为<strong>投早、投小、投长期、耐心资本、长期资本</strong>。</td>
+              </tr>
+              <tr>
+                <td>第1讲 · 导论</td>
+                <td><span class="term-name">核心价值与基本活动</span></td>
+                <td>核心价值：以<strong>更低的成本、更方便的方式</strong>让更多人享受金融服务（缓解<strong>信息不对称</strong>、降低<strong>交易成本</strong>）；分析视角用五个基本活动词：<strong>pay、invest、save、borrow、lend</strong>。</td>
+              </tr>
+              <tr>
+                <td>第1讲 · 导论</td>
+                <td><span class="term-name">微众银行组织形态</span></td>
+                <td>微众银行属于 <strong>New Banking（新型原生数字银行）</strong>，而非传统银行线上化转型而来的 <strong>Digital Banking</strong>。</td>
+              </tr>
+              <tr>
+                <td>第1讲 · 导论</td>
+                <td><span class="term-name">发展阶段演进</span></td>
+                <td>通用阶段：<strong>1.0 电子化 → 2.0 信息化 → 3.0 深度融合 → 4.0 智能化</strong>；我国路径：<strong>电子化 → 线上化 → 深度融合 → 智能化</strong>。</td>
+              </tr>
+              <tr>
+                <td>第2讲 · 大数据</td>
+                <td><span class="term-name">大数据定义与 5V 特征</span></td>
+                <td>指<strong>海量、多样化</strong>的数据（形式多样且<strong>不限于数字</strong>）；具备 <strong>5V</strong> 特征：<strong>Volume（量大，PB 级别起）</strong>、<strong>Velocity（高速）</strong>、<strong>Variety（多样）</strong>、<strong>Value（价值密度低）</strong>、<strong>Veracity（真实性）</strong>。</td>
+              </tr>
+              <tr>
+                <td>第2讲 · 大数据</td>
+                <td><span class="term-name">分布式系统 CAP 定理</span></td>
+                <td><strong>一致性（C）</strong>、<strong>可用性（A）</strong>、<strong>分区容错性（P）</strong>构成<strong>不可能三角</strong>，分布式系统中三者不可同时满足，最多同时满足两项（CP 或 AP）。</td>
+              </tr>
+              <tr>
+                <td>第2讲 · 大数据</td>
+                <td><span class="term-name">数据可视化地位</span></td>
+                <td><strong>数据可视化</strong>本身被视为<strong>一门独立的技术</strong>，而非附属绘图环节。</td>
+              </tr>
+              <tr>
+                <td>第3讲 · 云计算</td>
+                <td><span class="term-name">云计算五大基本原理</span></td>
+                <td><strong>按需获取算力</strong>、<strong>远程访问</strong>、<strong>按量付费</strong>、<strong>资源池化</strong>、<strong>弹性伸缩</strong>（把算力变成水电气）。</td>
+              </tr>
+              <tr>
+                <td>第3讲 · 云计算</td>
+                <td><span class="term-name">三大服务与五大部署</span></td>
+                <td>服务模式：<strong>IaaS（基础设施）</strong>、<strong>PaaS（平台）</strong>、<strong>SaaS（软件）</strong>（拓展智能云 MaaS）；部署模式：<strong>公有云、私有云、社区云、混合云、专属云</strong>。</td>
+              </tr>
+              <tr>
+                <td>第3讲 · 云计算</td>
+                <td><span class="term-name">“东数西算”口径辨析</span></td>
+                <td><strong>高频单选/判断坑</strong>：“东数西算”属于不同机构给出的定义，<strong>并非科技部定义</strong>。</td>
+              </tr>
+              <tr>
+                <td>第4讲 · 人工智能</td>
+                <td><span class="term-name">AI 定义与三级分类</span></td>
+                <td>模仿人类智能思考与处理任务，最终追求<strong>超越人类的超级智能</strong>；按能力（level）分为<strong>弱人工智能（ANI）</strong>、<strong>强人工智能（AGI）</strong>、<strong>超强人工智能（ASI）</strong>。</td>
+              </tr>
+              <tr>
+                <td>第4讲 · 人工智能</td>
+                <td><span class="term-name">AI 发展史与未来趋势</span></td>
+                <td>自 <strong>1950 年代</strong>起步，经历<strong>多峰多谷</strong>（两次“AI 冬天”），并非一帆风顺；未来前沿趋势包括<strong>量子计算</strong>与<strong>具身智能</strong>。</td>
+              </tr>
+              <tr>
+                <td>第4讲 · 人工智能</td>
+                <td><span class="term-name">五大技术与机器学习</span></td>
+                <td>五大关键技术（一对一类比人类能力）：<strong>机器学习、知识图谱、自然语言处理、人机交互、计算机视觉</strong>；机器学习分类：<strong>有监督、无监督、半监督</strong>（及强化学习）；神经网络三层结构：<strong>输入层、隐藏层、输出层</strong>。</td>
+              </tr>
+              <tr>
+                <td>第5讲 · 区块链</td>
+                <td><span class="term-name">本质、四特性与四技术</span></td>
+                <td>本质是<strong>去中心化的数字账本</strong>（底层也是数据库）；四大特性：<strong>去中心化、不可篡改、透明、安全</strong>；四大核心技术：<strong>分布式账本、加密技术（公钥/私钥/哈希）、共识机制（PoW/PoS）、智能合约</strong>。</td>
+              </tr>
+              <tr>
+                <td>第5讲 · 区块链</td>
+                <td><span class="term-name">四类链与智能合约</span></td>
+                <td>链类型：<strong>公有链、私有链、联盟链、混合链</strong>；<strong>智能合约</strong>可自动执行条件，有效避免<strong>卷款跑路</strong>与违约欺诈。</td>
+              </tr>
+              <tr>
+                <td>第6讲 · 现实应用</td>
+                <td><span class="term-name">数字人民币 (e-CNY)</span></td>
+                <td>法定数字货币（CBDC），采用<strong>中央银行—商业银行双层运营体系</strong>、<strong>可控匿名</strong>、支持双离线与智能合约；与微信/支付宝（商业银行存款支付工具）及私人加密货币（比特币）本质不同。</td>
+              </tr>
+              <tr>
+                <td>第6讲 · 现实应用</td>
+                <td><span class="term-name">DeFi 与财富科技</span></td>
+                <td><strong>DeFi（去中心化金融）</strong>基于公链与智能合约重构借贷/交易，受限于<strong>区块链三难困境</strong>；传统财富管理借助大数据与 AI 升级为<strong>财富科技（WealthTech，如智能投顾）</strong>，惠及长尾客户。</td>
+              </tr>
+              <tr>
+                <td>第7讲 · 伦理监管</td>
+                <td><span class="term-name">五大风险与 RegTech</span></td>
+                <td>五大核心风险：<strong>AI 幻觉</strong>、<strong>算法黑箱</strong>、<strong>算法歧视（大数据杀熟）</strong>、<strong>网络安全与密码学安全（如私钥攻破）</strong>、<strong>数据隐私侵犯</strong>；对应<strong>监管科技（RegTech）</strong>与<strong>监管沙盒</strong>。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Chapter Stars & Jump Matrix -->
+    <section class="section" id="section-stars">
+      <div class="card kp-card" data-stars="5">
+        <div class="card-header">
+          <h2>三、全书 7 讲星级权重与一键复习导航矩阵</h2>
+          <span class="star-badge s5">★★★★★ 战略分配</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>章节</th>
+                <th>重要程度</th>
+                <th>预计权重</th>
+                <th>高频命题点</th>
+                <th>直达复习</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>第1讲 金融科技导论</strong></td>
+                <td><span class="star-badge s5">★★★★★</span></td>
+                <td>~20%</td>
+                <td>金融科技 vs 科技金融、核心价值、微众银行 New Banking、ABCD 定位、1.0–4.0 演进、六大理论</td>
+                <td><button class="btn-outline btn-xs" type="button" data-jump-unit="1">进入第1讲 →</button></td>
+              </tr>
+              <tr>
+                <td><strong>第2讲 大数据</strong></td>
+                <td><span class="star-badge s5">★★★★★</span></td>
+                <td>~15%</td>
+                <td>大数据定义（不限于数字）、5V（PB起）、CAP 不可能三角、数据可视化独立技术、京东供应链案例</td>
+                <td><button class="btn-outline btn-xs" type="button" data-jump-unit="2">进入第2讲 →</button></td>
+              </tr>
+              <tr>
+                <td><strong>第3讲 云计算</strong></td>
+                <td><span class="star-badge s5">★★★★★</span></td>
+                <td>~15%</td>
+                <td>五大原理、IaaS/PaaS/SaaS、五大部署模式（含专属云）、东数西算非科技部定义、金融云案例</td>
+                <td><button class="btn-outline btn-xs" type="button" data-jump-unit="3">进入第3讲 →</button></td>
+              </tr>
+              <tr>
+                <td><strong>第4讲 人工智能</strong></td>
+                <td><span class="star-badge s5">★★★★★</span></td>
+                <td>~15%</td>
+                <td>ANI/AGI/ASI、1950年代多峰多谷、五大关键技术与人脑类比、机器学习分类、神经网络三层结构</td>
+                <td><button class="btn-outline btn-xs" type="button" data-jump-unit="4">进入第4讲 →</button></td>
+              </tr>
+              <tr>
+                <td><strong>第5讲 区块链</strong></td>
+                <td><span class="star-badge s5">★★★★★</span></td>
+                <td>~15%</td>
+                <td>去中心化账本、四大特性、四大技术（公钥/私钥/PoW/PoS/智能合约防跑路）、四类链、比特币</td>
+                <td><button class="btn-outline btn-xs" type="button" data-jump-unit="5">进入第5讲 →</button></td>
+              </tr>
+              <tr>
+                <td><strong>第6讲 现实应用</strong></td>
+                <td><span class="star-badge s4">★★★★</span></td>
+                <td>~12%</td>
+                <td>数字人民币（1.0/2.0、双层运营、可控匿名）、DeFi 与三难困境、财富科技、淘宝等现实案例</td>
+                <td><button class="btn-outline btn-xs" type="button" data-jump-unit="6">进入第6讲 →</button></td>
+              </tr>
+              <tr>
+                <td><strong>第7讲 伦理与监管</strong></td>
+                <td><span class="star-badge s3">★★★</span></td>
+                <td>~8%</td>
+                <td>技术双刃剑、AI 幻觉/算法黑箱/歧视/隐私/密码学安全、监管沙盒、RegTech 与穿透式监管</td>
+                <td><button class="btn-outline btn-xs" type="button" data-jump-unit="7">进入第7讲 →</button></td>
+              </tr>
+              <tr>
+                <td><strong>全景导图 &amp; 试卷中心</strong></td>
+                <td><span class="star-badge s5">★★★★★</span></td>
+                <td>冲刺提分</td>
+                <td>708 节点 XMind 4 级全景导图 + 5 套仿真闭卷模拟卷（A–E）与 166 页全套印刷 PDF</td>
+                <td>
+                  <button class="btn-outline btn-xs" type="button" data-jump-unit="mindmap">🗺️ 导图</button>
+                  <button class="btn-outline btn-xs" type="button" data-jump-unit="materials">📄 试卷</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Pitfalls -->
+    <section class="section" id="section-pitfalls">
+      <div class="card kp-card" data-stars="5">
+        <div class="card-header">
+          <h2>四、考场失分红线与 Top 10 高频避坑清单</h2>
+          <span class="star-badge s5">★★★★★ 致命红线</span>
+        </div>
+        <div class="callout warn">
+          <div class="callout-title">⚠️ 老师课堂反复强调的三条评分红线</div>
+          <p><strong>红线 1（判断题 30 分）</strong>：<strong>未写明确立场（对/错）或只写对错不写理由，最多得一半分；蒙对不给分！</strong>必须第一句亮明立场，随后分 2–3 点严谨说理。</p>
+          <p><strong>红线 2（简答题 30 分）</strong>：<strong>绝不能只写一句干巴巴的定义！</strong>必须“核心定义 + 关键要素/机制 + 结合课堂或现实案例展开”，才能拿满 10 分。</p>
+          <p><strong>红线 3（选择题 15 分）</strong>：部分题干表述较往年有调整，切忌死背旧题答案，必须逐字核对关键词（如“科技部定义”“仅限数字”“Digital Banking”等陷阱词）。</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:10%;">编号</th>
+                <th style="width:28%;">常见错误表述（陷阱）</th>
+                <th>正确口径与避坑解析</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Trap 1</strong></td><td>金融科技就是科技金融，两者没有区别</td><td><strong>错！</strong>金融科技落脚点是<strong>金融创新</strong>；科技金融落脚点是<strong>金融服务于科技企业</strong>（投早投小投长期、耐心资本）。</td></tr>
+              <tr><td><strong>Trap 2</strong></td><td>微众银行是传统银行数字化转型（Digital Banking）</td><td><strong>错！</strong>微众银行属于无物理网点的原生新型银行 <strong>New Banking</strong>，而非 Digital Banking。</td></tr>
+              <tr><td><strong>Trap 3</strong></td><td>大数据就是大规模的数值型数字</td><td><strong>错！</strong>大数据包含结构化、半结构化、非结构化（文本/图像/音频/视频），<strong>不限于数字</strong>，量级通常 <strong>PB 级起</strong>。</td></tr>
+              <tr><td><strong>Trap 4</strong></td><td>分布式系统可以通过升级硬件同时满足 C、A、P 三项</td><td><strong>错！</strong>CAP 定理是理论<strong>不可能三角</strong>，网络分区（P）必然存在时只能在一致性（C）与可用性（A）之间权衡。</td></tr>
+              <tr><td><strong>Trap 5</strong></td><td>“东数西算”是科技部给出的云计算官方定义</td><td><strong>错！</strong>“东数西算”属于不同机构给出的定义，<strong>非科技部定义</strong>（复习重点明确提示的高频坑）。</td></tr>
+              <tr><td><strong>Trap 6</strong></td><td>人工智能发展史自 1950 年代以来一直高速直线上升</td><td><strong>错！</strong>AI 发展史经历<strong>多峰多谷</strong>（含两次“AI 冬天”），并非一帆风顺；且当前主流仍属弱人工智能（ANI）。</td></tr>
+              <tr><td><strong>Trap 7</strong></td><td>数据可视化只是做 PPT 图表的辅助步骤，不是独立技术</td><td><strong>错！</strong>课程明确指出<strong>数据可视化是一门独立的技术</strong>。</td></tr>
+              <tr><td><strong>Trap 8</strong></td><td>区块链完全绝对安全，不可能被攻破或产生风险</td><td><strong>错！</strong>底层哈希虽难篡改，但<strong>私钥/接口被攻破</strong>（如比特币近期大跌案）、智能合约漏洞及 51% 攻击均会引发严重安全风险。</td></tr>
+              <tr><td><strong>Trap 9</strong></td><td>数字人民币等同于微信支付/支付宝或比特币</td><td><strong>错！</strong>数字人民币是央行发行的<strong>法定数字货币（CBDC）</strong>、双层运营、可控匿名；微信/支付宝是支付通道；比特币是私人加密货币。</td></tr>
+              <tr><td><strong>Trap 10</strong></td><td>AI 模型输出流畅合理就说明结果准确可靠</td><td><strong>错！</strong>存在严重的 <strong>AI 幻觉（Hallucination）</strong>（看似合理实则编造错误）、<strong>算法黑箱</strong>与<strong>算法歧视</strong>问题，必须人工复核与监管介入。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: High-Score Templates -->
+    <section class="section" id="section-templates">
+      <div class="card kp-card" data-stars="5">
+        <div class="card-header">
+          <h2>五、简答、判断与 25 分开放性综合题高分答题模板</h2>
+          <span class="star-badge s5">★★★★★ 直接套用</span>
+        </div>
+
+        <h4>模板 A：简答题（3 题 × 10 分）——“定义 + 要点 + 案例”三段式</h4>
+        <ol>
+          <li><strong>① 一句话精准定义（2–3 分）</strong>：紧扣课件官方口径与英文缩写（如 FSB 定义、5V、IaaS/PaaS/SaaS、去中心化账本等）。</li>
+          <li><strong>② 分条列出核心要素/机制（4–5 分）</strong>：使用 `1. 2. 3.` 分点标明核心维度、特征或优劣对比，逻辑清晰便于踩点给分。</li>
+          <li><strong>③ 结合真实案例展开（2–3 分，拿满 10 分的关键！）</strong>：举出课堂案例或现实实践（如*微众银行、京东供应链金融、工行/众安金融云、Wealthfront 智能投顾、淘宝/智能合约防跑路、数字人民币试点*），说明该技术如何降本增效或缓解信息不对称。</li>
+        </ol>
+
+        <h4>模板 B：判断题（3 题 × 10 分）——“亮立场 + 三维说理”四步法</h4>
+        <ol>
+          <li><strong>① 首行明确表态（必写！）</strong>：直接写出“<strong>判断：正确（对）</strong>”或“<strong>判断：错误（错）</strong>”，绝不模棱两可。</li>
+          <li><strong>② 纠偏/定性核心概念（3–4 分）</strong>：指出题干中的关键概念或陷阱词（例如将“金融科技”与“科技金融”混为一谈，或违背 CAP 不可三角）。</li>
+          <li><strong>③ 展开原理或案例佐证（4–5 分）</strong>：用课程理论/技术机制 + 1 个简短案例支撑你的立场。</li>
+          <li><strong>④ 辩证补充/边界说明（1–2 分，加分项）</strong>：若题目偏思辨（如 AI 取代人工/DeFi 消灭中介），简要说明技术的<strong>双刃剑属性</strong>与现实约束条件，即便立场与参考答案相反，逻辑严密自圆其说亦可拿高分！</li>
+        </ol>
+
+        <h4>模板 C：开放性综合题（1 题 × 25 分）——“四维全景剖析框架”</h4>
+        <div class="flow-chain">
+          <span class="flow-step">① 金融基本活动切入（pay/invest/save/borrow/lend）</span><span class="flow-arrow">→</span>
+          <span class="flow-step">② ABCD 核心技术协同拆解</span><span class="flow-arrow">→</span>
+          <span class="flow-step">③ 经济金融理论机制（信息不对称/交易成本/长尾普惠）</span><span class="flow-arrow">→</span>
+          <span class="flow-step">④ 技术双刃剑风险（幻觉/黑箱/隐私/安全）与 RegTech 治理</span>
+        </div>
+        <ul>
+          <li><strong>审题技巧</strong>：2026 年真实新闻案例背景材料通常包含大量信息点，先圈出材料中涉及的<strong>业务场景</strong>（支付/借贷/财富管理/数字资产/跨境结算）和<strong>冲突矛盾</strong>（效率提升 vs 安全/隐私/伦理失范）。</li>
+          <li><strong>作答原则</strong>：严格按小问序号分点作答，每一点都遵循“<strong>【课程理论/技术术语】+【紧扣材料具体事实】+【对策/结论】</strong>”，切忌脱离材料空背概念！</li>
+        </ul>
+
+        <div class="callout tip">
+          <div class="callout-title">💡 实战刷卷直通车</div>
+          <p>已严格按照上述真实题型（5 单选 + 3 简答 + 3 判断 + 1 开放综合）编制了 <strong>5 套无重叠仿真模拟卷（A–E）及独立评分答案册</strong>，点击即可前往 <button class="btn-outline btn-xs" type="button" data-jump-unit="materials">📄 模拟卷与打印资料中心</button> 在线预览或打印自测！</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Full Structured Review Summary -->
+    <section class="section" id="section-summary-doc">
+      <div class="card kp-card" data-stars="4">
+        <div class="card-header">
+          <h2>六、《金融科技》期末复习课堂纪要精要（49 分钟原汁原味核对）</h2>
+          <span class="star-badge s4">📋 权威原口径</span>
+        </div>
+        <h4>1. 期末考情与答题规范（14:47 – 14:52）</h4>
+        <ul>
+          <li>闭卷考试，严禁携带任何书籍或材料；总分 <strong>100 分</strong>：选择题 5×3=15 分（无提示）、简答题 3×10=30 分（有考点提示）、判断题 3×10=30 分（有考点提示）、开放性综合题 1×25=25 分（基于 2026 年全球金融科技真实新闻案例）。</li>
+          <li>简答题不能只写一句话，需结合例子/新闻/案例展开；判断题必须先给明确立场再说理由，未给立场或理由最多得一半，蒙对不给分；若能说服老师反向逻辑成立也可得分。</li>
+        </ul>
+        <h4>2. 课程目标与重点范围（14:52 – 14:55）</h4>
+        <ul>
+          <li>侧重科技理论与核心技术思想（技术 idea），不手把手教跑程序；强调技术<strong>双刃剑属性</strong>与伦理监管意识（坚持正道与正义）。</li>
+          <li><strong>前面五讲为相对重点</strong>，后面两讲基本不考但并非不重要（且数字人民币、DeFi、财富科技及伦理监管与案例题高度相关）。</li>
+        </ul>
+        <h4>3. 金融科技内涵与四大板块（14:55 – 15:14）</h4>
+        <ul>
+          <li>四大模块：内涵与理论基础、核心技术（ABCD）、现实应用（数字人民币为特色重点）、伦理与监管。</li>
+          <li>核心辨析：<strong>金融科技</strong>（落脚点是金融，技术驱动金融创新）vs <strong>科技金融</strong>（落脚点是金融服务科技企业：投早、投小、投长期、耐心资本、长期资本）；微众银行属 <strong>New Banking</strong> 而非 Digital Banking；用 <code>pay/invest/save/borrow/lend</code> 分析科技优化金融功能。</li>
+          <li>演进路径：1.0 电子化 → 2.0 信息化 → 3.0 深度融合 → 4.0 智能化（我国：电子化 → 线上化 → 深度融合 → 智能化）。</li>
+          <li>伦理与监管热点：AI 幻觉、算法黑箱与歧视、网络安全（比特币因私钥/接口被攻破大跌约 4 万美金）、隐私问题、两大 AI 公司被用于研究密码学引发监管关注、监管科技（RegTech）。</li>
+        </ul>
+        <h4>4. 核心技术考点回顾（15:14 – 15:28）</h4>
+        <ul>
+          <li><strong>大数据</strong>：海量多样化且不限于数字；5V（Volume 从 PB 级起等）；分布式系统 CAP 定理不可三角；数据可视化是独立技术。</li>
+          <li><strong>云计算</strong>：五大原理（按需获取算力、远程访问、按量付费、资源池化、弹性伸缩）；服务模式（IaaS/PaaS/SaaS）；部署模式（私有/公有/社区/混合/专属云）；“东数西算”非科技部定义。</li>
+          <li><strong>人工智能</strong>：追求超越人类的超级智能；ANI/AGI/ASI；1950 年代以来多峰多谷；未来趋势量子计算与具身智能；五大技术（机器学习、知识图谱、NLP、人机交互、计算机视觉）；机器学习（有监督/无监督/半监督）；神经网络（输入层/隐藏层/输出层）。</li>
+        </ul>
+        <h4>5. 区块链与数字资产（15:28 – 15:34）</h4>
+        <ul>
+          <li>本质是去中心化数字账本；四大特性（去中心化、不可篡改、透明、安全），解决信任与价值传播；四大技术（分布式账本、加密技术[公钥/私钥]、共识机制[PoW/PoS 有印象即可]、智能合约[防卷款跑路]）；四类链（公有/私有/联盟/混合链）；1.0/2.0/3.0 了解即可。</li>
+          <li>比特币与挖矿大概了解；<strong>数字人民币</strong>特别关注；了解 <strong>DeFi</strong> 与<strong>财富科技</strong>；国家政策支持；最后大题可能结合现实案例（如淘宝等）。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="../unit.js"></script>
+  <script>
+    document.querySelectorAll('[data-jump-unit]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.jumpUnit;
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'strategy-jump', unitId: id }, '*');
+        } else {
+          location.href = (id === '0' ? '0-exam' : id) + '.html';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

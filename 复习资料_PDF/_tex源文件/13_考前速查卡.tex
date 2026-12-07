@@ -1,0 +1,314 @@
+\documentclass[9pt,a4paper,fontset=fandol]{ctexart}
+
+\usepackage[left=1.1cm,right=1.1cm,top=1.1cm,bottom=1.1cm]{geometry}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[normalem]{ulem}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{microtype}
+
+\pagestyle{empty}
+
+% Color Palette
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{steel}{HTML}{2B5B84}
+\definecolor{crimson}{HTML}{A62639}
+\definecolor{forest}{HTML}{1E6B52}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{bgblue}{HTML}{F3F6FA}
+\definecolor{bgred}{HTML}{FDF3F4}
+\definecolor{bggreen}{HTML}{F2F8F5}
+\definecolor{bgamber}{HTML}{FFF9EB}
+\definecolor{amberborder}{HTML}{B7791F}
+
+% Global compact spacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt}
+\setlength{\columnsep}{0.4cm}
+\setlength{\columnseprule}{0.35pt}
+\renewcommand{\columnseprulecolor}{\color{gray!35}}
+\linespread{1.03}
+
+\setlist[itemize]{nosep,leftmargin=1.1em,itemsep=0.6pt,topsep=0.6pt}
+\setlist[enumerate]{nosep,leftmargin=1.25em,itemsep=0.6pt,topsep=0.6pt}
+
+% Compact tcolorbox card style
+\tcbset{
+  card/.style={
+    colback=white,
+    colframe=navy,
+    coltitle=white,
+    colbacktitle=navy,
+    fonttitle=\bfseries\fontsize{8.2pt}{9.5pt}\selectfont,
+    fontupper=\fontsize{7.7pt}{9.2pt}\selectfont,
+    boxrule=0.55pt,
+    arc=2pt,
+    left=3.5pt,
+    right=3.5pt,
+    top=2pt,
+    bottom=2pt,
+    toptitle=1.3pt,
+    bottomtitle=1.3pt,
+    before skip=2.2pt,
+    after skip=2.2pt
+  },
+  alertcard/.style={
+    card,
+    colback=bgred,
+    colframe=crimson,
+    colbacktitle=crimson
+  },
+  tplcard/.style={
+    card,
+    colback=bggreen,
+    colframe=forest,
+    colbacktitle=forest
+  },
+  rulecard/.style={
+    card,
+    colback=bgamber,
+    colframe=amberborder,
+    colbacktitle=amberborder
+  }
+}
+
+\newcommand{\kw}[1]{\textbf{\color{navy}#1}}
+\newcommand{\warn}[1]{\textbf{\color{crimson}#1}}
+\newcommand{\subh}[1]{\vspace{1.2pt}\noindent\textbf{\color{steel}$\triangleright$ #1}\hspace{2pt}}
+
+\begin{document}
+
+% Full-width compact banner
+\noindent
+\begin{tcolorbox}[
+  colback=navy, colframe=navy, arc=2.5pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt,
+  before skip=0pt, after skip=4pt
+]
+  \centering
+  {\color{white}\bfseries\large 《金融科技》期末一页纸考前速查卡 \quad {\normalsize\mdseries (A4 双面速背版 · 闭卷 100 分)}}
+\end{tcolorbox}
+
+\begin{multicols}{2}
+
+% ============================================================
+% 0. 考情与答题铁律
+% ============================================================
+\begin{tcolorbox}[rulecard, title={0. 考情速览与考场答题铁律}]
+\textbf{闭卷 100 分}：单选 $5\times 3=15$（无提示）+ 简答 $3\times 10=30$（有提示）+ 判断 $3\times 10=30$（有提示）+ 开放综合题 $1\times 25=25$（2026 真实新闻案例）。\kw{前 5 讲为重点}，后 2 讲重数字人民币、双刃剑伦理与监管。
+\begin{itemize}
+  \item \warn{判断铁律}：\textbf{必须先亮明立场（对/错），再分点述理由}；缺立场或理由最多得一半分，\warn{蒙对 0 分}；能以严密逻辑说服老师也可得分。
+  \item \warn{简答铁律}：\textbf{切忌只写一句话！}须“核心定义 + 要点展开 + 结合案例（微众/京东/淘宝/央行/比特币等）”。
+  \item \kw{全书主线}：技术是\textbf{双刃剑}，核心价值是以\textbf{更低成本、更便捷方式}实现\textbf{普惠金融}（缓解信息不对称、降低交易成本）。
+\end{itemize}
+\end{tcolorbox}
+
+% ============================================================
+% 1. 第1讲 金融科技导论
+% ============================================================
+\begin{tcolorbox}[card, title={第1讲 · 金融科技导论（高频辨析与理论底座）}]
+\subh{1. 四大高频概念辨析}
+
+\vspace{1pt}
+{\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{1.35cm}p{2.15cm}p{4.55cm}@{}}
+\toprule
+\textbf{概念} & \textbf{核心落脚点} & \textbf{定位与关键词} \\
+\midrule
+\kw{金融科技} (FinTech) & \textbf{金融}（科技赋能金融） & 核心驱动力；技术驱动金融创新，ABCD 赋能，重构产品/模式/流程 \\
+\kw{科技金融} (TechFin) & \textbf{服务科技企业}（金融赋能科技） & 出发点与目标；\textbf{投早、投小、投长期、投硬科技}，\textbf{耐心资本}；“五篇大文章”首位 \\
+互联网金融 & 金融业态（线上渠道） & \textbf{早期形态和子集}；线下业务搬到线上（网银/余额宝/P2P） \\
+数字金融 & 金融体系全面数字化 & \textbf{最终结果和高级形态}；适应数字经济（数字人民币/开放银行） \\
+\bottomrule
+\end{tabular}
+}
+
+\subh{2. ABCD 一句话定位与范式革命}
+\begin{itemize}
+  \item \kw{A 人工智能}：\textbf{决策引擎}（负责决策分析，如欺诈判断/智能投顾）。
+  \item \kw{B 区块链}：\textbf{信任骨架}（建立去中心化环境下的信任机制）。
+  \item \kw{C 云计算}：\textbf{提供算力}（使算力像\textbf{水、电、气}一样按需获取）。
+  \item \kw{D 大数据}：\textbf{提供数据资源}（新型生产要素/“血液”）。
+  \item \kw{五大基本活动}：\texttt{pay / invest / save / borrow / lend}；\warn{微众银行属 New Banking（新型银行/新组织形态），非 Digital Banking！}
+\end{itemize}
+
+\subh{3. 演进路径（1.0–4.0）}
+\begin{itemize}
+  \item \kw{全球四浪潮}：\textbf{1.0 电子化}（1866 跨大西洋电报/信用卡）$\to$ \textbf{2.0 信息化}（1967 巴克莱 ATM/NASDAQ/SWIFT/PayPal）$\to$ \textbf{3.0 深度融合}（2007 iPhone/2008 比特币/BigTech）$\to$ \textbf{4.0 智能化}（2020 至今，AI+区块链+Neobank+RegTech）。
+  \item \kw{中国四阶段}：电子化（理光-8 主机）$\to$ 线上化（PC 网银）$\to$ 深度融合（四端互联）$\to$ 智能化。
+\end{itemize}
+
+\subh{4. 六大理论基础关键词（本讲难点）}
+\begin{itemize}
+  \item \kw{金融中介理论}：因交易成本与信息不对称存在；FinTech 催生\textbf{去中介化}（DeFi）或\textbf{再中介化}（大科技平台成新中介）。
+  \item \kw{信息不对称理论}：缓解事前\textbf{逆向选择}、事后\textbf{道德风险}；手段：替代数据/数字足迹画像 + 区块链不可篡改降验证成本。
+  \item \kw{交易成本理论}（科斯/威廉姆森）：降搜寻/谈判/执行/监督成本，重塑金融业组织边界。
+  \item \kw{破坏性创新理论}（克里斯坦森）：从被忽视的\textbf{长尾客户/普惠市场}低门槛切入，向上颠覆（如余额宝）。
+  \item \kw{网络效应}：用户越多价值越高（\textbf{用户粘性 + 数据价值}）；区分\textbf{直接}（同边，如微信好友）与\textbf{间接}（双边，如商户与消费者）。
+  \item \kw{金融功能论}（Merton）：形态可变、核心功能稳定，优化\textbf{资金配置、风险管理、信息处理、支付清算}。
+\end{itemize}
+\end{tcolorbox}
+
+% ============================================================
+% 2. 第2讲 大数据
+% ============================================================
+\begin{tcolorbox}[card, title={第2讲 · 核心技术：大数据（5V、CAP 与科学精神）}]
+\begin{itemize}
+  \item \kw{定义}：海量、多样化的数据集合，\warn{不限于数字}（含文本、图像、音频、视频等非结构化数据），超越传统工具处理能力。
+  \item \kw{5V（+1V）特征}：\textbf{Volume}（量大，\warn{PB 级别起}）、\textbf{Variety}（类型多样：结构化/半结构化/非结构化）、\textbf{Velocity}（实时处理数据流）、\textbf{Value}（\warn{价值密度低}，总价值高）、\textbf{Veracity}（准确性/真实性）；拓展 \textbf{Variability}（动态变化）。
+  \item \kw{CAP 不可能三角}：分布式系统在面临网络分区时，\textbf{一致性 (C)}、\textbf{可用性 (A)}、\textbf{分区容错性 (P)} 不可同时满足，只能三选二：
+    \begin{itemize}
+      \item \kw{CP}（保一致+分区，牺牲可用）：\textbf{谷歌 Bigtable} $\to$ 实时交易/核心账务；
+      \item \kw{AP}（保可用+分区，牺牲强一致）：\textbf{亚马逊 DynamoDB} $\to$ 社交/数据分析；
+      \item \kw{CA}（保一致+可用，不抗分区）：传统关系型库 \textbf{PostgreSQL}。
+    \end{itemize}
+  \item \kw{生命周期与独立技术}：收集（爬虫/物联网传感器）$\to$ 存取（HDFS/NoSQL/云存储）$\to$ 预处理（清理/集成/归约/转换）$\to$ 分析（数据挖掘/统计/PCA）$\to$ \warn{数据可视化（一门独立的技术，既是科学更是艺术，工具：Tableau/FineBI/D3.js）}。
+  \item \kw{关键流程}：\textbf{MapReduce}（切片 $\to$ Map 键值对 $\to$ Shuffle 洗牌排序 $\to$ Reduce 聚合 $\to$ HDFS 输出）；金融处理三步：\textbf{编码/嵌入}（独热/Word2Vec/BERT/CNN）$\to$ \textbf{预处理} $\to$ \textbf{特征工程}（“特征决定模型上限”，防过拟合）。案例：\textbf{京东供应链融资}、物联网三流合一。
+  \item \kw{科学精神（相关性 vs 因果性）}：大数据擅长全样本发现\textbf{统计相关性}（提效预测），但\warn{相关不等于因果}；需重视 Veracity、防“垃圾进垃圾出”，结合经济学因果逻辑与人机协同（无标准答案，言之有理即可）。
+\end{itemize}
+\end{tcolorbox}
+
+% ============================================================
+% 3. 第3讲 云计算
+% ============================================================
+\begin{tcolorbox}[card, title={第3讲 · 核心技术：云计算（原理、服务与部署）}]
+\begin{itemize}
+  \item \kw{五大基本原理}：\textbf{按需获取算力、远程访问、按量付费、资源池化、弹性伸缩}（算力如水电气，拧开即用；NIST 五特征：按需自助、广泛接入、资源池化[用户无需知物理位置]、快速弹性、可度量 SLA）。
+  \item \kw{概念辨析陷阱}：NIST（2011）国际标准；科技部（2012）定义的是\textbf{云计算}；\warn{“东数西算”是不同机构给出的国家算力战略定义，非科技部定义！}
+\end{itemize}
+
+\vspace{1pt}
+{\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{0.8cm}p{2.25cm}p{2.55cm}p{2.35cm}@{}}
+\toprule
+\textbf{模式} & \textbf{提供内容} & \textbf{用户负责范围} & \textbf{代表 / 特点} \\
+\midrule
+\kw{IaaS} & 虚拟服务器/存储/网络 & OS、中间件、代码、数据 & AWS、阿里云；\textbf{最灵活} \\
+\kw{PaaS} & 开发部署平台（含环境/库/中间件） & \textbf{仅写业务代码与数据} & GAE、Heroku、Serverless \\
+\kw{SaaS} & 开箱即用完整软件 & 无需安装，浏览器直用 & Salesforce、Office365、钉钉 \\
+\bottomrule
+\end{tabular}
+}
+\begin{itemize}
+  \item \kw{智能云演进}：AIaaS / AIPaaS / \textbf{MaaS（AIaaS 子集，模型即用）} / AISaaS。
+  \item \kw{五大部署模式}：\textbf{公有云}（多租户/低成本/高弹性，众安保险）、\textbf{私有云}（单组织/高安全/可第三方托管，百信银行）、\textbf{社区云}（特定行业共享，上海社区云）、\textbf{混合云}（核心私有+高并发渠道公有，大中型银行主流）、\textbf{专属云}（物理级独享隔离，富途金融专有云）。
+  \item \kw{核心技术}：虚拟化（关键）、分布式存储、SOA/微服务、容器（Docker）与编排（K8s）、云安全与边缘计算协同。
+\end{itemize}
+\end{tcolorbox}
+
+% ============================================================
+% 4. 第4讲 人工智能
+% ============================================================
+\begin{tcolorbox}[card, title={第4讲 · 核心技术：人工智能（分类、ML 与神经网络）}]
+\begin{itemize}
+  \item \kw{定义与三级分类（Level）}：模仿、增强、扩展并最终追求\warn{超越人类的超级智能}：
+    \textbf{ANI 弱 AI}（特定任务、缺泛化，如 AlphaGo，已实现）$\to$ \textbf{AGI 强 AI}（任何人类智力任务，研究热点）$\to$ \textbf{ASI 超 AI}（全面超人、可自我进化，理论阶段）。（按功能分：反应式/有限记忆/心智理论/自我意识）。
+  \item \kw{历程与趋势}：\warn{1950 年代起步}（1956 达特茅斯会议），经历\textbf{多峰多谷}（三次浪潮、两次 AI 冬天，非一帆风顺；2024 诺贝尔物理奖授 Hopfield/Hinton）。趋势：\textbf{量子计算（Quantum AI）、具身智能（Embodied AI）}、多模态、情感计算与脑机接口（BCI）。
+  \item \kw{五大关键技术与人脑映射}：\textbf{机器学习}（学习归纳）、\textbf{知识图谱}（记忆联想推理，三元组反欺诈）、\textbf{NLP}（听懂能说，智能客服/投研）、\textbf{人机交互}（沟通协作）、\textbf{计算机视觉 CV}（能看，车险定损/OCR）。（补充：生物特征识别、AR 现实叠加 vs VR 纯虚拟）。
+  \item \kw{机器学习四类}：\textbf{有监督}（带标签，分类/回归，SVM/决策树）、\textbf{无监督}（无标签，K-means 聚类/PCA 降维）、\textbf{半监督}（少量标签+大量无标签，LPA/GANs）、\textbf{强化学习}（与环境交互、最大化累积奖励，Q-learning/AlphaGo）。
+  \item \kw{神经网络三层结构}：\textbf{输入层 $\to$ 隐藏层 $\to$ 输出层}；权重决定重要性，偏置调阈值，\textbf{激活函数}（ReLU/sigmoid/tanh）\warn{引入非线性}；\textbf{前向传播}出结果，\textbf{反向传播}按梯度更新权重。深度学习=ML 子集（多隐藏层+自动特征提取；缺点：\textbf{高算力、训练久、黑箱可解释差}）。
+\end{itemize}
+\end{tcolorbox}
+
+% ============================================================
+% 5. 第5讲 区块链
+% ============================================================
+\begin{tcolorbox}[card, title={第5讲 · 核心技术：区块链（架构、共识与合约）}]
+\begin{itemize}
+  \item \kw{本质与四大特性}：本质是\textbf{去中心化的数字账本}（链式数据库），核心价值是\textbf{建立信任与传递价值}（数学共识取代人类信任）。四大特性：\textbf{去中心化}（无单点故障）、\textbf{不可篡改}（哈希链式结构，篡改成本极高几乎不可能）、\textbf{透明}（公开可溯+公钥伪匿名）、\textbf{安全}（密码学+共识）。
+  \item \kw{四大核心技术（+P2P 网络）}：
+    \begin{enumerate}
+      \item \kw{分布式账本 (DLT)}：多节点同步存储，可配零知识证明保隐私；
+      \item \kw{加密技术}：对称（DES/AES，密钥分发难）；非对称（RSA/ECC）：\warn{保密=收方公钥加密/收方私钥解密；数字签名=发方私钥签名/发方公钥验证}；\textbf{哈希函数}（SHA-256，确定/定长/极速/雪崩效应/不可逆/抗碰撞）；
+      \item \kw{共识机制}：\textbf{PoW}（算力解 Nonce，\textbf{难计算易验证}，将物理成本转化为数字安全，防双花，但高能耗慢，比特币 10 分钟/块、总量 2100 万） vs \textbf{PoS}（按持币量与时间，节能但易“富者愈富”，以太坊 2.0）；\textbf{PBFT}（$\ge 2/3$ 诚实节点，适合联盟链）；
+      \item \kw{智能合约}（Nick Szabo，“代码即法律”）：链上自动执行程序，资金锁定按条件划转 $\to$ \warn{从技术上防欺诈、避免卷款跑路}（对比淘宝担保交易）。
+    \end{enumerate}
+  \item \kw{四大链类型}：\textbf{公有链}（完全开放去中心，比特币/以太坊，DApp）、\textbf{私有链}（单组织控制，快且高隐私，内部审计）、\textbf{联盟链}（多机构预选节点共管，\textbf{银行间清算/征信 B2B}，FISCO BCOS/长安链/蚂蚁链）、\textbf{混合链}（公私融合，供应链/医疗/IoT）。
+\end{itemize}
+\end{tcolorbox}
+
+% ============================================================
+% 6. 第6讲 现实应用
+% ============================================================
+\begin{tcolorbox}[card, title={第6讲 · 现实应用：数字人民币、DeFi 与财富科技}]
+\subh{1. 数字人民币（DC/EP, e-CNY）与数字支付}
+\begin{itemize}
+  \item \kw{性质}：央行发行的法定加密数字货币（央行负债），\textbf{国家信用背书、无限法偿性}、1:1 兑换实物人民币；\warn{1.0 定位替代 M0，2.0 已定位为数字存款}。
+  \item \kw{vs 第三方支付}：支付宝/微信用商行存款结算，属 \textbf{M1/M2 数字化}，无 M0 法律效力。
+  \item \kw{架构与隐私}：\textbf{央行—商业银行双层运营体系}（中心化管理，非去中心化）；\textbf{可控匿名}（小额保护隐私，大额/可疑可追踪反洗钱）。广义上，\warn{数字支付是电子支付的子集}。
+\end{itemize}
+
+\subh{2. DeFi、三难困境与财富科技}
+\begin{itemize}
+  \item \kw{DeFi}：区块链+智能合约，去中介/无需许可/透明/匿名/可编程（“货币乐高”）；四大应用：借贷、DEX、稳定币、资产代币化；四大风险：高杠杆投机、\textbf{合约漏洞/预言机操纵}、监管难、\warn{再集中化风险}（云/大矿池）。
+  \item \kw{三难困境}（Vitalik）：\textbf{安全性、去中心化、可扩展性 (TPS)} 难兼得（比特币约 7 TPS）；缓解：PoW$\to$PoS、分片、\textbf{状态通道}（闪电网络，\warn{牺牲部分去中心化}）、侧链。融资：\textbf{ICO} 无股权、\textbf{STO} 具证券属性受监管。
+  \item \kw{财富科技 (WealthTech)}：AI+大数据+ML+区块链赋能；代表：智能投顾（Betterment/Wealthfront）、低/零佣金数字经纪（Robinhood）。四大影响：提效、\textbf{普惠长尾}、降本、满意度；四大挑战：隐私/合规/人才/算法偏见。
+\end{itemize}
+\end{tcolorbox}
+
+% ============================================================
+% 7. 第7讲 伦理与监管
+% ============================================================
+\begin{tcolorbox}[card, title={第7讲 · 伦理风险与金融科技监管（RegTech）}]
+\subh{1. 五大伦理与安全风险（技术双刃剑）}
+\begin{enumerate}
+  \item \kw{AI 幻觉}：模型输出\textbf{看似合理、实则错误}，需人工复核；
+  \item \kw{算法黑箱}：内部逻辑不可解释，消费者不知拒贷原因、监管难审计；
+  \item \kw{算法歧视与大数据杀熟}：继承历史偏差致不公信贷，或精准宰割高粘性用户；
+  \item \kw{网络安全与密码学安全}：DDoS/钓鱼/API 漏洞；\textbf{比特币私钥/接口被攻破大跌}；\textbf{AI 被违规用于研究密码学}；
+  \item \kw{隐私侵犯}：未经同意收集/超目的\textbf{数据滥用}与\textbf{数据泄露}。（伦理三原则：诚信公正平等、向上向善以人为本、负责任创新）。
+\end{enumerate}
+
+\subh{2. 监管科技（RegTech）与四大监管模式}
+\begin{itemize}
+  \item \kw{RegTech}：基于大数据/AI 的\textbf{穿透式监管}（对应 FinTech），兼顾监管部门风险甄别与机构合规自动化（AML/KYC/欺诈检测/审计跟踪/自动报告）；监管当局侧称\textbf{智能监管 (SupTech)}。
+  \item \kw{四大模式}：\textbf{监管沙盒}（安全空间，申请$\to$测试$\to$评估；\textbf{英国 FCA 2016.5} 首创、新加坡 MAS、中国央行 2019.12）；\textbf{Regchain}（声誉链+交易链）；\textbf{创新中心}（咨询指导）；\textbf{创新加速器}（资金/准入扶持）。国际：美 CFPB 无异议函/功能监管、德“命令与服从”规则型、日包容式。
+\end{itemize}
+\end{tcolorbox}
+
+% ============================================================
+% 7. Top 10 期末易错陷阱
+% ============================================================
+\begin{tcolorbox}[alertcard, title={Top 10 期末高频易错陷阱（考前必扫）}]
+\begin{enumerate}
+  \item \textbf{微众银行 = Digital Banking？} \warn{错！} 属 \textbf{New Banking（新型银行）}。
+  \item \textbf{金融科技 = 投早投小耐心资本？} \warn{错！} 那是\textbf{科技金融}；互联网金融是金融科技的\textbf{子集}而非相反。
+  \item \textbf{大数据仅指 TB 级数字且价值密度高？} \warn{错！} \textbf{PB 级起}、不限于数字、\textbf{价值密度低}；数据可视化是\textbf{独立技术}。
+  \item \textbf{分布式系统可同时满足 C、A、P？} \warn{错！} CAP 不可能三角（Bigtable=CP，DynamoDB=AP，PostgreSQL=CA）。
+  \item \textbf{“东数西算”是科技部定义？} \warn{错！} 属不同机构定义的国家算力战略，\textbf{非科技部定义}；IaaS 最灵活，PaaS 用户不搭中间件。
+  \item \textbf{AlphaGo 是 AGI / AI 一帆风顺？} \warn{错！} AlphaGo 是\textbf{弱 AI (ANI)}；AI 自 1950s 起经历\textbf{多峰多谷}；激活函数引入\textbf{非线性}。
+  \item \textbf{发方用公钥签名、收方用私钥验证？} \warn{错！} 签名是\textbf{发方私钥签、公钥验}；PoW 是\textbf{难计算、易验证}。
+  \item \textbf{数字人民币 = 支付宝/去中心化加密货币？} \warn{错！} 央行负债、\textbf{中心化双层运营}、可控匿名、1.0=M0/2.0=数字存款（支付宝属 M1/M2）。
+  \item \textbf{电子支付是数字支付子集 / ICO 获股权？} \warn{错！} \textbf{数字支付是电子支付子集}；ICO 不获股票，具证券属性的是 \textbf{STO}。
+  \item \textbf{RegTech 只给监管用 / 沙盒 = 放松监管？} \warn{错！} RegTech 也用于机构合规；沙盒是\textbf{受控安全空间}；DeFi 仍有\textbf{再集中化风险}。
+\end{enumerate}
+\end{tcolorbox}
+
+% ============================================================
+% 8. 万能高分答题模板
+% ============================================================
+\begin{tcolorbox}[tplcard, title={简答 / 判断 / 综合题万能高分模板}]
+\begin{itemize}
+  \item \kw{判断题（10 分）三步法}：\textbf{(1) 先表态}（“该观点\textbf{正确/错误}。”）$\to$ \textbf{(2) 抓核心/纠偏}（点明偷换的概念或违背的原理，如 CAP/双刃剑/M0）$\to$ \textbf{(3) 给正解+微案例}（1 句准确定义 + 1 个课上案例佐证）。
+  \item \kw{简答题（10 分）四段式}：\textbf{(1) 准确定义}（原口径关键词）$\to$ \textbf{(2) 核心分类/机理分点展开}（3--5 条，标序）$\to$ \textbf{(3) 结合现实案例}（微众/京东/淘宝/央行/比特币等具体说明怎么落地）$\to$ \textbf{(4) 价值与风险点睛}（降本增效普惠 + 双刃剑提示）。
+  \item \kw{综合案例题（25 分）四维万能框架}：
+    \begin{enumerate}
+      \item \textbf{金融活动与价值}：紧扣 \texttt{pay/invest/save/borrow/lend}，分析如何\textbf{缓解信息不对称、降低交易成本、服务长尾普惠}；
+      \item \textbf{ABCD 技术联动}：拆解案例中数据（D）+ 算力（C）+ 算法决策（A）+ 信任合约（B）如何协同；
+      \item \textbf{双刃剑风险剖析}：识别 AI 幻觉、算法黑箱/歧视、数据隐私、私钥网络安全或再集中化风险；
+      \item \textbf{伦理与监管对策}：落脚“科技向善/负责任创新”，提出\textbf{穿透式监管、RegTech（KYC/AML）、监管沙盒与人工复核}。
+    \end{enumerate}
+\end{itemize}
+\end{tcolorbox}
+
+\end{multicols}
+\end{document}

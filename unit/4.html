@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第4讲 金融科技的核心技术——人工智能</title>
+  <link rel="stylesheet" href="../unit.css">
+  <link rel="stylesheet" href="../theme-apple-frost.css">
+</head>
+<body data-unit-id="4">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">第4讲</span>
+        <span class="hero-star-pill s5">★★★★★ 核心重点</span>
+      </div>
+      <h1>第4讲 金融科技的核心技术——人工智能</h1>
+      <div class="hero-tags"><span class="hero-tag">🤖 决策大脑（ABCD-A）</span>
+        <span class="hero-tag">🧠 机器学习与神经网络</span>
+        <span class="hero-tag">🔎 五大核心技术映射</span>
+        <span class="hero-tag">⚖️ 大模型与伦理监管</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 知识导图与考情</button>
+<button class="nav-tab" type="button" data-target="tab2">🤖 定义分类、发展史与技术层次</button>
+<button class="nav-tab" type="button" data-target="tab3">🧠 核心技术、机器学习与神经网络</button>
+<button class="nav-tab" type="button" data-target="tab4">🏦 金融应用、大模型与伦理监管</button>
+<button class="nav-tab" type="button" data-target="tab5">✏️ 模拟自测题</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card">
+  <div class="card-header">
+    <h2>全章知识框架导图</h2>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart LR
+  R[&quot;第4讲 人工智能（ABCD-A 决策大脑）&quot;]:::root
+  R --&gt; A[&quot;定义分类与发展史 ★★★★★&quot;]:::s5
+  R --&gt; B[&quot;核心技术与机器学习 ★★★★★&quot;]:::s5
+  R --&gt; C[&quot;神经网络与深度学习 ★★★★★&quot;]:::s5
+  R --&gt; D[&quot;金融应用与伦理监管 ★★★★&quot;]:::s4
+  A --&gt; A1[&quot;ANI / AGI / ASI + 功能四类&quot;]:::s5
+  A --&gt; A2[&quot;1956起多峰多谷 + 三大技术层次&quot;]:::s4
+  B --&gt; B1[&quot;五大核心技术与人脑能力映射&quot;]:::s5
+  B --&gt; B2[&quot;六步工作流 + 四大学习分类&quot;]:::s5
+  C --&gt; C1[&quot;输入/隐藏/输出层 + 激活函数&quot;]:::s5
+  C --&gt; C2[&quot;前向/反向传播 + 自动特征提取&quot;]:::s5
+  D --&gt; D1[&quot;银行/证券/保险三大场景案例&quot;]:::s4
+  D --&gt; D2[&quot;生成式AI幻觉 / 黑箱 / RegTech&quot;]:::s4
+  classDef root fill:#0f3d3e,stroke:#092627,color:#f8f6f1,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold
+  classDef s3 fill:#e6f0ef,stroke:#0f3d3e,stroke-width:1.2px,color:#092627</div></div>
+<div class="callout exam"><p><strong>考情提示</strong>：本讲属于闭卷期末考试核心范围（前 5 讲）的 <strong>ABCD 核心技术之 A（AI）</strong>，核心定位是<strong>负责决策分析</strong>（反欺诈、风控授信、智能投顾等）。点击右上角 <strong><code class="inline-code">🧠 默写模式</code></strong> 可模糊所有加粗必背关键词，单击任意一处核对背诵。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>期末考情速览与答题铁律</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>题型</th><th>题量与分值</th><th>本讲高频考点</th><th>答题铁律与避坑指南</th></tr></thead><tbody><tr><td><strong>选择题</strong></td><td>5道 × 3分 = 15分</td><td>ANI/AGI/ASI 与功能分类、机器学习四类算法归属、NLP/知识图谱</td><td>无考点提示，<strong>严防 AlphaGo / IBM 深蓝归类混淆</strong></td></tr><tr><td><strong>简答题</strong></td><td>3道 × 10分 = 30分</td><td>五大核心技术、机器学习分类、神经网络基本结构、金融领域应用</td><td><strong>不能只写一句话</strong>，须结合人脑能力类比与课件案例（<em>Wealthfront/FICO/车险定损</em>）展开</td></tr><tr><td><strong>判断题</strong></td><td>3道 × 10分 = 30分</td><td>多峰多谷发展史、神经网络激活函数/反向传播、AI 双刃剑与幻觉</td><td><strong>必须先明确“对/错”立场再分条阐述理由</strong>，蒙对不给分</td></tr><tr><td><strong>开放性综合题</strong></td><td>1道 × 25分 = 25分</td><td>2026 年全球 AI/大模型真实新闻案例（双刃剑、幻觉、黑箱、RegTech）</td><td>兼顾技术创新价值与伦理安全监管，体现经济金融逻辑</td></tr></tbody></table></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点一：人工智能的定义与多维分类体系</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 核心定义与 ABCD 定位</h4>
+<ul>
+<li><strong>定义</strong>：人工智能（Artificial Intelligence, AI）是通过计算机系统<strong>模仿、增强、扩展和超越人类智能</strong>的新兴计算机分支科学，旨在理解智能本质并创造能以类似人类智能作出反应的机器，<strong>最终追求超越人类的超级智能</strong>。</li>
+<li><strong>ABCD 定位（A = AI）</strong>：承担<strong>决策分析</strong>职能（如判断是否欺诈、信用风控、智能投顾与精准理赔）。</li>
+</ul>
+<h4>2. 按能力 / 智能程度分类（ANI / AGI / ASI）</h4>
+<div class="table-wrap"><table><thead><tr><th>对比维度</th><th>弱人工智能（ANI）</th><th>强人工智能（AGI）</th><th>超人工智能（ASI）</th></tr></thead><tbody><tr><td><strong>英文全称</strong></td><td><strong>Artificial Narrow Intelligence</strong></td><td><strong>Artificial General Intelligence</strong></td><td><strong>Artificial Superintelligence</strong></td></tr><tr><td><strong>能力范围</strong></td><td>仅执行<strong>特定、狭窄</strong>任务，超出设计范围即失效</td><td>可执行<strong>人类所能执行的任何智力任务</strong></td><td>几乎所有认知任务均<strong>远超最聪明人类大脑</strong>（含创新、社交与创造力）</td></tr><tr><td><strong>泛化与进化</strong></td><td><strong>缺乏泛化（generalization）能力</strong>，依赖明确规则和算法</td><td>具备广泛学习、适应与<strong>跨领域应用知识</strong>的能力</td><td>超越人类极限，理论上可<strong>自我改进并持续进化</strong></td></tr><tr><td><strong>当前阶段</strong></td><td><strong>已经实现</strong>并广泛商用</td><td><strong>当前研究热点</strong>，技术挑战巨大</td><td><strong>理论探讨阶段</strong>，涉及复杂伦理与安全问题</td></tr><tr><td><strong>典型案例</strong></td><td><em>AlphaGo、语音助手、推荐系统</em></td><td>尚无完整实现（正向认知智能演进）</td><td>理论构想</td></tr></tbody></table></div>
+<h4>3. 按功能（Functionality）四分类</h4>
+<ol>
+<li><strong>反应式人工智能（Reactive Machines）</strong>：仅基于当前输入做出反应，<strong>不存储过去经验也不进行预测</strong>（<em>如 IBM 深蓝 Deep Blue 下国际象棋</em>）。</li>
+<li><strong>有限记忆人工智能（Limited Memory）</strong>：能利用<strong>短暂的有限历史数据</strong>优化即时决策（<em>如自动驾驶汽车预测交通状况</em>）。</li>
+<li><strong>心智理论人工智能（Theory of Mind）</strong>：理解人类的<strong>动机、情感、心理状态和推理</strong>，目前处于<strong>理论和初步探索阶段</strong>。</li>
+<li><strong>自我意识人工智能（Self-Awareness）</strong>：意识到<strong>自己的存在和内部状态</strong>，仍属于<strong>科幻范畴</strong>。</li>
+</ol>
+<div class="callout warn"><p><strong>易错避坑</strong>：</p>
+<ol>
+<li><em>AlphaGo</em> 战胜围棋世界冠军，但脱离围棋便无能为力，仍属于<strong>弱人工智能（ANI）</strong>而非 AGI！</li>
+<li><em>IBM 深蓝</em> 不存储历史经验，属于<strong>反应式人工智能</strong>而非有限记忆人工智能；<em>自动驾驶汽车</em> 才是有限记忆人工智能。</li>
+</ol></div>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点二：AI 发展历程（1950年代以来多峰多谷）与未来趋势</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 六个发展阶段与三次浪潮全景</h4>
+<div class="mermaid-wrap"><div class="mermaid">flowchart LR
+  S1[&quot;1956 达特茅斯会议 起步发展期（逻辑推理）&quot;]:::s4 --&gt; W1[&quot;1960s-70s初 第一次AI冬天（硬件落后/莱特希尔批评）&quot;]:::s5
+  W1 --&gt; S2[&quot;1970s-80s中 应用发展期（专家系统DENDRAL / 1986反向传播）&quot;]:::s4
+  S2 --&gt; W2[&quot;1980s中-90s中 第二次低谷（知识获取成本高/日本五代机失败）&quot;]:::s5
+  W2 --&gt; S3[&quot;1990s中-2010 平稳发展期（互联网数据/深蓝胜卡斯帕罗夫）&quot;]:::s3
+  S3 --&gt; S4[&quot;2011至今 蓬勃发展期（深度学习/2012 AlexNet/AlphaGo/大模型）&quot;]:::root
+  classDef root fill:#0f3d3e,stroke:#092627,color:#f8f6f1,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold
+  classDef s3 fill:#e6f0ef,stroke:#0f3d3e,stroke-width:1.2px,color:#092627</div></div>
+<ul>
+<li><strong>三次浪潮核心锚点</strong>：</li>
+<ul>
+<li><strong>第一次浪潮（1956–1974）</strong>：以<strong>逻辑推理</strong>为核心；1973 年 <em>Lighthill 报告</em> 触发<strong>第一次 AI 冬天</strong>。</li>
+<li><strong>第二次浪潮（1980–1987）</strong>：以<strong>专家系统</strong>（如 <em>DENDRAL</em>）与知识工程为核心；1986 年 <em>Geoffrey Hinton</em> 等引入<strong>反向传播算法</strong>（<em>2024 年诺贝尔物理学奖授予 Hopfield 与 Hinton</em>）。</li>
+<li><strong>第三次浪潮（1993 至今）</strong>：<strong>深度学习</strong>兴起（2006 年后结合大数据，<em>2012 年 AlexNet</em> 突破 ImageNet、<em>AlphaGo 胜李世石</em>），各国相继发布 AI 国家战略。</li>
+</ul>
+</ul>
+<div class="callout warn"><p><strong>易错避坑（多峰多谷发展史高频陷阱）</strong>：AI 自 1956 年诞生以来<strong>绝非一帆风顺或平稳单调上升</strong>，而是经历了<strong>多峰多谷</strong>（六个阶段、三次浪潮、两次“AI 冬天”）。若判断题称“AI 自 1950 年代以来一路高歌猛进未遇低谷”，必须判为<strong>错误</strong>并指出两次低谷的成因（硬件与算法落后、过高期望破灭、专家系统知识获取成本高与日本第五代计算机计划失败）。</p></div>
+<h4>2. 四大未来发展趋势</h4>
+<ol>
+<li><strong>技术深化与融合</strong>：向强人工智能/认知智能演进；<strong>多模态学习（Multimodal AI）</strong>；<strong>量子计算与 AI 结合（Quantum AI）</strong>；<strong>具身智能（Embodied AI）</strong>。</li>
+<li><strong>行业应用扩容</strong>：智能医疗、智能制造、智能交通、智能金融、<strong>AI for Science</strong>。</li>
+<li><strong>伦理与法律框架完善</strong>：保障数据安全、隐私保护与算法向善。</li>
+<li><strong>人机交互革命</strong>：<strong>情感计算（Affective Computing）</strong>与<strong>脑机接口（BCI）</strong>。</li>
+</ol>
+</article>
+<article class="card kp-card" data-stars="3">
+  <div class="card-header">
+    <h2>考点三：AI 三大技术层次（AI 技术金字塔）</h2>
+    <span class="star-badge s3">★★★ 基础掌握</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>技术层次</th><th>核心定位与方法</th><th>处理对象</th><th>交互能力与自主性</th><th>典型应用</th></tr></thead><tbody><tr><td><strong>计算智能</strong></td><td>底层基石（神经网络、模糊系统、进化计算、SVM），擅长处理不确定性</td><td><strong>数据和规则</strong></td><td>主要在数字世界运作，依赖预设规则</td><td>数据分析、预测模型、模式识别、智能交通</td></tr><tr><td><strong>感知智能</strong></td><td>模拟视觉、听觉、触觉等感官（“能看、能听”），缺乏抽象思维</td><td><strong>感官输入</strong></td><td>使 AI 能与<strong>物理世界交互</strong>，仍依赖模式识别</td><td>智能家居、自动驾驶、语音与图像识别</td></tr><tr><td><strong>认知智能</strong></td><td>高级阶段，模拟理解、推理、学习、记忆与决策，解决非结构化问题</td><td><strong>知识和理解</strong></td><td>适应复杂环境，具备<strong>更高自主性</strong>与主动决策力</td><td>法律咨询、医疗诊断、复杂金融决策</td></tr></tbody></table></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点四：AI 七大关键技术与五大核心技术人脑映射</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="callout exam"><p><strong>考情提示</strong>：复习重点明确要求掌握<strong>五大核心关键技术</strong>并<strong>类比人类能力一对一理解</strong>；简答题若问“AI 关键技术”，先详述五大核心并补充生物特征识别、AR/VR 两项即可拿满分。</p></div>
+<div class="table-wrap"><table><thead><tr><th>序号</th><th>关键技术</th><th>类比人类能力</th><th>核心原理与要点</th><th>金融典型应用</th></tr></thead><tbody><tr><td><strong>1（核心）</strong></td><td><strong>机器学习（ML）</strong></td><td><strong>学习与归纳经验</strong></td><td>AI 底层基石，无明确编程下从数据中总结规律并预测</td><td><em>信用评分（FICO）、智能投顾（Wealthfront）、反欺诈</em></td></tr><tr><td><strong>2（核心）</strong></td><td><strong>知识图谱（KG）</strong></td><td><strong>记忆、联想与推理</strong></td><td>结构化语义知识库，基本单元为<strong>“实体—关系—实体”三元组</strong>；含<strong>自顶向下 / 自底向上</strong>两种构建方式</td><td><em>金融风控（分析股东结构与关联交易网络预警欺诈）</em></td></tr><tr><td><strong>3（核心）</strong></td><td><strong>自然语言处理（NLP）</strong></td><td><strong>听懂、能说（语言能力）</strong></td><td>被誉为<strong>“AI 技术皇冠上的明珠”</strong>；现代以深度学习 <strong>Transformer</strong>（<em>BERT、ChatGPT</em>）为核心</td><td><em>24/7 智能客服、情感分析、投研研报生成与合同审查</em></td></tr><tr><td><strong>4（核心）</strong></td><td><strong>人机交互（HMI/HCI）</strong></td><td><strong>沟通与协作</strong></td><td><strong>HMI</strong> 侧重人与广义机器，<strong>HCI</strong> 侧重人与计算机；含 GUI、语音、触控、脑机、多模态交互</td><td><em>手机银行语音交互、线下大堂智能服务机器人</em></td></tr><tr><td><strong>5（核心）</strong></td><td><strong>计算机视觉（CV）</strong></td><td><strong>能看（视觉观察）</strong></td><td>解析图像与视频，含检测、分类、语义分割、目标跟踪、图像生成（GANs）等任务</td><td><em>车险理赔损伤照片定损、OCR 证件信息自动提取</em></td></tr><tr><td>6（补充）</td><td><strong>生物特征识别</strong></td><td><strong>身份锚定（识人辨貌）</strong></td><td>利用<strong>生理特征</strong>（指纹、虹膜、人脸）或<strong>行为特征</strong>（步态、声纹）自动验明身份</td><td><em>远程人脸开户、指纹支付验证、高安全虹膜核验</em></td></tr><tr><td>7（补充）</td><td><strong>AR / VR（扩展现实 XR）</strong></td><td><strong>沉浸式感官沟通</strong></td><td><strong>AR</strong> 在现实世界叠加虚拟信息（<em>Pokemon Go</em>）；<strong>VR</strong> 创造完全虚拟世界并隔离现实感官</td><td><em>虚拟营业厅、沉浸式金融产品展示与培训</em></td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>易错避坑</strong>：<strong>AR（增强现实）与 VR（虚拟现实）截然不同</strong>——虽然同属<strong>扩展现实（XR）</strong>，但 VR 创造完全虚拟世界，AR 是在<strong>现实世界基础上叠加虚拟信息</strong>。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点五：机器学习核心原理、六步工作流与四大分类</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 定义与六步工作流</h4>
+<ul>
+<li><strong>定义</strong>：让计算机在<strong>没有明确编程（explicitly programmed）</strong>的情况下，通过经验（数据）学习来改善行为（<em>如垃圾邮件分类、凭经验挑选好西瓜</em>），核心目标是提升对未知新数据的<strong>泛化（generalization）能力</strong>。</li>
+<li><strong>六步工作流</strong>：① <strong>数据收集</strong> → ② <strong>数据预处理</strong>（清洗、去噪、缺失值填补、标准化、特征工程）→ ③ <strong>模型选择</strong> → ④ <strong>模型训练</strong>（如<strong>梯度下降</strong>寻优）→ ⑤ <strong>模型评估与优化</strong>（验证集、<strong>损失函数</strong>、<strong>交叉验证</strong>调<strong>超参数</strong>）→ ⑥ <strong>模型部署</strong>。</li>
+</ul>
+<h4>2. 机器学习四大分类对比（必背）</h4>
+<div class="table-wrap"><table><thead><tr><th>学习类型</th><th>训练数据特征</th><th>核心学习机制</th><th>典型应用场景</th><th>代表算法</th></tr></thead><tbody><tr><td><strong>监督学习（Supervised）</strong></td><td><strong>带标签（labelled）</strong>数据</td><td>学习输入特征到输出标签的映射关系</td><td>图像识别、回归预测、信贷违约分类、垃圾邮件识别</td><td>线性回归、逻辑回归、<strong>SVM</strong>、决策树、随机森林、神经网络</td></tr><tr><td><strong>无监督学习（Unsupervised）</strong></td><td><strong>未标记（unlabeled）</strong>数据</td><td>自主发现数据的内在结构或隐藏模式</td><td><strong>聚类（顾客细分）</strong>、降维、关联规则学习</td><td><strong>K-means 聚类</strong>、<strong>主成分分析（PCA）</strong>、分层聚类</td></tr><tr><td><strong>半监督学习（Semi-supervised）</strong></td><td><strong>少量标记 + 大量未标记</strong>数据</td><td>结合监督与无监督优势，缓解标注稀缺成本</td><td>标注数据稀缺时的文本分类、图像分类</td><td>标签传播算法（LPA）、<strong>生成对抗网络（GANs）</strong></td></tr><tr><td><strong>强化学习（Reinforcement）</strong></td><td>无静态标签，<strong>与环境交互</strong>获取反馈</td><td>试错学习行动策略，以<strong>最大化累积奖励</strong></td><td>游戏（<em>AlphaGo</em>）、机器人控制、自动驾驶</td><td><strong>Q-learning</strong>、深度 Q 网络（<strong>DQN</strong>）、策略梯度法</td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>易错避坑</strong>：无监督学习<strong>同样需要大量数据</strong>，其与监督学习的区别不在于“需不需要数据”，而在于<strong>数据是否带有标签</strong>；<em>K-means 聚类</em> 与 <em>PCA</em> 属于<strong>无监督学习</strong>，切勿误选为监督学习。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点六：神经网络基本结构、工作原理与深度学习</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 三层基本结构与前向/反向传播闭环</h4>
+<ul>
+<li><strong>三层基本结构（必背）</strong>：</li>
+<ol>
+<li><strong>输入层（Input Layer）</strong>：接收原始数据（像素值、特征向量），每个神经元对应一个输入特征。</li>
+<li><strong>隐藏层（Hidden Layers）</strong>：对输入进行加权汇总、加上<strong>偏置项（Bias）</strong>，经<strong>激活函数（sigmoid / ReLU / tanh）</strong>引入<strong>非线性</strong>，学习复杂模式。</li>
+<li><strong>输出层（Output Layer）</strong>：输出最终预测结果（回归值或分类概率）。</li>
+</ol>
+<li><strong>六步迭代闭环</strong>：神经元加权求和加偏置 → 激活函数输出非线性 → <strong>前向传播（Feedforward）</strong>输出预测 → <strong>损失函数（Loss Function）</strong>计算误差 → <strong>反向传播（Backpropagation）</strong>沿梯度反方向调整权重与偏置 → 多次迭代直至收敛。</li>
+</ul>
+<div class="mermaid-wrap"><div class="mermaid">flowchart LR
+  I[&quot;输入层（原始特征 x）&quot;]:::s3 --&gt; H[&quot;隐藏层（加权求和 + 偏置 + 激活函数 ReLU/sigmoid/tanh）&quot;]:::s5
+  H --&gt; O[&quot;输出层（前向传播产生预测值）&quot;]:::s4
+  O --&gt; L[&quot;损失函数（衡量预测值与真实标签误差）&quot;]:::root
+  L --&gt; B[&quot;反向传播（计算梯度并沿反方向更新权重与偏置）&quot;]:::s5
+  B -.-&gt;|&quot;迭代优化直至收敛&quot;| H
+  classDef root fill:#0f3d3e,stroke:#092627,color:#f8f6f1,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold
+  classDef s3 fill:#e6f0ef,stroke:#0f3d3e,stroke-width:1.2px,color:#092627</div></div>
+<h4>2. 深度学习（Deep Learning）</h4>
+<ul>
+<li><strong>定位</strong>：<strong>机器学习的一个子集</strong>，构建和训练包含<strong>多个隐藏层</strong>的深度神经网络。</li>
+<li><strong>两大核心特征</strong>：① <strong>多层结构</strong>（表达更复杂模式）；② <strong>自动特征提取（Automatic Feature Extraction）</strong>（大幅减少人工特征工程）。</li>
+<li><strong>代表架构</strong>：<strong>CNN（卷积神经网络）</strong>用于图像识别；<strong>RNN（循环神经网络）与 Transformer</strong> 用于 NLP。</li>
+<li><strong>三大缺点</strong>：<strong>计算资源需求高、训练时间长、可解释性差（算法黑箱）</strong>。</li>
+</ul>
+<div class="callout warn"><p><strong>易错避坑（神经网络与深度学习两大高频坑点）</strong>：</p>
+<ol>
+<li><strong>激活函数与反向传播混淆</strong>：激活函数的作用是<strong>引入非线性</strong>（而非保持线性）；输出结果靠<strong>前向传播</strong>，<strong>反向传播</strong>仅用于沿梯度反方向更新权重与偏置。</li>
+<li><strong>深度学习范围与缺陷误区</strong>：深度学习只是<strong>机器学习的子集</strong>（不等同于机器学习），且其<strong>可解释性差（算法黑箱）</strong>，不可盲目替代人工全自动决策。</li>
+</ol></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点七：人工智能在金融领域的应用与典型案例</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 银行业代表性应用</h4>
+<ul>
+<li><strong>前台服务</strong>：<em>线上 24/7 智能客服</em>（语音识别 + NLP）、<em>线下大堂智能机器人</em>（语音 + 图像识别）。</li>
+<li><strong>身份核验（生物特征识别）</strong>：<strong>人脸识别</strong>用于远程开户/App 登录；<strong>指纹识别</strong>用于手机银行支付验证；<strong>虹膜识别</strong>用于高安全场合。</li>
+<li><strong>核心风控与财富管理</strong>：<strong>智能投顾</strong>（个性化配置与机构策略动态优化）、<strong>智能风控与反诈</strong>（机器学习自动识别欺诈与异常交易）、<strong>智能营销</strong>（用户画像精准推送）。</li>
+<li><strong>中后台提效</strong>：<em>智能投研、网点人流分析、AI 岗位胜任力模型、智能审计自动采集证据</em>。</li>
+</ul>
+<h4>2. 证券业代表性应用与双标杆案例</h4>
+<ul>
+<li><strong>智能投顾（机器人理财）</strong>：结合大数据、云计算、机器学习与<strong>现代资产组合理论</strong>实现自动配置与再平衡。<em>典型案例：Wealthfront</em>（运用机器学习与量化交易提供从资产选择到定期再平衡的全方位服务）。</li>
+<li><strong>智能风控</strong>：构建用户行为画像与机器学习风控模型实时评估交易风险。<em>典型案例：FICO</em>（美国个人消费信用评估公司，利用 AI 模型进行反欺诈和信用评分）。</li>
+<li><strong>投研与生成式 AI</strong>：智能客服、智能运维，以及利用<strong>生成式 AI 生成市场分析报告、模拟交易策略</strong>，提升研究效率与创新性。</li>
+</ul>
+<h4>3. 保险业代表性应用</h4>
+<ul>
+<li><strong>智能理赔与反欺诈</strong>：人脸/语音核验身份、<strong>OCR</strong> 自动提取理赔单据、大数据+机器学习筛查骗保案件。</li>
+<li><strong>图像识别精准定损</strong>：<em>车险理赔中通过计算机视觉分析车辆损伤照片</em>，快速匹配理赔方案实现即时赔付。</li>
+<li><strong>自动核保与动态定价</strong>：分析医疗记录自动化核保；结合客户健康与行为数据实现个性化<strong>动态保费定价</strong>，并推动<strong>无中介化产品推广</strong>。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点八：大模型、生成式 AI 与伦理监管治理</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 技术双刃剑观与四大核心风险</h4>
+<p>AI 与金融科技具有鲜明的<strong>双刃剑属性</strong>：用得好带来效率提升与普惠金融，用不好则沦为作恶或风险放大工具。</p>
+<ol>
+<li><strong>AI 幻觉问题</strong>：生成式 AI 输出“<strong>看似合理实则错误</strong>”，在金融投研、合规与风控决策中易引发严重误判。</li>
+<li><strong>算法黑箱与算法歧视</strong>：深度学习可解释性差，训练数据偏差会导致信贷歧视或定价不公。</li>
+<li><strong>数据隐私与网络安全</strong>：涉及海量敏感金融数据；<em>复习重点警示：曾出现两大 AI 公司被用于研究密码学（本应禁止）的重大监管事件</em>，且私钥/接口被攻破可能引发加密资产暴跌。</li>
+<li><strong>算法透明度与问责难题</strong>：需金融机构与监管部门协同推进<strong>监管科技（RegTech）</strong>治理。</li>
+</ol>
+<h4>2. 治理政策背景</h4>
+<ul>
+<li>紧密呼应《<strong>2026 人工智能安全治理框架 3.0 版</strong>》、《<strong>人工智能全球治理行动计划</strong>》（2025）及国务院《<strong>关于深入实施“人工智能+”行动的意见</strong>》（国发〔2025〕11 号）。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="3">
+  <div class="card-header">
+    <h2>核心术语中英文速查表</h2>
+    <span class="star-badge s3">★★★ 基础掌握</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>中文术语</th><th>英文全称 / 缩写</th><th>一句话定位</th></tr></thead><tbody><tr><td><strong>弱 / 强 / 超人工智能</strong></td><td>ANI / AGI / ASI</td><td>按智能程度划分的三级 AI（已实现 / 研究热点 / 理论阶段）</td></tr><tr><td><strong>泛化能力</strong></td><td>Generalization</td><td>模型对未见过的未知新数据的适应与预测能力</td></tr><tr><td><strong>激活函数 / 反向传播</strong></td><td>Activation Function / Backpropagation</td><td>引入非线性（ReLU/sigmoid/tanh） / 沿梯度反方向更新权重</td></tr><tr><td><strong>自动特征提取</strong></td><td>Automatic Feature Extraction</td><td>深度学习相对传统机器学习的核心优势</td></tr><tr><td><strong>知识图谱 / 自然语言处理</strong></td><td>Knowledge Graph (KG) / NLP</td><td>“实体-关系-实体”三元组语义库 / “AI 皇冠上的明珠”</td></tr><tr><td><strong>量子 AI / 具身智能</strong></td><td>Quantum AI / Embodied AI</td><td>量子计算与 AI 融合 / 具备物理载体与环境交互的智能</td></tr></tbody></table></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab5">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<div class="qa-section-title">一、单项选择题</div>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 1</span></div>
+  <div class="qa-question"><p>在人工智能的分类体系中，关于不同类型 AI 与典型代表的匹配，下列哪一项是<strong>正确</strong>的？（ ）</p>
+<ul>
+<li>A. AlphaGo —— 强人工智能（AGI）</li>
+<li>B. IBM 深蓝（Deep Blue） —— 有限记忆人工智能</li>
+<li>C. 自动驾驶汽车 —— 有限记忆人工智能</li>
+<li>D. 语音助手与推荐系统 —— 超人工智能（ASI）</li>
+</ul></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：C</strong>。</p>
+<ul>
+<li><strong>解析</strong>：<em>自动驾驶汽车</em> 能利用短暂历史数据预测交通状况并优化即时决策，属<strong>有限记忆人工智能</strong>。A 项 <em>AlphaGo</em> 缺乏泛化能力属弱人工智能（ANI）；B 项 <em>IBM 深蓝</em> 不存储历史经验属<strong>反应式人工智能</strong>；D 项均为已实现的弱人工智能（ANI）。</li>
+</ul></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 2</span></div>
+  <div class="qa-question"><p>下列关于人工智能关键技术的表述中，<strong>不正确</strong>的是（ ）</p>
+<ul>
+<li>A. 自然语言处理（NLP）被誉为“人工智能技术皇冠上的明珠”</li>
+<li>B. 知识图谱通常以“实体—关系—实体”的三元组作为基本单元</li>
+<li>C. 深度学习是机器学习的一个子集，其突出优势之一是能够自动特征提取</li>
+<li>D. K-means 聚类和主成分分析（PCA）属于典型的监督学习算法</li>
+</ul></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：D</strong>。</p>
+<ul>
+<li><strong>解析</strong>：<strong>K-means 聚类</strong>、<strong>主成分分析（PCA）</strong>和分层聚类均利用<strong>未标记数据</strong>发现内在结构，属于典型的<strong>无监督学习</strong>算法（监督学习代表算法为线性回归、逻辑回归、SVM、决策树、随机森林等）。A、B、C 项均符合课件原口径。</li>
+</ul></div>
+</article>
+<div class="qa-section-title">二、判断题（必须先明确立场，再分条阐述理由）</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">判断题 1 · 10分</span></div>
+  <div class="qa-question"><p>随着深度学习的突破，目前商业领域广泛落地的语音助手、人脸识别以及战胜人类冠军的围棋程序 AlphaGo，标志着人类已经全面进入强人工智能（AGI）时代。</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>明确立场（2分）</strong>：<strong>错误</strong>。</li>
+<li><strong>界定 ANI 与 AGI 的本质区别（4分）</strong>：按能力分类，<strong>弱人工智能（ANI）</strong>专注于执行特定任务、依赖明确规则与算法、<strong>缺乏泛化能力</strong>；而<strong>强人工智能（AGI）</strong>需能执行人类所能执行的<strong>任何智力任务</strong>，具备跨领域学习、适应与解决未见过问题的全面智能。</li>
+<li><strong>结合案例论证现状（4分）</strong>：<em>语音助手、人脸识别</em>与 <em>AlphaGo</em> 虽在单一细分任务上表现卓越，但一旦超出设计范围即无能为力（如 <em>AlphaGo</em> 无法做图像识别或自然语言对话），因此仍属于<strong>弱人工智能（ANI）</strong>。目前强人工智能仍处于研究热点阶段，尚未全面实现。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">判断题 2 · 10分</span></div>
+  <div class="qa-question"><p>深度学习通过多层隐藏层实现自动特征提取，因此在金融风控和智能投研中完全优于传统模型，金融机构可以放心将其作为全自动黑箱决策系统而无需人工干预与监管。</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>明确立场（2分）</strong>：<strong>错误</strong>。</li>
+<li><strong>肯定深度学习优势（2分）</strong>：深度学习确实是机器学习的重要子集，通过多层隐藏层实现<strong>自动特征提取</strong>，表达能力强，在金融风控（如 <em>FICO</em>）和投研分析中价值显著。</li>
+<li><strong>指出技术局限与伦理风险（4分）</strong>：第一，深度学习本身存在<strong>计算资源需求高、训练时间长、可解释性差（算法黑箱）</strong>三大缺点；第二，在金融应用中还面临<strong>AI 幻觉</strong>（输出看似合理实则错误）、<strong>算法歧视</strong>、数据隐私泄露与网络安全风险。</li>
+<li><strong>点明双刃剑与治理要求（2分）</strong>：金融科技具有<strong>双刃剑属性</strong>，必须坚持人工复核、提升算法透明度，并结合伦理规范与<strong>监管科技（RegTech）</strong>协同治理，绝不能放任全自动黑箱运行。</li>
+</ol></div>
+</article>
+<div class="qa-section-title">三、简答题（切忌只写一句话，须分点展开并结合案例）</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 1 · 10分</span></div>
+  <div class="qa-question"><p><strong>请简述人工智能的五大核心关键技术（可类比人类能力说明），并阐明机器学习按学习方式的主要分类及典型应用场景。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>五大核心关键技术及人类能力类比（5分，每项1分）</strong>：</li>
+<ul>
+<li><strong>机器学习（学习与归纳经验）</strong>：AI 底层基石，无明确编程下从数据中总结规律并预测决策（如<em>垃圾邮件分类、金融风控评分</em>）。</li>
+<li><strong>知识图谱（记忆、联想与推理）</strong>：以“实体—关系—实体”三元组构建结构化语义知识库（如<em>金融风控中分析股东结构与交易网络预警欺诈</em>）。</li>
+<li><strong>自然语言处理（听懂、能说）</strong>：被誉为“AI 皇冠上的明珠”，让机器理解与生成人类语言（如<em>银行 24/7 智能客服、ChatGPT 辅助投研</em>）。</li>
+<li><strong>人机交互（沟通与协作）</strong>：通过 GUI、语音、触控、多模态等界面实现友好高效交互（如<em>银行大堂智能机器人</em>）。</li>
+<li><strong>计算机视觉（能看）</strong>：解析图像和视频内容（如<em>车险理赔车辆损伤照片识别、OCR 证件提取</em>）。</li>
+<li><em>（补充提及生物特征识别与 AR/VR 可作为加分项）</em></li>
+</ul>
+<li><strong>机器学习四大分类与应用（5分）</strong>：</li>
+<ul>
+<li><strong>监督学习（1.5分）</strong>：基于<strong>带标签</strong>数据学习输入与输出映射，用于回归预测、图像识别、信贷违约分类（如逻辑回归、SVM、随机森林）。</li>
+<li><strong>无监督学习（1.5分）</strong>：基于<strong>未标记</strong>数据挖掘内在结构，用于顾客细分聚类（K-means）、降维（PCA）与关联规则发现。</li>
+<li><strong>半监督学习（1分）</strong>：结合<strong>少量标记 + 大量未标记</strong>数据，用于标注稀缺的文本/图像分类（如标签传播算法、GANs）。</li>
+<li><strong>强化学习（1分）</strong>：通过与环境交互<strong>最大化累积奖励</strong>，用于游戏（<em>AlphaGo</em>）、机器人与自动驾驶（如 Q-learning、DQN）。</li>
+</ul>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 2 · 10分</span></div>
+  <div class="qa-question"><p><strong>请简述人工神经网络的基本结构与工作原理，并结合银行、证券或保险领域的至少两个真实场景，说明人工智能如何赋能金融业务创新。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>神经网络的基本结构（3分）</strong>：</li>
+<ul>
+<li><strong>输入层（Input Layer）</strong>：接收原始数据特征（如图像像素或客户特征向量）。</li>
+<li><strong>隐藏层（Hidden Layers）</strong>：对输入进行加权计算与特征转换，通过<strong>激活函数</strong>（ReLU / sigmoid / tanh）引入<strong>非线性</strong>，多层隐藏层即构成深度学习。</li>
+<li><strong>输出层（Output Layer）</strong>：输出最终预测结果（回归值或分类概率）。</li>
+</ul>
+<li><strong>神经网络工作原理（3分）</strong>：</li>
+<ul>
+<li>神经元将输入与<strong>权重</strong>相乘汇总并加上<strong>偏置项</strong>，经激活函数输出；信息经<strong>前向传播</strong>从输入层传至输出层；用<strong>损失函数</strong>衡量预测误差；再通过<strong>反向传播</strong>沿梯度反方向迭代调整权重与偏置，不断降低误差直至收敛。</li>
+</ul>
+<li><strong>金融领域应用案例展开（4分，任选两个子行业详述，每个2分）</strong>：</li>
+<ul>
+<li><strong>案例一（证券领域——智能投顾与智能风控）</strong>：<em>Wealthfront</em> 结合大数据、机器学习与现代资产组合理论，根据投资者风险偏好自动定制资产配置并动态再平衡；<em>FICO</em> 利用 AI 模型进行消费信用评估与反欺诈；生成式 AI 还可生成市场分析报告、模拟交易策略。</li>
+<li><strong>案例二（银行领域——生物识别与智能风控/客服）</strong>：银行利用人脸识别实现远程开户与 App 登录，指纹识别用于手机银行支付验证；利用机器学习建立风控与反诈模型预警异常交易；利用 NLP 与语音识别提供 24/7 线上智能客服。</li>
+<li><strong>案例三（保险领域——图像定损与智能理赔）</strong>：车险理赔中用计算机视觉分析车辆损伤照片实现精准即时赔付，用 OCR 自动提取理赔证件信息，用大数据与机器学习识别骗保欺诈并实现动态保费定价。</li>
+</ul>
+</ol></div>
+</article>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 第4讲 金融科技的核心技术-人工智能（原始课件 PDF）</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../pdf/%E7%AC%AC4%E8%AE%B2%20%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80%E7%9A%84%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../pdf/%E7%AC%AC4%E8%AE%B2%20%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80%E7%9A%84%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD.pdf" download="第4讲 金融科技的核心技术-人工智能.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <iframe class="pdf-viewer" data-src="../pdf/%E7%AC%AC4%E8%AE%B2%20%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80%E7%9A%84%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD.pdf" title="第4讲 金融科技的核心技术-人工智能（原始课件 PDF）"></iframe>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>

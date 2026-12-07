@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>金融科技 · 期末复习站（Apple Frost）</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body class="theme-apple-frost">
+  <header class="header">
+    <div class="header-brand">
+      <div class="brand-mark">金</div>
+      <div class="header-titles">
+        <h1>金融科技 · 期末复习站</h1>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="progress-pill">
+        <span>进度 <strong id="progressText">0/10</strong></span>
+        <div class="progress-bar-mini"><div class="progress-bar-mini-fill" id="progressFill"></div></div>
+      </div>
+      <div class="exam-date-pill">闭卷 · 100分 · 前5讲重点</div>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-title">
+          <span>🧭</span>
+          <span class="sidebar-title-text">章节与导图导航</span>
+        </div>
+      </div>
+      <nav class="nav-list" id="navList" aria-label="章节导航"></nav>
+      <div class="sidebar-footer">
+        <button class="nav-item nav-collapse" id="collapse" type="button">
+          <span class="nav-icon">◀</span>
+          <span class="nav-text-wrap"><span class="nav-text">收起侧栏</span></span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="content" id="content">
+      <div class="welcome" id="welcome">
+        <div class="welcome-inner">
+          <section class="hero-card">
+            <div>
+              <h2>《金融科技》期末全套复习站</h2>
+              <p>重庆大学经管学院《金融科技》课程全 7 讲精读复习平台（Apple Frost 通透磨砂主题）。支持平行板块切换、星级考点筛选、离线 Mermaid 流程图、单题答案切换、🧠 默写模式、原始 PDF 课件直览与 XMind 4 级全景思维导图。</p>
+              <div class="hero-actions">
+                <button class="btn-primary" type="button" data-jump="0">🎯 考情分析与高分攻略</button>
+                <button class="btn-secondary" type="button" data-jump="materials">📄 模拟卷与打印资料中心</button>
+                <button class="btn-secondary" type="button" data-jump="mindmap">🗺️ XMind 全景导图</button>
+              </div>
+            </div>
+            <div class="score-box">
+              <div class="score-box-title">期末闭卷题型与分值（100 分）</div>
+              <div class="score-grid">
+                <div class="score-item">
+                  <div class="num">15 分</div>
+                  <div class="lbl">选择题（5×3）</div>
+                </div>
+                <div class="score-item">
+                  <div class="num">30 分</div>
+                  <div class="lbl">简答题（3×10）</div>
+                </div>
+                <div class="score-item">
+                  <div class="num">30 分</div>
+                  <div class="lbl">判断题（3×10）</div>
+                </div>
+                <div class="score-item">
+                  <div class="num">25 分</div>
+                  <div class="lbl">开放综合（1×25）</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="section-heading">
+            <h3>📚 课程章节与全景导图（前 5 讲核心重点 · 第 6-7 讲特色融合）</h3>
+          </div>
+
+          <section class="chapter-grid" id="chapterGrid"></section>
+        </div>
+      </div>
+
+      <div class="iframe-container" id="frameWrap">
+        <iframe id="frame" title="章节内容"></iframe>
+      </div>
+    </main>
+  </div>
+
+  <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="切换章节导航" aria-expanded="false">☰</button>
+  <script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第2讲 金融科技的核心技术——大数据</title>
+  <link rel="stylesheet" href="../unit.css">
+  <link rel="stylesheet" href="../theme-apple-frost.css">
+</head>
+<body data-unit-id="2">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">第2讲</span>
+        <span class="hero-star-pill s5">★★★★★ 核心重点</span>
+      </div>
+      <h1>第2讲 金融科技的核心技术——大数据</h1>
+      <div class="hero-tags"><span class="hero-tag">📌 5V特征（PB起）</span>
+        <span class="hero-tag">★ MapReduce与CAP定理</span>
+        <span class="hero-tag">📊 特征工程与可视化</span>
+        <span class="hero-tag">🧠 京东供应链金融案例</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 知识导图与考情</button>
+<button class="nav-tab" type="button" data-target="tab2">📊 定义、5V特征与数据分类</button>
+<button class="nav-tab" type="button" data-target="tab3">⚙️ MapReduce与CAP定理</button>
+<button class="nav-tab" type="button" data-target="tab4">🏦 金融大数据处理、应用与治理</button>
+<button class="nav-tab" type="button" data-target="tab5">✏️ 模拟自测题</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>全章知识框架导图</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart LR
+  R[&quot;第2讲 核心技术：大数据&quot;]:::root
+  R --&gt; A[&quot;定义、5V特征与新型生产要素 ★★★★★&quot;]:::s5
+  R --&gt; B[&quot;数据分类与全生命周期技术栈 ★★★★★&quot;]:::s5
+  R --&gt; C[&quot;MapReduce与CAP不可能三角 ★★★★★&quot;]:::s5
+  R --&gt; D[&quot;编码嵌入、特征工程与可视化 ★★★★&quot;]:::s4
+  R --&gt; E[&quot;京东案例、三大金融应用与治理 ★★★★★&quot;]:::s5
+  A --&gt; A1[&quot;PB级起 / 不限于数字 / 价值密度低&quot;]:::s5
+  B --&gt; B1[&quot;结构化/半/非结构化 / 采集→存取→预处理→分析→可视化&quot;]:::s5
+  C --&gt; C1[&quot;Map-Shuffle-Reduce / CP vs AP vs CA&quot;]:::s5
+  D --&gt; D1[&quot;Word2Vec/BERT/CNN / PCA防过拟合 / 独立可视化技术&quot;]:::s4
+  E --&gt; E1[&quot;3分钟放款闭环 / 相关性vs因果性 / 数据二十条&quot;]:::s5
+  classDef root fill:#0f3d3e,stroke:#092627,color:#f8f6f1,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold</div></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>本讲考情定位与核心要点速览</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <p>本讲属于课程模块 2《核心技术（ABCD）》的首讲，位列<strong>期末前 5 讲核心重点</strong>。课件明确本讲<strong>重点</strong>为“大数据的定义及特征、大数据处理及关键技术、金融大数据分析与应用”，<strong>难点</strong>为“<strong>大数据处理及关键技术</strong>”。</p>
+<h4>1. 复习纪要明确点名的五大必背考点</h4>
+<ol>
+<li><strong>大数据定义</strong>：指<strong>海量、多样化</strong>的数据，形式多样且<strong>不限于数字</strong>（<em>纪要提示选择题答案对应 <code class="inline-code">D: Big Data</code></em>）。</li>
+<li><strong>5V 特征与量级</strong>：尤其牢记 <strong>Volume（量大，PB 级别起）</strong>、<strong>Velocity（实时处理数据流）</strong>与 <strong>Value（价值密度低）</strong>。</li>
+<li><strong>分布式系统 CAP 定理</strong>：<strong>一致性（C）、可用性（A）、分区容错性（P）</strong>三者不可同时满足（<strong>不可能三角</strong>）。</li>
+<li><strong>数据可视化</strong>：被视为<strong>一门独立的技术</strong>（课件强调“<strong>既是科学，更是艺术</strong>”）。</li>
+<li><strong>科学精神类开放题</strong>：无唯一标准答案，结合数据思维（如相关性 vs 因果性）与严密逻辑<strong>言之有理即可</strong>。</li>
+</ol>
+<h4>2. 大数据在 ABCD 中的定位与五大金融价值</h4>
+<ul>
+<li><strong>ABCD 协同定位</strong>：<strong>D（大数据）提供海量数据资源</strong>（燃料/输入），<strong>C（云计算）提供弹性算力</strong>，<strong>A（人工智能）负责决策分析</strong>，<strong>B（区块链）建立去中心化信任</strong>。</li>
+<li><strong>大数据对金融机构的五大核心价值</strong>：① <strong>风险管理与信用评估</strong>；② <strong>个性化金融服务</strong>（<em>定制产品、智能投顾</em>）；③ <strong>运营效率与成本控制</strong>（<em>自动化、精细化</em>）；④ <strong>市场洞察与战略决策</strong>；⑤ <strong>欺诈检测和安全</strong>。</li>
+</ul>
+<div class="callout exam"><p><strong>考情提示</strong>：本讲<strong>简答题</strong>务必采用“核心定义/流程 + 课件案例（<em>如京东供应链融资 3 分钟放款闭环、Tableau/FineBI、银行风控</em>）”结构展开；<strong>判断题</strong>必须先明确表态（正确/错误）再分点论证。</p></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点一：大数据定义、5V（+1V）特征与新型生产要素</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 核心定义</h4>
+<ul>
+<li><strong>课件定义</strong>：大数据是指在<strong>数据量、数据类型、处理速度和价值密度</strong>方面超越了传统数据处理技术和架构能力的数据集合（传统工具难以捕获、存储、管理和处理）。</li>
+<li><strong>核心特征</strong>：<strong>海量、多样化</strong>，形式多样且<strong>不限于数字</strong>（包含文本、图像、音频、视频等）。</li>
+</ul>
+<h4>2. 大数据 5V（+1V）特征详解对比表</h4>
+<div class="table-wrap"><table><thead><tr><th>特征维度</th><th>英文原词</th><th>核心特征关键词</th><th>课件原口径与关键细节</th><th>金融场景体现</th></tr></thead><tbody><tr><td><strong>第 1V：数据量</strong></td><td><strong>Volume</strong></td><td>规模大、<strong>PB 级别起</strong></td><td>快速增长的海量数据（复习纪要明确标注 <strong>PB 级起</strong>）</td><td><em>银行全量交易流水、全网电商与征信数据</em></td></tr><tr><td><strong>第 2V：数据类型</strong></td><td><strong>Variety</strong></td><td>类型丰富、来源多样</td><td>涵盖结构化与非结构化（文本/图像/音频/视频），来源含社交/物联网/移动应用</td><td><em>财报数字 + 新闻文本 + 客服语音 + 押品视频</em></td></tr><tr><td><strong>第 3V：处理速度</strong></td><td><strong>Velocity</strong></td><td>增速快、<strong>实时处理</strong></td><td><strong>实时处理数据流</strong>而非仅处理静态数据集</td><td><em>高频量化交易、刷卡毫秒级反欺诈拦截</em></td></tr><tr><td><strong>第 4V：价值密度</strong></td><td><strong>Value</strong></td><td><strong>价值密度低</strong></td><td>总价值高但单条信息价值密度低，需挖掘隐藏模式、趋势与关联</td><td><em>数百万条交易日志中仅藏极少数欺诈交易</em></td></tr><tr><td><strong>第 5V：准确性</strong></td><td><strong>Veracity</strong></td><td><strong>真实性要求高</strong></td><td>依赖数据清洗、整合与验证，保障数据真实可靠与分析有效</td><td><em>授信审批中剔除虚假流水、纠错缺失值</em></td></tr><tr><td><strong>拓展第 6V</strong></td><td><strong>Variability</strong></td><td><strong>可变性</strong>（动态变化）</td><td>数据含义、上下文、采集方式持续动态变化（简答加分项）</td><td><em>同一财经热词在不同周期下情绪含义不同</em></td></tr></tbody></table></div>
+<h4>3. 数据作为新型生产要素</h4>
+<ul>
+<li>数据作为新型生产要素，不仅是<strong>数字化、智能化社会的基石</strong>，而且已深入<strong>生产、分配、流通、消费乃至社会治理</strong>的每个环节，深刻改变生产方式、生活方式与社会管理方式。</li>
+<li><strong>政策呼应</strong>：中共中央、国务院《关于构建数据基础制度更好发挥数据要素作用的意见》（简称“<strong>数据二十条</strong>”，2022），加快培育全国一体化数据市场。</li>
+</ul>
+<div class="callout warn"><p><strong>易错避坑</strong>：两大高频判断题陷阱——① 大数据量级为 <strong>PB 级别起</strong>（而非 TB 级），且<strong>不限于数字</strong>；② <strong>Value</strong> 特征指的是<strong>价值密度低</strong>（总价值大但单条信息稀疏），切勿误判为“价值密度高”。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点二：三类数据分类与全生命周期技术栈</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 三类数据分类对比表</h4>
+<div class="table-wrap"><table><thead><tr><th>数据类型</th><th>核心特征</th><th>典型代表形式</th><th>主要存储技术</th><th>金融处理特点</th></tr></thead><tbody><tr><td><strong>结构化数据</strong></td><td>有固定二维表结构、易于管理</td><td><em>账户流水、交易金额、财报、传统征信</em></td><td><strong>关系型数据库</strong>（<em>如 PostgreSQL</em>）</td><td>传统金融分析主力，可直接统计建模</td></tr><tr><td><strong>半结构化数据</strong></td><td>有自描述标记/层次，无严格统一表结构</td><td><em>JSON、XML、网页日志、API 返回数据</em></td><td><strong>NoSQL 数据库</strong>、分布式文件系统</td><td>连接线上线下与异构系统集成的中间形态</td></tr><tr><td><strong>非结构化数据</strong></td><td>无固定格式、形式多样且不限于数字</td><td><em>文本、图像、音频、视频、客服录音、卫星画面</em></td><td><strong>分布式文件系统（HDFS）</strong>、云存储、NoSQL</td><td>提供结构化数据无法捕捉的洞察，需经<strong>编码/嵌入</strong>（<em>Word2Vec/BERT/CNN</em>）转换后建模</td></tr></tbody></table></div>
+<h4>2. 大数据全生命周期五大关键技术环节</h4>
+<ol>
+<li><strong>数据收集（采集）</strong>：来源于管理信息系统（<strong>MIS</strong>）、Web 信息系统、物理信息系统；关键技术为<strong>网络爬虫、传感器网络、日志记录</strong>。</li>
+<li><strong>数据存取（存储）</strong>：覆盖三类数据；关键技术为<strong>云存储、分布式文件系统（HDFS）、NoSQL 数据库、关系型数据库</strong>。</li>
+<li><strong>数据（预）处理</strong>：旨在提高数据质量；包含四大操作——<strong>数据清理</strong>、（异构）<strong>数据集成</strong>、<strong>数据归约</strong>、<strong>数据转换</strong>。</li>
+<li><strong>数据分析</strong>：结合<strong>数据挖掘</strong>、<strong>统计分析</strong>（<em>假设检验、回归分析、聚类分析、主成分分析 PCA</em>）与机器学习建模，发现隐藏模式与规律。</li>
+<li><strong>数据可视化（独立技术）</strong>：</li>
+<ul>
+<li><strong>定位</strong>：复习纪要明确指出<strong>数据可视化被视为一门独立的技术</strong>；课件强调“<strong>数据可视化既是科学，更是艺术</strong>”。</li>
+<li><strong>生理机理</strong>：利用<strong>人类大脑对视觉信息的处理能力强于文本或数字</strong>，将复杂数据转为图形或交互式仪表板，加速模式与趋势识别。</li>
+<li><strong>四大步骤</strong>：① <strong>连接/导入数据</strong> <span class="math-inline">→</span> ② <strong>数据处理</strong>（清洗与指标计算） <span class="math-inline">→</span> ③ <strong>探索式分析</strong>（拖拽生成图表） <span class="math-inline">→</span> ④ <strong>可视化设计</strong>（选线图/柱状图/饼图最佳表达）。</li>
+<li><strong>代表工具</strong>：<strong>Tableau</strong>（业界领先 BI 与交互仪表板）、<strong>D3.js</strong>、国产软件 <strong>FineBI</strong>。</li>
+</ul>
+</ol>
+<div class="callout term"><p><strong>术语对照</strong>：<strong>MIS</strong>（管理信息系统）；<strong>HDFS</strong>（Hadoop 分布式文件系统）；<strong>NoSQL</strong>（非关系型数据库，适配半/非结构化数据）。</p></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点三：Hadoop MapReduce 分布式并行处理流程（难点）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <p><strong>Hadoop MapReduce</strong> 是开源大数据平台 Hadoop 的分布式计算框架，将大任务分解为 <strong>Map（映射）</strong> 与 <strong>Reduce（归约）</strong> 两个阶段，体现<strong>数据并行处理</strong>与<strong>节点容错机制</strong>。</p>
+<div class="mermaid-wrap"><div class="mermaid">flowchart LR
+  I[&quot;1. 数据输入与切片（InputSplit 与 HDFS 块匹配）&quot;]:::s4 --&gt; M[&quot;2. Map 映射阶段（转为键值对并分区）&quot;]:::s5
+  M --&gt; S[&quot;3. Shuffle 洗牌阶段（复制/解码/排序/合并）&quot;]:::root
+  S --&gt; R[&quot;4. Reduce 归约阶段（同键聚合计算）&quot;]:::s5
+  R --&gt; O[&quot;5. 输出存储（写入 HDFS）&quot;]:::s3
+  classDef root fill:#0f3d3e,stroke:#092627,color:#f8f6f1,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold
+  classDef s3 fill:#e6f0ef,stroke:#0f3d3e,stroke-width:1.2px,color:#092627</div></div>
+<h4>五步详细执行流程（简答必背）</h4>
+<ol>
+<li><strong>数据输入与切片</strong>：<code class="inline-code">InputFormat</code> 将输入数据切分成多个逻辑输入分片（<code class="inline-code">InputSplit</code>），每个分片由一个 Map 任务处理；切片大小通常与 <strong>HDFS 块大小</strong>相匹配。</li>
+<li><strong>Map（映射）阶段</strong>：每个 Map 任务读取一个分片，将数据转化为<strong>键值对（<code class="inline-code">&lt;key, value&gt;</code>）</strong>形式，并按键的值进行分区，传输至对应的 Reduce 节点。</li>
+<li><strong>Shuffle（洗牌）阶段</strong>：核心桥梁环节，完成<strong>数据复制、解码、排序和合并</strong>——在 Reduce 节点将多个 Map 任务输出的键值对合并并按键排序。</li>
+<li><strong>Reduce（归约）阶段</strong>：每个 Reduce 任务接收一个键及其对应值的集合，Reducer 函数执行<strong>聚合处理</strong>，生成最终键值对。</li>
+<li><strong>输出与容错</strong>：最终结果存回 <strong>HDFS</strong>；具备<strong>容错机制</strong>，部分节点故障时作业仍可自动恢复完成。</li>
+</ol>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点四：分布式系统 CAP 定理“不可能三角”</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart TD
+  CAP[&quot;CAP 定理：网络分区时三者不可同时满足&quot;]:::root
+  CAP --&gt; CP[&quot;CP 组合：牺牲可用性 A（谷歌 Bigtable / 实时交易系统）&quot;]:::s5
+  CAP --&gt; AP[&quot;AP 组合：牺牲强一致性 C（亚马逊 DynamoDB / 社交与分析平台）&quot;]:::s4
+  CAP --&gt; CA[&quot;CA 组合：无法处理分区 P（PostgreSQL / 传统集中式库）&quot;]:::s3
+  classDef root fill:#0f3d3e,stroke:#092627,color:#f8f6f1,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold
+  classDef s3 fill:#e6f0ef,stroke:#0f3d3e,stroke-width:1.2px,color:#092627</div></div>
+<h4>1. CAP 三要素精确定义</h4>
+<ul>
+<li><strong>一致性（Consistency, C）</strong>：所有节点上的数据视图在某个时间点上是<strong>相同</strong>的；强一致性可能增加延迟并在分区时降低可用性。</li>
+<li><strong>可用性（Availability, A）</strong>：系统在任何情况下都能<strong>响应用户请求</strong>，即使部分节点故障；高可用可能牺牲最新数据的即时可见性。</li>
+<li><strong>分区容错性（Partition Tolerance, P）</strong>：系统在发生<strong>网络分区</strong>（子网络间通信中断）时仍能继续运行，是广域分布式系统的必选项。</li>
+</ul>
+<h4>2. CAP 三类组合取舍与金融场景对比表</h4>
+<div class="table-wrap"><table><thead><tr><th>组合类型</th><th>优先保障</th><th>牺牲/局限</th><th>课件代表系统</th><th>适用场景（课件原口径）</th></tr></thead><tbody><tr><td><strong>CP</strong></td><td><strong>一致性（C）+ 分区容错性（P）</strong></td><td>牺牲<strong>可用性（A）</strong>以恢复数据一致</td><td><em><strong>谷歌 Bigtable</strong></em></td><td><strong>实时交易系统</strong>（<em>银行核心账务/资金清算，宁可短暂拒服也不能账目出错</em>）</td></tr><tr><td><strong>AP</strong></td><td><strong>可用性（A）+ 分区容错性（P）</strong></td><td>牺牲<strong>强一致性（C）</strong>（允许短时延迟一致）</td><td><em><strong>亚马逊 DynamoDB</strong></em></td><td><strong>社交媒体或数据分析平台</strong>（<em>优先保障服务连续性与响应速度</em>）</td></tr><tr><td><strong>CA</strong></td><td><strong>一致性（C）+ 可用性（A）</strong></td><td>不能很好处理<strong>网络分区（P）</strong></td><td><em><strong>传统关系型数据库（PostgreSQL）</strong></em></td><td>单机或局域网传统集中式系统，不适合跨广域网分布式集群</td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>易错避坑</strong>：牢记三对精确匹配——<strong>Bigtable <span class="math-inline">→</span> CP</strong>、<strong>DynamoDB <span class="math-inline">→</span> AP</strong>、<strong>PostgreSQL <span class="math-inline">→</span> CA</strong>；任何声称“现代集群可同时满足 C、A、P 三者”的判断题均为<strong>错误</strong>。</p></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点五：金融数据获取与三大核心处理步骤</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 金融数据三大获取渠道与“物联网+金融”</h4>
+<ul>
+<li><strong>传统金融数据库</strong>：国内有<em><strong>国泰安、锐思、万德、CCER</strong></em>；国际有<em><strong>晨星、Wind、彭博（Bloomberg）、穆迪（Moody's）</strong></em>。</li>
+<li><strong>网页采集工具</strong>：<strong>网络爬虫</strong>抓取新闻、公告、舆情等另类数据。</li>
+<li><strong>物联网传感器与物联网金融</strong>：通过可穿戴设备、智能货架、<strong>GPS 和 RFID 传感器</strong>实时追踪货物与押品状态，整合<strong>物流、资金流、信息流（三流合一）</strong>，打通虚拟与实体经济（<em>课件案例：《集成了 5G 与物联网的抵质押物管理技术方案》，破解动产质押监管难与重复质押痛点</em>）。</li>
+</ul>
+<h4>2. 金融大数据三大处理步骤</h4>
+<h4 class="kp-sub-heading">步骤一：编码（Encoding）与嵌入（Embedding）</h4>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>核心机制</th><th>课件原例或代表模型</th><th>特点与适用场景</th></tr></thead><tbody><tr><td><strong>序号编码（Ordinal）</strong></td><td>为每个类别分配唯一整数编号</td><td><code class="inline-code">0="红"</code>, <code class="inline-code">1="蓝"</code>, <code class="inline-code">2="绿"</code></td><td>紧凑但可能引入虚假大小顺序</td></tr><tr><td><strong>独热编码（One-hot）</strong></td><td>用稀疏二进制向量表示，仅对应位为 1</td><td><code class="inline-code">[1,0,0]="红"</code>, <code class="inline-code">[0,1,0]="蓝"</code></td><td>消除虚假顺序，但类别过多易致维度灾难</td></tr><tr><td><strong>二进制编码（Binary）</strong></td><td>用 0 和 1 的二进制位表示分类变量</td><td><code class="inline-code">Red=000</code>, <code class="inline-code">Blue=001</code>, <code class="inline-code">Green=010</code></td><td>兼顾无虚假顺序与较低维度，适合高基数分类</td></tr><tr><td><strong>嵌入（Embedding）</strong></td><td>将<strong>高维离散特征转为低维连续向量</strong></td><td>文本：<em><strong>Word2Vec、BERT</strong></em>；图像：<em><strong>CNN</strong></em>（<em>李飞飞 ImageNet</em>）</td><td>既降维又<strong>保留深层语义/视觉信息</strong></td></tr></tbody></table></div>
+<h4 class="kp-sub-heading">步骤二：数据预处理（Preprocessing）</h4>
+<ul>
+<li><strong>数据清洗</strong>：去异常值、补缺失值、去重、纠错、标准化/归一化、类别编码。</li>
+<li><strong>数据集成</strong>：整合多源数据库/文件/API 为统一格式，重点解决<strong>时间戳差异、单位不一致</strong>问题。</li>
+</ul>
+<h4 class="kp-sub-heading">步骤三：特征工程（Feature Engineering）</h4>
+<ul>
+<li><strong>核心金句</strong>：<strong>“特征决定了机器学习模型的上限”</strong>。</li>
+<li><strong>五个基本步骤</strong>：① <strong>特征创建</strong> <span class="math-inline">→</span> ② <strong>特征转换</strong>（缩放/归一化/编码） <span class="math-inline">→</span> ③ <strong>特征提取</strong>（降维，如<strong>主成分分析 PCA</strong>、文本分析） <span class="math-inline">→</span> ④ <strong>特征选择</strong>（剔除冗余特征、<strong>减少过度拟合 Overfitting</strong>） <span class="math-inline">→</span> ⑤ <strong>评估与迭代</strong>。</li>
+<li><strong>主流工具与三大好处</strong>：工具包括 Python <strong>Pandas</strong>（清洗）、<strong>Scikit-learn</strong>、<strong>Spark MLlib / H2O.ai</strong>（大规模特征工程）；三大好处为<strong>提高模型性能、降低计算成本、更好的可解释性</strong>。</li>
+</ul>
+<div class="callout term"><p><strong>术语对照</strong>：<strong>PCA（主成分分析）</strong>属于特征提取降维方法；<strong>Overfitting（过度拟合）</strong>指模型过度贴合训练噪声导致泛化能力下降，可通过特征选择缓解。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点六：京东供应链融资案例与三大金融业态应用</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 课件精讲案例：京东供应链融资（五大闭环机制）</h4>
+<ol>
+<li><strong>建立长期合作关系</strong>：与供应商签订长期稳定采购协议，保证交易数据真实连续。</li>
+<li><strong>数据驱动的信用评估</strong>：融合京东商城采销交易数据、评价/结算数据与银行应收账款融资历史，构建信用评估模型。</li>
+<li><strong>自动化融资流程</strong>：线上申请后系统自动核定额度并放款，<strong>最快可达 3 分钟到账</strong>。</li>
+<li><strong>闭环还款机制</strong>：商品销售结算后，由京东内部财务系统<strong>自动从供应商销售收入中直接扣除贷款金额</strong>，大幅降低道德风险。</li>
+<li><strong>风险管理与控制</strong>：实时监控<strong>物流、资金流</strong>，依托核心企业对上下游的强控制力缓释违约风险。</li>
+</ol>
+<h4>2. 银行、证券、保险三大业态大数据应用对比表</h4>
+<div class="table-wrap"><table><thead><tr><th>金融业态</th><th>核心应用场景</th><th>具体数据来源与落地机制</th></tr></thead><tbody><tr><td><strong>银行业</strong></td><td>① 客户画像与细分<br>② 风险管控<br>③ 运营优化</td><td>整合<strong>社交行为、电商交易、产业链数据</strong>做客户画像；开展<strong>中小企业信用评分</strong>、<strong>欺诈检测与反洗钱</strong>；业务自动化降本减错</td></tr><tr><td><strong>证券业</strong></td><td>① 量化投资<br>② 智能投顾<br>③ 风险与合规监控</td><td>分析<strong>市场数据、财经新闻、社交媒体情绪</strong>指导自动化交易；用机器学习定制投资组合；识别<strong>异常交易、市场操纵与欺诈</strong></td></tr><tr><td><strong>保险业</strong></td><td>① 风险评估与定价<br>② 欺诈检测<br>③ 客户服务优化</td><td>结合<strong>健康记录与可穿戴设备数据</strong>精准定价健康/人寿险；分析<strong>历史索赔与社交行为</strong>识别骗保；实现<strong>快速理赔</strong></td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点七：大数据思维、科学精神与风险伦理监管</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 大数据思维与科学精神（相关性 vs 因果性）</h4>
+<ul>
+<li><strong>相关性与因果性辩证互补</strong>：大数据擅长从海量样本中快速发现<strong>统计相关性</strong>（适用于精准营销、欺诈预警、短期预测）；但<strong>相关不等于因果</strong>，市场周期突变时历史伪相关极易断裂。在监管政策评估与长期信用机制设计中，仍需结合经济学理论与计量因果推断探究底层<strong>因果机制</strong>。</li>
+<li><strong>警惕“垃圾进、垃圾出”</strong>：体量大不代表自动准确，必须严控<strong>准确性（Veracity）</strong>、特征选择（防过拟合）与可解释性，坚持**人机协同（<em>Man + Machine, Cao et al. 2024</em>）**。</li>
+</ul>
+<h4>2. 四大风险挑战与治理对策</h4>
+<ol>
+<li><strong>数据隐私与安全风险</strong>：采集社交、穿戴健康、GPS/RFID 轨迹等敏感信息，易引发隐私越界、非法倒卖或网络攻击泄露。</li>
+<li><strong>数据质量与准确性挑战</strong>：噪声、缺失、口径不统一及刷单造假易致风控误判。</li>
+<li><strong>算法黑箱、过拟合与算法歧视</strong>：复杂模型不可解释，易固化历史偏见形成金融排斥或大数据杀熟。</li>
+<li><strong>分布式系统运行风险</strong>：受 CAP 约束，网络分区或节点故障危及实时支付与清算稳定性。</li>
+<li><strong>监管治理方向</strong>：落实“<strong>数据二十条</strong>”与金融“<strong>五篇大文章</strong>”要求，强化脱敏加密与采集边界规范，运用<strong>监管科技（RegTech）</strong>实施穿透式监管，坚守技术服务实体经济与普惠金融的正道。</li>
+</ol>
+<div class="callout warn"><p><strong>易错避坑</strong>：科学精神类判断或综合题切忌极端化（既不能全盘否定大数据的相关性预测价值，也不能盲从“数据量大就无需关注真实性与因果逻辑”），务必展现辩证思维与伦理监管视角。</p></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab5">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<div class="qa-section-title">一、单项选择题（每题 3 分）</div>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 1</span></div>
+  <div class="qa-question"><p>在金融科技核心技术体系中，主要负责提供海量、多样化数据资源，并在数据量（PB 级别起）、处理速度、数据类型和价值密度方面超越传统处理能力的技术是指（ ）。</p>
+<ul>
+<li>A. Artificial Intelligence（人工智能）</li>
+<li>B. Blockchain（区块链）</li>
+<li>C. Cloud Computing（云计算）</li>
+<li>D. Big Data（大数据）</li>
+</ul></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：D</strong>。ABCD 四大核心技术中，A 负责决策分析、B 建立去中心化信任、C 提供算力、<strong>D（Big Data）提供海量多样化数据资源</strong>（不限于数字，PB 级别起）。</p></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 2</span></div>
+  <div class="qa-question"><p>根据分布式系统的 CAP 定理，银行实时核心交易系统在面临网络分区时，为了确保账户资金数据的即时准确、宁可短暂牺牲部分服务可用性，其架构设计通常更倾向于哪种组合？（ ）</p>
+<ul>
+<li>A. CA（代表系统如 PostgreSQL）</li>
+<li>B. CP（代表系统如 Google Bigtable）</li>
+<li>C. AP（代表系统如 Amazon DynamoDB）</li>
+<li>D. 同时满足 C、A、P 三者</li>
+</ul></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：B</strong>。依据 CAP 定理，面临网络分区时无法同时满足三者（排除 D）；CA 无法处理网络分区（排除 A）；AP 容忍短时数据不一致，适合社交或分析平台（排除 C）；实时交易系统优先保障强一致性与分区容错性，选 <strong>CP（代表系统谷歌 Bigtable）</strong>。</p></div>
+</article>
+<div class="qa-section-title">二、判断题（每题 10 分 · 先表态后理由）</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">判断题 1 · 10分</span></div>
+  <div class="qa-question"><p>（考点提示：大数据关键技术——数据可视化）“数据可视化仅仅是大数据分析结束后画几张好看图表的辅助美化工作，并不属于一门独立的技术。”请判断正误并说明理由。</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>明确表态（2分）</strong>：<strong>错误。</strong></li>
+<li><strong>技术定位（2分）</strong>：在大数据技术栈中，<strong>数据可视化被视为一门独立的技术</strong>；课件明确强调“<strong>数据可视化既是科学，更是艺术</strong>”，绝非简单的附属美化。</li>
+<li><strong>机理与价值（3分）</strong>：<strong>人类大脑对视觉信息的处理能力远强于纯文本或数字</strong>。数据可视化通过将复杂、高维的海量数据转化为直观图形与交互式仪表板，帮助金融从业者更快识别隐藏模式、趋势与异常关联，支撑明智决策。</li>
+<li><strong>专业工作流与工具（3分）</strong>：其具备完整的四步专业流程（<strong>连接/导入数据 <span class="math-inline">→</span> 数据处理 <span class="math-inline">→</span> 探索式分析 <span class="math-inline">→</span> 可视化设计</strong>），并发展出 <em><strong>Tableau、D3.js、国产 FineBI</strong></em> 等专门技术工具体系。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">判断题 2 · 10分</span></div>
+  <div class="qa-question"><p>（考点提示：大数据 5V 特征与科学精神）“随着金融大数据的普及，只要收集的数据量足够大，就可以完全依赖机器学习挖掘的相关性进行信用评分和投资决策，不再需要关注数据真实性（Veracity）与因果逻辑。”请判断正误并说明理由。</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>明确表态（2分）</strong>：<strong>错误。</strong>（<em>此类科学精神类题目亦支持严密自洽的辩证观点，但必须立场清晰。</em>）</li>
+<li><strong>数据真实性（Veracity）不可或缺（3分）</strong>：大数据虽体量大（Volume），但<strong>价值密度低（Value）</strong>且噪声多。若不经数据清洗（去异常值、补缺失值、去重纠错）、数据集成与验证保障真实可靠，会导致“垃圾进、垃圾出”，引发严重风控误判。</li>
+<li><strong>相关性不能完全替代因果性（3分）</strong>：相关性擅长短期预测与精准营销，但金融市场具有高度<strong>可变性（Variability）</strong>，历史伪相关在周期突变时极易失效；且未经筛选的特征易致<strong>过度拟合（Overfitting）</strong>与算法歧视，必须结合特征工程与经济金融因果逻辑提升稳健性与可解释性。</li>
+<li><strong>坚持人机协同与审慎伦理（2分）</strong>：如银行小微风控与证券量化投资，应坚持“<strong>人机协同（Man + Machine）</strong>”与审慎监管，技术是双刃剑，不能盲从算法黑箱。</li>
+</ol></div>
+</article>
+<div class="qa-section-title">三、简答题（每题 10 分 · 概念+案例展开）</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 1 · 10分</span></div>
+  <div class="qa-question"><p>（考点提示：大数据 5V 特征与金融应用）请简述大数据的 5V 基本特征，并结合金融领域的一个具体案例说明大数据如何重塑金融服务。</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>大数据定义（1分）</strong>：指在数据量、数据类型、处理速度和价值密度方面超越传统数据处理技术和架构能力的海量、多样化数据集合。</li>
+<li><strong>5V 核心特征展开（5分，每点 1 分；补充 Variability 可加分）</strong>：</li>
+<ul>
+<li><strong>Volume（数据量大）</strong>：规模极其庞大，达到 <strong>PB 级别起</strong>；</li>
+<li><strong>Variety（数据类型多样）</strong>：不限于数字，涵盖结构化、半结构化及文本、图像、音频、视频等非结构化数据；</li>
+<li><strong>Velocity（处理速度快）</strong>：要求<strong>实时处理数据流</strong>而非仅处理静态数据集；</li>
+<li><strong>Value（价值密度低）</strong>：总价值高但单条信息价值密度低，需挖掘隐藏模式与关联；</li>
+<li><strong>Veracity（准确性/真实性高）</strong>：须通过清洗、整合与验证确保真实可靠。</li>
+<li><em>（拓展补充）</em> <strong>Variability（可变性）</strong>：数据含义、上下文和采集方式持续变化。</li>
+</ul>
+<li><strong>结合金融案例展开（4分）</strong>：<em>示例（京东供应链融资）</em>：京东依托长期采购协议积累供应商真实交易、评价与结算数据（Volume + Veracity），结合应收账款融资历史构建信用模型，实现系统自动审批、<strong>最快 3 分钟放款</strong>（Velocity），并在销售结算后通过内部财务系统自动扣款形成<strong>闭环还款</strong>，同时实时监控物流与资金流缓释违约风险，大幅降低中小企业融资门槛与成本。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 2 · 10分</span></div>
+  <div class="qa-question"><p>（考点提示：大数据处理关键技术——MapReduce 与 CAP 定理）请说明 Hadoop MapReduce 的基本工作流程，并简述分布式系统设计中的 CAP 定理及其在金融场景中的权衡。</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>MapReduce 五步流程（5分）</strong>：</li>
+<ul>
+<li>① <strong>数据输入与切片</strong>：<code class="inline-code">InputFormat</code> 将大数据集切分为多个逻辑输入分片（<code class="inline-code">InputSplit</code>），大小与 <strong>HDFS 块</strong>匹配；</li>
+<li>② <strong>Map（映射）阶段</strong>：读取分片转为键值对 <code class="inline-code">&lt;key, value&gt;</code>，按键分区发往 Reduce 节点；</li>
+<li>③ <strong>Shuffle（洗牌）阶段</strong>：执行<strong>数据复制、解码、排序和合并</strong>，将同键数据汇集排序；</li>
+<li>④ <strong>Reduce（归约）阶段</strong>：Reducer 函数对同键对应值集合进行<strong>聚合处理</strong>，生成最终键值对；</li>
+<li>⑤ <strong>输出存储与容错</strong>：结果存回 <strong>HDFS</strong>，体现<strong>数据并行处理</strong>与节点容错机制。</li>
+</ul>
+<li><strong>CAP 定理内涵（3分）</strong>：分布式系统包含<strong>一致性（C）</strong>、<strong>可用性（A）</strong>与<strong>分区容错性（P）</strong>三属性；面临网络分区时三者不可同时满足（<strong>不可能三角</strong>），形成 <strong>CP</strong>（<em>谷歌 Bigtable</em>）、<strong>AP</strong>（<em>亚马逊 DynamoDB</em>）、<strong>CA</strong>（<em>传统关系型数据库 PostgreSQL</em>）三种取舍。</li>
+<li><strong>金融场景权衡（2分）</strong>：<strong>金融实时交易与清算系统</strong>倾向 <strong>CP</strong>，优先保障账户资金强一致性以防错账；<strong>金融舆情或社交媒体数据分析平台</strong>倾向 <strong>AP</strong>，优先保障服务高可用与快速响应，容忍短时数据延迟一致。</li>
+</ol></div>
+</article>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 第2讲 金融科技的核心技术-大数据（原始课件 PDF）</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../pdf/%E7%AC%AC2%E8%AE%B2%20%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80%E7%9A%84%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF-%E5%A4%A7%E6%95%B0%E6%8D%AE.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../pdf/%E7%AC%AC2%E8%AE%B2%20%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80%E7%9A%84%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF-%E5%A4%A7%E6%95%B0%E6%8D%AE.pdf" download="第2讲 金融科技的核心技术-大数据.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <iframe class="pdf-viewer" data-src="../pdf/%E7%AC%AC2%E8%AE%B2%20%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80%E7%9A%84%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF-%E5%A4%A7%E6%95%B0%E6%8D%AE.pdf" title="第2讲 金融科技的核心技术-大数据（原始课件 PDF）"></iframe>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>

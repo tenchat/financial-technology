@@ -1,0 +1,237 @@
+\documentclass[12pt,a4paper,fontset=fandol]{ctexart}
+
+% === Packages ===
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,CJKbookmarks=true]{hyperref}
+\usepackage{geometry}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{xcolor}
+\usepackage{array,multirow,booktabs}
+\usepackage{enumitem}
+\usepackage[normalem]{ulem}
+
+% === Fix headheight warning ===
+\setlength{\headheight}{14.5pt}
+
+% === Colors (12 required) ===
+\definecolor{boxorange}{RGB}{255,165,0}
+\definecolor{bgorange}{RGB}{255,245,230}
+\definecolor{boxblue}{RGB}{0,102,204}
+\definecolor{bgblue}{RGB}{230,242,255}
+\definecolor{boxgreen}{RGB}{0,128,0}
+\definecolor{bggreen}{RGB}{230,255,230}
+\definecolor{boxred}{RGB}{204,0,0}
+\definecolor{bgred}{RGB}{255,230,230}
+\definecolor{boxpurple}{RGB}{128,0,128}
+\definecolor{bgpurple}{RGB}{245,230,255}
+\definecolor{boxgray}{RGB}{100,100,100}
+\definecolor{bggray}{RGB}{245,245,245}
+\definecolor{noteyellow}{RGB}{255,255,220}
+
+% === tcolorbox styles ===
+\newtcolorbox{keybox}[1][]{colback=bgorange,colframe=boxorange,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{defbox}[1][]{colback=bgblue,colframe=boxblue,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{warnbox}[1][]{colback=bgred,colframe=boxred,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{formulabox}[1][]{colback=bggray,colframe=boxgray,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{infobox}[1][]{colback=bgpurple,colframe=boxpurple,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{notebox}[1][]{colback=noteyellow,colframe=boxorange,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+
+% === Text Labels (no emoji) ===
+\newcommand{\core}[1]{\textbf{\textcolor{boxred}{[核心] #1}}}
+\newcommand{\key}[1]{\textbf{\textcolor{boxorange}{[重点] #1}}}
+\newcommand{\nb}[1]{\textbf{\textcolor{boxblue}{[注意] #1}}}
+\newcommand{\exam}[1]{\textbf{\textcolor{boxpurple}{[考点] #1}}}
+
+% === Headers (English only) ===
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{FinTech Final Review}
+\fancyhead[R]{Mock Exam D}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% === Exam Title Block ===
+\begin{center}
+  {\LARGE\bfseries 《金融科技》期末考试模拟卷 D}\\[6pt]
+  {\large 全书高频联动与易错辨析（提高卷）}\\[8pt]
+  \textbf{考试形式}：闭卷 \quad|\quad \textbf{满分}：100 分 \quad|\quad \textbf{建议时长}：120 分钟
+\end{center}
+
+\begin{center}
+  \begin{tabular}{>{\bfseries}l l >{\bfseries}l l >{\bfseries}l l}
+    学院： & \uline{\hspace{3.2cm}} & 姓名： & \uline{\hspace{2.6cm}} & 学号： & \uline{\hspace{3.0cm}}
+  \end{tabular}
+\end{center}
+
+\medskip
+\begin{center}
+  \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    \textbf{题号} & \textbf{一、单选题} & \textbf{二、简答题} & \textbf{三、判断题} & \textbf{四、综合题} & \textbf{总分} \\
+    \hline
+    \textbf{满分} & 15 & 30 & 30 & 25 & 100 \\
+    \hline
+    \textbf{得分} & & & & & \\
+    \hline
+  \end{tabular}
+\end{center}
+
+\begin{notebox}[考生作答须知]
+\begin{enumerate}[nosep,leftmargin=*]
+  \item 本试卷为闭卷模拟提高卷，覆盖全书 7 讲内容（前 5 讲为主干重点），着重考查高频概念辨析与跨章技术联动分析能力。
+  \item \textbf{单项选择题}不标注考点提示，题干表述灵活，请仔细审题抓准关键词，切忌凭刻板记忆作答。
+  \item \textbf{简答题}须概念准确、分点展开，并结合课堂案例或现实金融场景加以说明，切忌仅写一句话。
+  \item \textbf{判断题}必须\textbf{先明确给出“正确”或“错误”立场，再分条阐述理由}；仅表态或仅写理由最多得一半分，蒙对不给分。
+  \item \textbf{开放性综合题}须紧扣背景材料，灵活调用全书技术思想、经济金融理论与伦理监管视角分层论述。
+\end{enumerate}
+\end{notebox}
+
+% ============================================================
+\section*{一、单项选择题（共 5 题，每题 3 分，共 15 分）}
+% ============================================================
+
+\noindent\textit{说明：每题只有一个最符合题意的选项，请将正确选项字母填入题干括号内。}
+
+\medskip
+
+% D:easy
+\noindent\textbf{1.} 下列关于金融科技（FinTech）、科技金融（TechFin）及新型金融组织形态的表述中，\textbf{正确}的是（\qquad）。
+\begin{enumerate}[label=\Alph*.,nosep,leftmargin=2em]
+  \item 金融科技的核心落脚点是引导“耐心资本”投早、投小、投长期、投硬科技，重点支持科技型初创企业融资
+  \item 微众银行作为我国首家无实体网点的纯线上银行，属于传统商业银行线上化改造后的“数字化银行（Digital Banking）”
+  \item 互联网金融是金融科技的早期形态和子集，而金融科技本质上是由技术驱动、重构生产方式与风险定价模式的金融范式革命
+  \item 金融科技通过去中介化彻底消灭了支付、储蓄、借贷等传统金融基本活动，使金融功能论不再适用
+\end{enumerate}
+\vspace{0.4cm}
+
+% D:easy
+\noindent\textbf{2.} 在金融大数据技术体系中，下列关于大数据特征、数据表示与数据可视化的表述，\textbf{正确}的是（\qquad）。
+\begin{enumerate}[label=\Alph*.,nosep,leftmargin=2em]
+  \item 大数据的 Volume 特征通常达到 PB 级别起，Value 特征则表现为单条信息价值密度低、需经深度挖掘提炼模式
+  \item 大数据的 Variety 特征主要指海量数值型财务报表数据，不包括新闻文本、客服录音和押品监控视频等非结构化数据
+  \item 在数据可视化环节中，可视化仅是数据分析结束后用于美化汇报图表的附属步骤，不属于一门独立的技术
+  \item 词嵌入（Word Embedding，如 Word2Vec、BERT）将低维连续向量映射为高维稀疏向量，以消除文本语义关联
+\end{enumerate}
+\vspace{0.4cm}
+
+% D:easy
+\noindent\textbf{3.} 下列关于云计算机构定义、服务模式与部署模式的表述中，\textbf{正确}的是（\qquad）。
+\begin{enumerate}[label=\Alph*.,nosep,leftmargin=2em]
+  \item “东数西算”是我国科技部在《中国云科技发展“十二五”专项规划》中正式给出的云计算官方定义
+  \item 在三大基础服务模式中，SaaS 是灵活性最高的模式，用户需自行管理操作系统、中间件与底层虚拟服务器
+  \item 在 PaaS 模式下，云厂商提供运行环境、数据库与中间件，用户只需专注于编写业务代码和管理应用数据
+  \item 私有云必须完全建设在金融机构自有的物理机房内部，且无法托管于第三方数据中心
+\end{enumerate}
+\vspace{0.4cm}
+
+% D:medium
+\noindent\textbf{4.} 下列关于人工智能能力分级、机器学习与人工神经网络的表述中，\textbf{不正确}的是（\qquad）。
+\begin{enumerate}[label=\Alph*.,nosep,leftmargin=2em]
+  \item 战胜围棋世界冠军的 AlphaGo 虽在棋类任务中表现卓越，但缺乏跨领域泛化能力，仍属于弱人工智能（ANI）
+  \item 人工神经网络由输入层、隐藏层和输出层构成，其中激活函数（如 ReLU、sigmoid）用于引入非线性以学习复杂模式
+  \item 在神经网络训练中，前向传播负责逐层计算输出，反向传播则沿损失函数梯度反方向迭代更新权重与偏置
+  \item 深度学习等同于机器学习的全部内容，其突出优势在于模型结构极简、算力需求低且具有极强的可解释性
+\end{enumerate}
+\vspace{0.4cm}
+
+% D:medium
+\noindent\textbf{5.} 下列关于区块链密码学机制与数字货币分类的表述中，\textbf{正确}的是（\qquad）。
+\begin{enumerate}[label=\Alph*.,nosep,leftmargin=2em]
+  \item 在区块链数字签名过程中，交易发送方使用自己的公钥对交易签名，接收方使用发送方的私钥进行身份验证
+  \item 支付宝余额与微信支付资金均属于基于区块链技术的去中心化数字货币，具备与现金同等的无限法偿性
+  \item 哈希函数具有确定性、固定长度输出、雪崩效应、不可逆性与抗碰撞性，是区块按时间顺序链接防篡改的关键
+  \item 从广义包含关系来看，电子支付是数字支付的一个子集，且所有类型的数字货币均天然具备智能合约可编程性
+\end{enumerate}
+\vspace{0.4cm}
+
+% ============================================================
+\section*{二、简答题（共 3 题，每题 10 分，共 30 分）}
+% ============================================================
+
+\noindent\textit{说明：每题均附有考点提示，作答时请先阐明核心概念与要点，再结合课堂或现实金融案例进行适当展开。}
+
+\medskip
+
+% D:easy
+\noindent\textbf{1.} \textbf{【考点提示：金融科技内涵、概念辨析与新组织形态】}
+
+请辨析“金融科技（FinTech）”与“科技金融（TechFin）”的核心区别，并说明为何微众银行属于“新型银行（New Banking）”而非传统银行的“数字化银行（Digital Banking）”。请分别结合现实案例加以展开说明。（10 分）
+\vspace{3.8cm}
+
+% D:medium
+\noindent\textbf{2.} \textbf{【考点提示：分布式系统 CAP 定理与区块链共识机制对比】}
+
+请简述分布式系统中的 CAP 定理（“不可能三角”）及其 CP、AP、CA 三类组合权衡；在此基础上，结合区块链主流共识机制（如 PoW、PoS、PBFT）与“区块链三难困境”，对比分析银行核心实时交易系统与跨机构联盟链清算场景应如何进行架构选择。（10 分）
+\vspace{3.8cm}
+
+% D:medium
+\noindent\textbf{3.} \textbf{【考点提示：云计算服务模式与人工智能技术体系协同】}
+
+请对比说明云计算三种基础服务模式（IaaS、PaaS、SaaS）的职责边界及向智能云（如 MaaS）演进的趋势，并结合人工神经网络的三层基本结构（输入层、隐藏层、输出层）与机器学习的主要分类，举例说明“云计算 + 人工智能”如何协同赋能现代金融业务。（10 分）
+\vspace{3.8cm}
+
+% ============================================================
+\section*{三、判断题（共 3 题，每题 10 分，共 30 分）}
+% ============================================================
+
+\noindent\textit{说明：请先明确给出“正确”或“错误”的判断立场，再分条阐述充分理由（可结合实例）；未明立场或无理由最多得一半分，蒙对不给分。}
+
+\medskip
+
+% D:easy
+\noindent\textbf{1.} \textbf{【考点提示：云计算权威机构定义与核心特征辨析】}
+
+“‘东数西算’是我国科技部在《中国云科技发展‘十二五’专项规划》中正式给出的云计算官方定义；同时，在云计算资源池化模式下，金融机构必须精确掌握并指定底层物理服务器的具体位置，才能实现快速弹性伸缩。”（10 分）
+\vspace{3.5cm}
+
+% D:medium
+\noindent\textbf{2.} \textbf{【考点提示：数字人民币（CBDC）、第三方支付与私人数字货币辨析】}
+
+“我国的数字人民币（DC/EP，e-CNY）与比特币一样，均属于基于完全去中心化架构、实行完全匿名的加密数字货币；而从货币层次看，数字人民币与支付宝、微信支付并无本质区别，都属于商业银行存款货币（M1/M2）的数字化。”（10 分）
+\vspace{3.5cm}
+
+% D:medium
+\noindent\textbf{3.} \textbf{【考点提示：AI 能力分级、技术双刃剑与算法伦理监管】}
+
+“随着大语言模型与深度学习的突破，当前商业落地的智能投顾与金融大模型已经跨入强人工智能（AGI）阶段；由于算法完全基于海量客观历史数据自动运行、不受人类主观情绪干扰，金融机构可以将其作为全自动黑箱系统直接替代人工决策，从而彻底消除信贷歧视与金融风险。”（10 分）
+\vspace{3.5cm}
+
+% ============================================================
+\newpage
+\section*{四、开放性综合题（共 1 题，共 25 分）}
+% ============================================================
+
+% D:hard
+\begin{infobox}[案例材料：2026年“华融智链”金融科技综合平台实践]
+2026 年初，国内某大型商业银行联合头部科技公司，整合人工智能（A）、区块链（B）、云计算（C）、大数据（D）四大核心技术，推出“华融智链”一体化金融科技平台，同步发力智能财富管理与供应链普惠融资两大业务板块：
+
+在\textbf{“智惠财富”板块}，平台面向广大中低净值“长尾客户”，依托“私有云 + 公有云”混合云与金融专有云底座，通过模型即服务（MaaS）调用金融垂类大模型与机器学习算法，整合客户消费行为、资产流水、新闻舆情与客服语音等海量多维数据，提供 7$\times$24 小时自动资产配置、低门槛基金投顾与个性化市场研报生成服务，上线半年即服务逾千万普惠投资者，单客运营成本下降超过六成。
+
+在\textbf{“链信通”板块}，平台围绕制造业核心企业搭建联盟链生态，将核心企业应付账款转化为可拆分、可流转的链上可信凭证，并接入 5G 与物联网（GPS/RFID）传感器实时回传的仓储物流数据，结合智能合约实现二、三级中小微供应商“线上申请—自动风控—秒级放款—销售回款自动清分”的闭环运作，显著缓解了中小微企业缺乏抵押物、融资难与融资贵的问题。
+
+然而，运行半年后平台接连遭遇风波：其一，“智惠财富”大模型在市场剧烈波动期多次生成看似逻辑严密、实则虚构历史业绩与政策条文的投研报告，并利用行为偏差引导部分保守型客户购入高风险产品；其二，平台信贷定价模型因继承历史数据偏差，对部分三四线城市申请人及高粘性老客户给出明显更高的利率，而被拒贷客户与外部审计人员均无法获知模型内部的决策逻辑；其三，平台开放 API 接口一度遭遇 DDoS 与渗透攻击，引发第三方外包数据泄露隐患；同时，该行探索将部分供应链数字凭证接入境外去中心化金融（DeFi）协议时，面临智能合约代码漏洞与跨国监管主体难以界定的合规难题。
+\end{infobox}
+
+\noindent 请结合《金融科技》课程所学，回答以下三个问题（共 25 分）：
+
+\medskip
+\noindent\textbf{（1）ABCD 核心技术协同与理论基础分析（8 分）}：请结合 ABCD 四大核心技术的功能定位，拆解“华融智链”平台如何通过技术协同优化金融基本活动（如支付、投资、储蓄、借贷），并运用至少两项金融科技核心理论（如信息不对称理论、交易成本理论、破坏性创新与长尾理论、网络效应）说明其普惠与降本增效的内在机制。
+\vspace{3.5cm}
+
+\noindent\textbf{（2）架构选型与跨章技术权衡（8 分）}：请结合分布式系统 CAP 定理、云计算部署模式与区块链四大类型，分析该平台为何在核心业务与供应链确权中选用“混合云/专有云 + 联盟链”，而非全部部署在完全开放的公有云或公有链上；并阐明智能合约在“链信通”闭环融资中如何防范“卷款跑路”与道德风险。
+\vspace{3.5cm}
+
+\noindent\textbf{（3）技术双刃剑、伦理失范与监管治理对策（9 分）}：请逐一诊断案例后半段暴露出的安全威胁、伦理失范与 DeFi 风险问题，并结合金融科技伦理原则、现代金融监管模式（如监管沙盒、穿透式监管）以及监管科技（RegTech），为金融机构与监管部门提出切实可行的治理对策。
+\vspace{3.5cm}
+
+% ============================================================
+\newpage
+\section*{草稿区}
+\mbox{}
+
+\end{document}

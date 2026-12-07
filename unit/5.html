@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第5讲 金融科技的核心技术：区块链</title>
+  <link rel="stylesheet" href="../unit.css">
+  <link rel="stylesheet" href="../theme-apple-frost.css">
+</head>
+<body data-unit-id="5">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">第5讲</span>
+        <span class="hero-star-pill s5">★★★★★ 核心重点</span>
+      </div>
+      <h1>第5讲 金融科技的核心技术：区块链</h1>
+      <div class="hero-tags"><span class="hero-tag">🔗 去中心化与不可篡改</span>
+        <span class="hero-tag">🔐 加密哈希与智能合约</span>
+        <span class="hero-tag">💰 比特币、CBDC 与金融应用</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 知识导图与考情</button>
+<button class="nav-tab" type="button" data-target="tab2">🔗 本质特性与链类型</button>
+<button class="nav-tab" type="button" data-target="tab3">🔐 四大核心技术与智能合约</button>
+<button class="nav-tab" type="button" data-target="tab4">💰 比特币、数字资产与现实案例</button>
+<button class="nav-tab" type="button" data-target="tab5">✏️ 模拟自测题</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card">
+  <div class="card-header">
+    <h2>全章知识框架导图</h2>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart LR
+  R[&quot;第5讲 区块链核心框架&quot;]:::root
+  R --&gt; A[&quot;本质特性与链类型 ★★★★★&quot;]:::s5
+  R --&gt; B[&quot;四大核心技术与智能合约 ★★★★★&quot;]:::s5
+  R --&gt; C[&quot;比特币、数字资产与案例 ★★★★★&quot;]:::s5
+  R --&gt; D[&quot;政策支持与伦理安全 ★★★★&quot;]:::s4
+  A --&gt; A1[&quot;定义 / 价值 / 五层架构&quot;]:::s5
+  A --&gt; A2[&quot;四大特性与四类链对比&quot;]:::s5
+  A --&gt; A3[&quot;1.0 / 2.0 / 3.0 演进&quot;]:::s3
+  B --&gt; B1[&quot;DLT 与 P2P 网络&quot;]:::s4
+  B --&gt; B2[&quot;非对称加密与哈希函数&quot;]:::s5
+  B --&gt; B3[&quot;PoW / PoS 等共识机制&quot;]:::s4
+  B --&gt; B4[&quot;智能合约与防跑路机制&quot;]:::s5
+  C --&gt; C1[&quot;比特币交易与 PoW 挖矿&quot;]:::s4
+  C --&gt; C2[&quot;NFT 与数字人民币 CBDC&quot;]:::s5
+  C --&gt; C3[&quot;六大金融场景标杆案例&quot;]:::s4
+  classDef root fill:#0f3d3e,stroke:#092627,color:#f8f6f1,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold
+  classDef s3 fill:#e6f0ef,stroke:#0f3d3e,stroke-width:1.2px,color:#092627</div></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考情定位与答题铁律</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="callout exam"><p><strong>考情提示</strong>：本讲是期末闭卷考试<strong>核心重点章节</strong>（ABCD 四大核心技术之一），侧重考察<strong>技术原理与核心思想（idea）</strong>，不要求写代码或深究复杂算法推导。点击右上角 <strong><code class="inline-code">🧠 默写模式</code></strong> 可一键隐藏所有加粗关键词进行背诵自测。</p></div>
+<ol>
+<li><strong>选择题（5题×3分=15分）</strong>：无考点提示，表述可能变化，严禁死背选项，需准确区分<strong>公钥/私钥用途、哈希特性、四类链场景、四类数字货币口径</strong>。</li>
+<li><strong>简答题（3题×10分=30分）</strong>：有考点提示，<strong>切忌只写一句话</strong>，必须按“<strong>定义/原理 + 实现机制 + 课件或现实案例</strong>”分点充分展开。</li>
+<li><strong>判断题（3题×10分=30分）</strong>：有考点提示，<strong>必须先明确“对/错”立场，再分点阐述理由</strong>，缺立场或理由最多得一半，蒙对不给分。</li>
+<li><strong>开放性综合题（1题×25分）</strong>：结合 2026 年全球金融科技真实新闻案例（如<em>电商防伪溯源、跨境支付、RWA 上链、智能合约防跑路</em>等），灵活调用本讲概念与案例库分点作答。</li>
+</ol>
+<div class="callout tip"><p><strong>政策背景</strong>：<strong>2019年10月24日</strong>，中共中央政治局就区块链技术发展现状和趋势进行<strong>第十八次集体学习</strong>，国家层面高度重视区块链产业发展；后续出台《关于加快推动区块链技术应用和产业发展的指导意见》（工信部联信发〔2021〕62号）、《区块链和分布式记账技术标准体系建设指南》（工信部联科〔2023〕260号）以及国家标准 <strong>GB/T 42752-2023</strong>《区块链和分布式记账技术参考架构》。</p></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点一：区块链的本质定义与核心价值</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 本质定义与思想源头</h4>
+<ol>
+<li><strong>基本定义</strong>：区块链（Blockchain）是一种<strong>去中心化的数字记账技术</strong>，可安全地记录整个计算机网络（称为<strong>节点，nodes</strong>）上的交易，底层本质上是<strong>数据库系统</strong>。</li>
+<li><strong>链式结构</strong>：数据按时间顺序存储在<strong>区块（blocks）</strong>中；每个区块包含<strong>前一个区块的加密哈希值（hash）、时间戳（timestamp）和交易数据</strong>，形如<em>一列无限长的火车</em>——篡改任一中间车厢的货物，都会导致后续所有车厢挂钩（哈希值）断开，重连整列火车耗费巨大算力与时间，现实中几乎不可能。</li>
+<li><strong>狭义与广义口径</strong>：</li>
+<ul>
+<li><strong>狭义定义</strong>：一个<strong>链式结构的分布式账本</strong>，通过加密技术链接交易区块，确保数据安全与历史不可更改。</li>
+<li><strong>广义定义</strong>：一个<strong>无中心、集体维护的数据库</strong>，利用 <strong>P2P 网络</strong>节点共同验证和存储信息，强调<strong>全程留痕、交易可追溯</strong>。</li>
+<li><strong>通俗理解</strong>：通过<strong>“集体共同记账”</strong>建立信任，创造无需中间人（如银行、交易所）即可安全透明交易的系统。</li>
+</ul>
+<li><strong>演进源头</strong>：概念雏形可追溯至 <strong>Haber 和 Stornetta（1990）</strong>提出的时间戳与哈希链防篡改方案；<strong>2008年</strong>由<strong>中本聪（Satoshi Nakamoto）</strong>正式提出作为比特币底层技术，<strong>2009年</strong>比特币开始交易。</li>
+</ol>
+<h4>2. 核心价值与四大解决元素</h4>
+<ul>
+<li><strong>核心定位（ABCD 分工）</strong>：云计算提供算力、大数据提供数据、AI 负责决策分析，而区块链的核心价值是<strong>“建立信任”</strong>与<strong>“传播价值”</strong>，在无需第三方中介的数字环境中转移和存储价值，打造可信的<strong>“数据信用”</strong>与<strong>“物的信用”</strong>。</li>
+<ul>
+<li>现实标杆案例：<em>上海树图区块链研究院联合蚂蚁数科与巡鹰集团，将国内约 4000 个电瓶车换电柜的资产及运营数据转化为我国首个公链 RWA（现实世界资产）项目，并在香港合规面向私募市场发行</em>。</li>
+</ul>
+<li><strong>四大解决元素</strong>：</li>
+<ul>
+<li><strong>数据存储</strong> → 数据块（交易数据、时间戳、加密哈希）；</li>
+<li><strong>安全防篡改</strong> → 密码学（易验证、不可逆、牵一发而动全身）；</li>
+<li><strong>分布容错</strong> → 分布式网络（多副本存储、无单点故障）；</li>
+<li><strong>共识一致</strong> → 共识机制（借助数学与博弈论规则，使诚实成为最优策略，实现<strong>激励相容</strong>）。</li>
+</ul>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点二：区块链平台五层架构与四大核心特性</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 区块链平台五层架构（以以太坊为例）</h4>
+<div class="mermaid-wrap"><div class="mermaid">flowchart BT
+  L1[&quot;1. 数据层（Data Layer）：区块、哈希链、时间戳、数字签名&quot;]:::s5
+  L2[&quot;2. 网络层（Network Layer）：P2P 点对点通信、节点发现与数据同步&quot;]:::s4
+  L3[&quot;3. 共识层（Consensus Layer）：PoW / PoS / DPoS / PBFT 防止双花&quot;]:::s5
+  L4[&quot;4. 合约层（Contract Layer）：智能合约代码与自动化条件触发&quot;]:::s4
+  L5[&quot;5. 应用层（Application Layer）：DApp、钱包与用户交互界面&quot;]:::s3
+  L6[&quot;补充：激励层（经济激励与挖矿奖励）&quot;]:::root
+  L1 --&gt; L2 --&gt; L3 --&gt; L4 --&gt; L5
+  L6 -.-&gt; L3
+  classDef root fill:#0f3d3e,stroke:#092627,color:#f8f6f1,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold
+  classDef s3 fill:#e6f0ef,stroke:#0f3d3e,stroke-width:1.2px,color:#092627</div></div>
+<h4>2. 四大核心特性（必背，答题须附机制与意义）</h4>
+<ol>
+<li><strong>去中心化（Decentralization）</strong>：不依赖单一中心节点，由全网多个节点共同维护，控制权分散，具备<strong>韧性（Resilience，无单点故障）</strong>与<strong>无信任要求（Trustlessness）</strong>。</li>
+<li><strong>不可篡改性（Immutability）</strong>：依靠哈希链式结构与共识机制，数据一旦上链就极难修改或删除，在供应链金融与征信中可防止单据造假。</li>
+<li><strong>透明性（Transparency）</strong>：交易记录对网络参与者公开可见、全程留痕可追溯，同时通过加密技术保护隐私（<strong>伪匿名</strong>）。</li>
+<li><strong>安全性（Security）</strong>：结合非对称加密、哈希函数、数字签名与共识机制，有效抵御欺诈与网络攻击。</li>
+</ol>
+<div class="callout warn"><p><strong>易错避坑</strong>：注意区分“不可篡改”与“绝对物理锁死”——区块链的不可篡改性源于<strong>高昂的算力重算成本与共识博弈机制</strong>，使篡改在现实中几乎不可能；同样，“透明性”不等于“真实身份裸奔”，而是借助公钥地址实现<strong>伪匿名</strong>，并可结合<strong>零知识证明（ZKP）</strong>保护隐私。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点三：区块链的四大类型对比</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>对比维度</th><th>公有链（Public）</th><th>私有链（Private）</th><th>联盟链（Consortium）</th><th>混合链（Hybrid）</th></tr></thead><tbody><tr><td><strong>控制主体</strong></td><td><strong>无单一实体控制</strong></td><td><strong>单个组织</strong>完全控制</td><td><strong>多个组织/机构</strong>共同管理</td><td>公有+私有双层融合架构</td></tr><tr><td><strong>准入权限</strong></td><td>完全开放，任何人可读写验证</td><td>严格私有，单一组织决定准入</td><td>权限受限，由<strong>预选节点</strong>控制共识</td><td>公有部分开放，私有部分受控</td></tr><tr><td><strong>去中心化程度</strong></td><td><strong>最高</strong>（完全去中心化）</td><td><strong>最低</strong>（高度集中化）</td><td>中等（多中心/部分去中心化）</td><td>折中（兼顾去中心化与可控性）</td></tr><tr><td><strong>效率与隐私</strong></td><td>交易较慢、成本高、完全透明</td><td><strong>速度快、成本低、高隐私</strong></td><td>效率较高、联盟内适度透明</td><td>按业务分层平衡透明与可控</td></tr><tr><td><strong>代表平台/案例</strong></td><td><em>比特币、以太坊、树图公链 RWA</em></td><td><em>企业内部私有账本</em></td><td><em>FISCO BCOS、长安链、蚂蚁链、百度超级链、LinkEye</em></td><td><em>跨企业/政企协同混合链</em></td></tr><tr><td><strong>典型应用场景</strong></td><td>加密货币交易、DApp</td><td>企业内部数据库管理、内部审计</td><td>机构间交易/结算/清算等 <strong>B2B 场景</strong>（如银行间支付）</td><td>供应链管理、金融服务、医疗健康、物联网（IoT）</td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>易错避坑</strong>：银行间跨境清算、跨机构征信共享等场景对权限控制、隐私与处理效率要求极高，最适合部署在<strong>联盟链</strong>上，而非完全开放的公有链，也不是单一机构控制的私有链。</p></div>
+</article>
+<article class="card kp-card" data-stars="3">
+  <div class="card-header">
+    <h2>考点四：区块链发展历史（1.0 / 2.0 / 3.0 演进）</h2>
+    <span class="star-badge s3">★★★ 基础掌握</span>
+  </div>
+  <p>区块链研究所创始人 <strong>Melanie Swan</strong> 在《<em>Blockchain: Blueprint for a New Economy</em>》中将区块链发展划分为三个阶段：</p>
+<div class="table-wrap"><table><thead><tr><th>演进阶段</th><th>时间范围</th><th>核心主题</th><th>关键突破与标志</th><th>代表项目 / 应用领域</th></tr></thead><tbody><tr><td><strong>区块链 1.0</strong></td><td>2008–2013</td><td><strong>加密货币阶段</strong></td><td>比特币诞生，实现去中心化电子支付系统，无需传统中介</td><td><em>比特币、莱特币、狗狗币、瑞波币</em></td></tr><tr><td><strong>区块链 2.0</strong></td><td>2013–2015</td><td><strong>智能合约阶段</strong></td><td><strong>2013年 Vitalik Buterin</strong> 提出以太坊（2015年上线），引入<strong>智能合约</strong>与 DApp</td><td><em>以太坊</em>；扩展至供应链管理、法律协议</td></tr><tr><td><strong>区块链 3.0</strong></td><td>2015–至今</td><td><strong>大规模应用阶段</strong></td><td>成为通用信任基础设施，进入<strong>可编程社会</strong>，<strong>价值互联网取代信息互联网</strong></td><td>政务、医疗、教育、身份认证、<strong>DAO（去中心化自治组织）</strong>、投票系统</td></tr></tbody></table></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<div class="card"><div class="callout term"><p><strong>术语对照</strong>：期末复习重点将核心技术概括为<strong>四大关键技术</strong>（分布式账本、加密技术、共识机制、智能合约）；原始课件完整列为<strong>五大核心技术</strong>（增加 <strong>P2P 网络技术</strong>）。简答题建议写“四大核心技术 + P2P 底层网络”，全覆盖且不丢分。</p></div></div>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点一：分布式账本（DLT）与 P2P 网络</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 分布式账本技术（DLT）</h4>
+<ul>
+<li><strong>定义与核心思想</strong>：去中心化数据库架构，数据在多节点存储、共享与同步；核心思想是<strong>“数学共识可以取代人类信任”</strong>。</li>
+<li><strong>隐私与结构补充</strong>：可在公开账本的同时引入<strong>椭圆曲线加密（ECC）</strong>和<strong>零知识证明（Zero-Knowledge Proof, ZKP）</strong>保护交易隐私；账本底层既可采用链式区块，也可采用<strong>有向无环图（DAG）</strong>。</li>
+<li><strong>工作流程</strong>：多节点保存副本 → 创建并签名交易 → 共识验证 → 写入区块/DAG → 全网同步更新 → 扎账实现永久可审计。</li>
+</ul>
+<h4>2. P2P 点对点网络技术</h4>
+<ul>
+<li><strong>本质</strong>：颠覆传统<strong>客户端-服务器（Client-Server）</strong>模式，无中心服务器，每个节点<strong>既是客户端又是服务器</strong>，直接通信共享算力、存储与带宽。</li>
+<li><strong>三种形态</strong>：<strong>结构化 P2P</strong>（按算法组织、检索高效）、<strong>非结构化 P2P</strong>（节点自由进出、大规模搜索慢）、<strong>混合型 P2P</strong>（中央服务器索引定位、节点间直连传数据）。</li>
+<li><strong>四大优点</strong>：可扩展性、稳健性（容错）、成本效益、隐私保护；典型应用如 <em>BitTorrent 文件共享、比特币、Skype</em>。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点二：加密技术（非对称加密与哈希函数）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 对称加密 vs 非对称加密</h4>
+<ul>
+<li><strong>对称加密</strong>：加密与解密使用<strong>同一把密钥</strong>，简单高效但<strong>密钥分发困难</strong>；代表算法：<strong>DES、3DES、AES</strong>。</li>
+<li><strong>非对称加密</strong>：使用成对的<strong>公钥（Public Key）</strong>与<strong>私钥（Private Key）</strong>，彻底解决密钥分发难题；代表算法：<strong>RSA、ECC（椭圆曲线加密）、Diffie-Hellman</strong>。</li>
+<ul>
+<li><strong>保密通信（防窃听）</strong>：<em>小白用<strong>小红的公钥</strong>加密消息 → 小红用<strong>自己的私钥</strong>解密</em>。</li>
+<li><strong>数字签名（身份认证与防篡改）</strong>：<em>小白用<strong>自己的私钥</strong>签名 → 小红用<strong>小白的公钥</strong>验证签名</em>。</li>
+</ul>
+</ul>
+<div class="callout warn"><p><strong>易错避坑</strong>：高频判断题陷阱！千万不要把“公钥加密”与“私钥签名”记反——记住口诀：<strong>“保密用对方公钥锁、对方私钥开；签名用自己私钥签、大家用自己公钥验”</strong>。</p></div>
+<h4>2. 哈希函数（Hash Function）——“数据的数字指纹生成器”</h4>
+<ul>
+<li><strong>定义</strong>：接收<strong>任意长度</strong>输入，输出<strong>固定长度</strong>字符串（如 <strong>SHA-256</strong> 恒定输出 <strong>64 个字符</strong>）。</li>
+<li><strong>六大核心特征（必背）</strong>：</li>
+<ol>
+<li><strong>确定性</strong>：相同输入永远得到相同输出；</li>
+<li><strong>固定长度输出</strong>：无论输入是一句话还是千页合同，输出长度一致；</li>
+<li><strong>极速计算</strong>：正向计算速度极快；</li>
+<li><strong>雪崩效应（Avalanche Effect）</strong>：输入哪怕改动一个标点，哈希值面目全非；</li>
+<li><strong>不可逆性（Irreversibility）</strong>：无法由哈希值反推原始数据（故用于数据库密码存储）；</li>
+<li><strong>抗碰撞性（Collision Resistance）</strong>：极难找到两个不同输入产生相同哈希值。</li>
+</ol>
+<li><strong>四大应用</strong>：数据完整性校验、密码安全存储、数字签名、区块链中串联前后区块。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点三：五大主流共识机制对比（PoW vs PoS 重点）</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <p>共识机制的本质是<strong>信任最小化（trust minimization）</strong>，在容忍部分恶意/故障节点的前提下，使分布式网络在有限时间内就有效交易达成一致、防止<strong>双花（Double-Spending）</strong>。</p>
+<div class="table-wrap"><table><thead><tr><th>共识机制</th><th>核心记账权分配机制</th><th>核心优点</th><th>主要缺点 / 风险</th><th>适用链类型</th><th>代表应用</th></tr></thead><tbody><tr><td><strong>PoW（工作量证明）</strong></td><td>矿工比拼哈希算力，暴力试错 <strong>Nonce</strong> 解数学难题</td><td>高度去中心化、极强安全性（<strong>物理成本转化为数字安全</strong>）</td><td><strong>能源消耗大</strong>、确认时间较长</td><td>公有链</td><td><em>比特币、莱特币</em></td></tr><tr><td><strong>PoS（权益证明）</strong></td><td>按节点持有代币数量与时间按概率分配记账权</td><td><strong>显著节能</strong>、告别算力军备竞赛</td><td>可能引发<strong>“富者愈富”</strong>的集中化倾向</td><td>公有链</td><td><em>以太坊 2.0、Tezos</em></td></tr><tr><td><strong>DPoS（委托权益证明）</strong></td><td>社区成员投票选出代表（delegates）验证与出块</td><td>比 PoW/PoS <strong>更快</strong>、确认时间短</td><td>节点集中度较高</td><td>公有链</td><td><em>EOS、BitShares</em></td></tr><tr><td><strong>PBFT（实用拜占庭容错）</strong></td><td>五阶段多轮投票（请求→预准备→准备→承诺→回复），需至少 <strong>2/3 诚实节点</strong></td><td>共识极快、不耗算力、可容忍恶意节点</td><td>节点增多时通信开销激增，不适于大规模公链</td><td>私有链、联盟链</td><td><em>Hyperledger Fabric</em></td></tr><tr><td><strong>PoET（流逝时间证明）</strong></td><td>随机抽签分配等待时间，最先等完者出块</td><td>效率高、资源消耗低</td><td>依赖可信随机等待机制</td><td>联盟链、私有链</td><td><em>Hyperledger Sawtooth</em></td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点四：智能合约与防欺诈/防跑路机制</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <ol>
+<li><strong>定义与渊源</strong>：部署在区块链上的<strong>自动执行程序</strong>，满足预设条件即强制执行协议条款；由密码学家<strong>尼克·萨博（Nick Szabo）于 1994 年</strong>提出，核心理念是<strong>“代码即法律”（Code is Law）</strong>。</li>
+<li><strong>四大核心特性</strong>：<strong>自动执行</strong>（无人工干预）、<strong>不可篡改</strong>（部署后无法单方修改）、<strong>透明性</strong>（各方可查条款）、<strong>去中心化</strong>（去中介、降成本）。</li>
+<li><strong>防欺诈与防“卷款跑路”机制</strong>：传统合约依赖人工履约与主观解释，易产生挪用预付款与违约赖账；智能合约将资金锁定在链上规则中，仅在达成客观履约条件（如<em>预付卡按次核销、电商确认收货、航班延误数据触发</em>）时才自动划转资金，商家无法擅自卷款跑路。</li>
+<li><strong>四大典型应用</strong>：<strong>去中心化金融（DeFi）</strong>、<strong>供应链管理</strong>、<strong>投票系统</strong>、<strong>非同质化代币（NFT）</strong>。</li>
+</ol>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点一：比特币交易原理与 PoW 挖矿流程</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart LR
+  S1[&quot;1. 创建与签名：指定接收方公钥地址，发送方私钥数字签名&quot;]:::s5
+  S2[&quot;2. 广播与验证：矿工验签名、查余额、防双花，进入交易池 mempool&quot;]:::s4
+  S3[&quot;3. 打包与挖矿：构造区块头，暴力试错 Nonce 解 PoW 难题&quot;]:::s5
+  S4[&quot;4. 确认与奖励：全网单次哈希极速验证，追加成链并获区块奖励+手续费&quot;]:::s3
+  S1 --&gt; S2 --&gt; S3 --&gt; S4
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold
+  classDef s3 fill:#e6f0ef,stroke:#0f3d3e,stroke-width:1.2px,color:#092627</div></div>
+<ul>
+<li><strong>区块头四要素</strong>：前区块哈希值、本区块交易哈希值、<strong>随机数（Nonce）</strong>、当前网络难度目标。</li>
+<li><strong>关键运行参数与机制</strong>：</li>
+<ul>
+<li><strong>“难于计算，易于验证”</strong>：矿工需耗费海量算力与电力暴力试错 Nonce，但其他节点只需计算<strong>一次哈希</strong>即可瞬间验证真伪。</li>
+<li><strong>动态难度调控</strong>：全网根据总算力动态调整难度，维持平均<strong>每 10 分钟</strong>出一个新区块。</li>
+<li><strong>经济激励与稀缺性</strong>：获胜矿工获得<strong>区块奖励</strong>（新铸比特币，<strong>总量恒定 2100 万枚，约 2140 年挖完</strong>）+ <strong>交易手续费</strong>；通过<strong>密码学 + 经济激励</strong>的组合，把物理世界成本转化为数字世界安全。</li>
+</ul>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点二：数字资产、NFT 与央行数字货币（CBDC / 数字人民币）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 数字资产与 NFT</h4>
+<ul>
+<li><strong>数字资产四大类</strong>：数字货币类资产、数据类资产、数字权益类资产、数字知识产权类资产。</li>
+<li><strong>NFT（非同质化代币）</strong>：解决传统数字内容“无限复制、无真正所有权”的痛点，在数字世界创造稀缺性；具备<strong>唯一标识（不可互换）、不可分割性、所有权可验证且可追溯</strong>三大特征（<em>如 2021 年史上最贵 NFT 以 9180 万美元售出</em>）。</li>
+</ul>
+<h4>2. 四类数字货币核心对比（数字人民币必考！）</h4>
+<div class="table-wrap"><table><thead><tr><th>货币类型</th><th>是否基于区块链</th><th>发行与控制主体</th><th>核心特征与价值背书</th><th>典型代表</th></tr></thead><tbody><tr><td><strong>电子货币</strong></td><td><strong>否</strong></td><td>传统银行体系 / 支付机构</td><td>法币电子化形式，依赖传统银行与互联网流转</td><td><em>储值卡、银行卡、支付宝、微信支付</em></td></tr><tr><td><strong>虚拟货币</strong></td><td><strong>否</strong></td><td>特定企业或平台</td><td>仅限特定平台生态内使用，管理权归发行方</td><td><em>游戏币、Q 币</em></td></tr><tr><td><strong>私人加密货币</strong></td><td><strong>是</strong></td><td>去中心化网络 / 私人机构</td><td>去中心化、安全匿名；但<strong>价值波动大、不可寻回、监管难</strong></td><td><em>比特币、以太币、天秤币（Libra）</em></td></tr><tr><td><strong>法定数字货币（CBDC）</strong></td><td>吸收加密技术（<strong>非去中心化</strong>）</td><td><strong>中央银行（中心化）</strong></td><td><strong>央行直接负债</strong>、<strong>国家信用背书</strong>、币值稳定、与纸币硬币同等法律地位</td><td><em><strong>数字人民币</strong></em>（分<strong>零售型 Retail</strong> 与<strong>批发型 Wholesale</strong>）</td></tr></tbody></table></div>
+<ul>
+<li><strong>CBDC 的收益与挑战</strong>：有助于推进<strong>普惠金融</strong>、降低交易成本、增强安全性、改善货币政策传导；同时也面临<strong>隐私保护、网络安全</strong>以及<strong>对商业银行金融稳定的冲击（如存款分流/脱媒风险）</strong>。</li>
+</ul>
+<div class="callout warn"><p><strong>易错避坑</strong>：切勿将<strong>数字人民币（CBDC）</strong>与比特币混为一谈！CBDC 虽然吸收了密码学安全技术，但它是<strong>中心化</strong>发行、由<strong>国家信用背书</strong>的法定货币；同时，<em>支付宝余额</em>属于电子货币、<em>Q 币</em>属于虚拟货币，二者均<strong>不基于区块链</strong>。</p></div>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点三：区块链六大金融应用场景与风险警示</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 六大金融场景标杆案例库（简答/综合题展开素材）</h4>
+<ol>
+<li><strong>DeFi 与财富科技</strong>：DeFi 依托区块链与智能合约实现无中介借贷与自动支付；传统财富管理融合区块链、AI、大数据升级为<strong>财富科技（WealthTech）</strong>。</li>
+<li><strong>跨境支付结算</strong>：绕开传统 <em>SWIFT</em> 体系慢、贵、多中介的痛点；案例：<em>Ripple 网络及其原生代币 XRP</em> 作为桥梁货币实现近乎实时的跨境货币转换。</li>
+<li><strong>供应链金融</strong>：破解多级供应商信用不透明与融资难；案例：<em>蚂蚁集团“双链通”应收账款融资模式</em>，将核心企业信用上链，允许应收账款向二、三级供应商穿透式拆分流转与增信。</li>
+<li><strong>证券发行与交易</strong>：压缩“开户→委托→撮合→清结算→交割”多中介周期；案例：<em>Overstock 旗下 TØ 平台</em>（股票实时清算）、<em>瑞士 SIX 交易所 SDX</em>（24/7 即时结算）、<em>纳斯达克 Linq</em>（私募股权发行交易）。</li>
+<li><strong>保险业</strong>：降本增效、防范欺诈；案例：<em>安盛保险（AXA）Fizzy 平台</em>，航班延误超 <strong>2 小时</strong>即由智能合约自动触发赔付，无需人工索赔。</li>
+<li><strong>征信领域</strong>：打破数据孤岛、保障个人数据主权、通过多源交叉验证解决<strong>多头借贷</strong>；案例：<em>LinkEye 征信共享联盟链</em>。</li>
+</ol>
+<h4>2. 技术双刃剑与安全伦理风险</h4>
+<ul>
+<li>技术本身具有双刃剑属性，必须坚持正道正义并同步强化<strong>监管科技（RegTech）</strong>。</li>
+<li>风险警示案例：<em>比特币曾因私钥/接口被攻破引发价格大幅暴跌（约 4 万美元）</em>，暴露密码学实现漏洞、私钥丢失不可寻回与网络安全风险；此外还需警惕利用 AI 违规攻击密码学体系等前沿合规风险。</li>
+</ul>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab5">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<div class="qa-section-title">一、单项选择题</div>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 1 · 3分</span></div>
+  <div class="qa-question"><p>下列关于区块链中哈希函数（Hash Function）特性的表述，<strong>不正确</strong>的是（　）。</p>
+<ul>
+<li>A. 无论输入数据是一句话还是一份千页合同，输出的哈希值长度都是固定的</li>
+<li>B. 输入数据哪怕仅改动一个标点符号，输出的哈希值也会发生剧烈变化</li>
+<li>C. 已知原始数据可以极快算出哈希值，且已知哈希值也可通过逆向公式快速还原原始数据</li>
+<li>D. 两个不同输入产生相同哈希值的概率极低，具有抗碰撞性</li>
+</ul></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：C</strong>。</p>
+<ul>
+<li><strong>解析</strong>：哈希函数具有<strong>不可逆性（Irreversibility）</strong>，只能单向从原文计算哈希值，在计算上无法从哈希值反推原始数据（正因如此，数据库常存储密码的哈希值而非明文）。A 对应固定长度输出，B 对应雪崩效应，D 对应抗碰撞性，均正确。</li>
+</ul></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 2 · 3分</span></div>
+  <div class="qa-question"><p>某跨国银行联盟拟搭建一套用于多家商业银行间跨境清算与对账的区块链系统，要求仅限获准成员机构接入、由预选机构节点共同维护共识，同时兼顾较高处理效率与商业隐私。该系统最适合采用哪种区块链类型？（　）</p>
+<ul>
+<li>A. 公有链（Public Blockchain）</li>
+<li>B. 私有链（Private Blockchain）</li>
+<li>C. 联盟链（Consortium Blockchain）</li>
+<li>D. 比特币主链</li>
+</ul></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：C</strong>。</p>
+<ul>
+<li><strong>解析</strong>：<strong>联盟链</strong>由多个组织/机构共同管理，访问权限受限、共识由预选节点控制，在效率、隐私与多方协作之间取得平衡，最适合银行间支付、清算结算等 <strong>B2B 场景</strong>。公有链完全开放且效率较低；私有链仅由单个组织控制，不符合“多家商业银行共同维护”。</li>
+</ul></div>
+</article>
+<div class="qa-section-title">二、判断题（先亮明立场，再分点阐述理由）</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">判断题 1 · 10分</span></div>
+  <div class="qa-question"><p>“央行数字货币（如我国的数字人民币）与比特币一样，都是基于去中心化架构、没有中央发行机构的数字货币。”请判断对错并说明理由。</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>明确立场（2分）</strong>：<strong>错误</strong>。</li>
+<li><strong>治理架构不同（3分）</strong>：比特币是基于区块链的<strong>去中心化</strong>私人加密货币，由全球节点共同维护、无单一发行与控制主体；而央行数字货币（CBDC，如数字人民币）是<strong>中心化</strong>的，由国家中央银行统一发行和管理。</li>
+<li><strong>法律地位与信用背书不同（3分）</strong>：CBDC 直接代表<strong>中央银行的负债</strong>，与纸币、硬币具有同等法律地位，依托<strong>国家信用背书</strong>保持币值稳定；而比特币等私人加密货币缺乏国家信用支撑，且因总量恒定（2100万枚）等因素导致<strong>价格波动极大</strong>。</li>
+<li><strong>技术联系与分类补充（2分）</strong>：CBDC 虽吸收了加密技术以保障交易安全与防欺诈，但其发行权仍高度中心化，按用途分为面向公众的<strong>零售型（Retail）</strong>与面向金融机构的<strong>批发型（Wholesale）</strong>。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">判断题 2 · 10分</span></div>
+  <div class="qa-question"><p>“智能合约能够自动执行预设条款，有助于解决预付消费或商业交易中的‘卷款跑路’和违约赖账问题。”请判断对错并说明理由。</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>明确立场（2分）</strong>：<strong>正确</strong>。</li>
+<li><strong>核心原理（3分）</strong>：智能合约是部署在区块链上的<strong>自动执行程序</strong>（理念为<strong>“代码即法律”</strong>），具备<strong>自动执行、不可篡改、透明、去中心化</strong>四大特性，一旦满足预设触发条件即可在无人工干预或第三方中介的情况下强制履约。</li>
+<li><strong>防跑路机制（3分）</strong>：传统合约依赖人工执行与主观解释，存在资金挪用与违约风险；智能合约可将预付款锁定在链上规则中，仅在达成客观履约条件（如服务核销、确认收货）时才自动划转资金，商家无法擅自卷款跑路。</li>
+<li><strong>结合案例展开（2分）</strong>：例如<em>安盛保险推出的 Fizzy 飞行保险平台</em>，航班延误超 2 小时即由智能合约自动赔付，无需人工理赔；该机制同样可推广至电商担保交易与供应链自动结算场景。</li>
+</ol></div>
+</article>
+<div class="qa-section-title">三、简答题（切忌只写一句话，须结合原理与案例展开）</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 1 · 10分</span></div>
+  <div class="qa-question"><p><strong>请简述区块链的本质定义及其四大核心特性，并结合具体金融案例说明其如何“建立信任”。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>本质定义（3分）</strong>：区块链是一种<strong>去中心化的数字记账技术</strong>（底层为无中心、集体维护的分布式数据库）。狭义上是以区块按时间顺序链接而成的分布式账本，每个区块包含<strong>交易数据、时间戳和前一区块的加密哈希值</strong>，形如<em>无限长的火车</em>，篡改任一区块都会导致后续哈希链断裂。</li>
+<li><strong>四大核心特性（4分，须附机制）</strong>：</li>
+<ul>
+<li><strong>去中心化</strong>：由多个 P2P 节点共同维护，无单一控制中心、消除单点故障；</li>
+<li><strong>不可篡改性</strong>：依靠哈希链式结构与共识机制，数据上链后几乎无法修改或删除；</li>
+<li><strong>透明性</strong>：交易对参与者公开可见、全程留痕可追溯，同时通过加密与伪匿名保护隐私；</li>
+<li><strong>安全性</strong>：依托非对称加密、哈希函数与数字签名防范造假与攻击。</li>
+</ul>
+<li><strong>结合案例说明“建立信任”（3分）</strong>：区块链以<strong>“数学共识取代人类信任”</strong>，打造可信的<strong>“数据信用”与“物的信用”</strong>。例如：<em>蚂蚁集团“双链通”供应链金融</em>将核心企业应收账款上链并支持向多级供应商拆分流转，破解中小企业融资难；或<em>上海树图+蚂蚁数科+巡鹰集团将 4000 个换电柜数据转化为我国首个公链 RWA 项目</em>，使实体资产数据可信可融。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 2 · 10分</span></div>
+  <div class="qa-question"><p><strong>简述区块链的四大关键技术（可补充 P2P 网络）及其在系统中的核心作用。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>分布式账本技术（DLT）（2.5分）</strong>：去中心化数据库架构，各节点共同存储并同步账本副本，实现数据多点冗余、全程留痕与无单点故障（配合 <strong>P2P 点对点网络</strong>完成节点间直接通信与交易广播）。</li>
+<li><strong>加密技术（2.5分）</strong>：包含<strong>非对称加密（公钥+私钥）</strong>与<strong>哈希函数</strong>。非对称加密实现保密通信（接收方公钥加密、私钥解密）与数字签名（发送方私钥签名、公钥验签）；哈希函数作为“数字指纹生成器”（具备确定性、固定长度、雪崩效应、不可逆、抗碰撞特性），用于数据校验与区块串联。</li>
+<li><strong>共识机制（2.5分）</strong>：如 <strong>PoW、PoS、DPoS、PBFT</strong> 等算法与博弈规则，用于在分布式节点间快速就账本状态达成一致、防止<strong>双花</strong>，并通过经济激励实现<strong>激励相容</strong>。</li>
+<li><strong>智能合约（2.5分）</strong>：链上自动执行程序（“代码即法律”），满足预设条件即自动强制履约，无需人工与中介介入，广泛用于 <em>DeFi 自动借贷、安盛 Fizzy 航班延误自动理赔、供应链自动结算与防卷款跑路</em>等场景。</li>
+</ol></div>
+</article>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 第5讲 金融科技的核心技术-区块链（原始课件 PDF）</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../pdf/%E7%AC%AC5%E8%AE%B2%20%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80%E7%9A%84%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF-%E5%8C%BA%E5%9D%97%E9%93%BE.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../pdf/%E7%AC%AC5%E8%AE%B2%20%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80%E7%9A%84%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF-%E5%8C%BA%E5%9D%97%E9%93%BE.pdf" download="第5讲 金融科技的核心技术-区块链.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <iframe class="pdf-viewer" data-src="../pdf/%E7%AC%AC5%E8%AE%B2%20%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80%E7%9A%84%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF-%E5%8C%BA%E5%9D%97%E9%93%BE.pdf" title="第5讲 金融科技的核心技术-区块链（原始课件 PDF）"></iframe>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>

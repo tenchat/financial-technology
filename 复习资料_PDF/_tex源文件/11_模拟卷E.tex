@@ -1,0 +1,224 @@
+\documentclass[12pt,a4paper,fontset=fandol]{ctexart}
+
+% === Packages ===
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,CJKbookmarks=true]{hyperref}
+\usepackage{geometry}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{array,multirow,booktabs}
+\usepackage{enumitem}
+\usepackage[normalem]{ulem}
+
+% === Fix headheight warning ===
+\setlength{\headheight}{14.5pt}
+
+% === Colors (12 required) ===
+\definecolor{boxorange}{RGB}{255,165,0}
+\definecolor{bgorange}{RGB}{255,245,230}
+\definecolor{boxblue}{RGB}{0,102,204}
+\definecolor{bgblue}{RGB}{230,242,255}
+\definecolor{boxgreen}{RGB}{0,128,0}
+\definecolor{bggreen}{RGB}{230,255,230}
+\definecolor{boxred}{RGB}{204,0,0}
+\definecolor{bgred}{RGB}{255,230,230}
+\definecolor{boxpurple}{RGB}{128,0,128}
+\definecolor{bgpurple}{RGB}{245,230,255}
+\definecolor{boxgray}{RGB}{100,100,100}
+\definecolor{bggray}{RGB}{245,245,245}
+\definecolor{noteyellow}{RGB}{255,255,220}
+
+% === tcolorbox styles ===
+\newtcolorbox{keybox}[1][]{colback=bgorange,colframe=boxorange,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{defbox}[1][]{colback=bgblue,colframe=boxblue,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{warnbox}[1][]{colback=bgred,colframe=boxred,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{formulabox}[1][]{colback=bggray,colframe=boxgray,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{infobox}[1][]{colback=bgpurple,colframe=boxpurple,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{notebox}[1][]{colback=noteyellow,colframe=boxorange,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+
+% === Text Labels (no emoji) ===
+\newcommand{\core}[1]{\textbf{\textcolor{boxred}{[核心] #1}}}
+\newcommand{\key}[1]{\textbf{\textcolor{boxorange}{[重点] #1}}}
+\newcommand{\nb}[1]{\textbf{\textcolor{boxblue}{[注意] #1}}}
+\newcommand{\correct}{\textbf{\textcolor{boxgreen}{[对]}}}
+\newcommand{\incorrect}{\textbf{\textcolor{boxred}{[错]}}}
+\newcommand{\exam}[1]{\textbf{\textcolor{boxpurple}{[考点] #1}}}
+\newcommand{\tip}[1]{\textcolor{boxgreen}{[提示] #1}}
+
+% === Headers (English only) ===
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{FinTech Final Review}
+\fancyhead[R]{Mock Exam E}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries 《金融科技》期末闭卷模拟试卷 E}\\[6pt]
+  {\large 全书高阶综合与 2026 前沿决策 $\cdot$ 挑战卷}\\[10pt]
+  {\normalsize 考试形式：闭卷 \quad 满分：100 分 \quad 建议作答时长：120 分钟}
+\end{center}
+
+\vspace{4pt}
+\begin{center}
+  \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    \textbf{题号} & \textbf{一、单选} & \textbf{二、简答} & \textbf{三、判断} & \textbf{四、综合} & \textbf{总分} \\
+    \hline
+    \textbf{满分} & 15 分 & 30 分 & 30 分 & 25 分 & 100 分 \\
+    \hline
+    \textbf{得分} & \hspace{1.4cm} & \hspace{1.4cm} & \hspace{1.4cm} & \hspace{1.4cm} & \hspace{1.4cm} \\
+    \hline
+  \end{tabular}
+\end{center}
+
+\begin{notebox}[作答规范与考场提示]
+\begin{enumerate}[leftmargin=*,nosep]
+  \item 本卷为\textbf{闭卷}挑战卷，侧重考查跨章节综合评价、架构权衡与辩证论证能力，请仔细审题，切忌仅凭机械记忆作答。
+  \item \textbf{简答题}不得只写一句话，须先给出准确核心概念与分析框架，再结合课堂或现实案例适当展开。
+  \item \textbf{判断题}须\textbf{先明确表态（正确或错误），再分点阐述理由}；缺立场或无理由最多得一半分，蒙对不给分；若能围绕题干正反两面构建严密且自圆其说的逻辑论证，亦可按能力表现酌情给分。
+  \item \textbf{开放性综合题}须紧扣背景材料与所学金融科技原理，分层展开作答。
+\end{enumerate}
+\end{notebox}
+
+% ============================================================
+\section*{一、单项选择题（本大题共 5 小题，每小题 3 分，共 15 分）}
+\noindent\textit{说明：每小题只有一个最符合题意的选项，请将正确选项字母填入题后括号内。}
+
+\vspace{6pt}
+
+% D:easy
+\noindent\textbf{1.} 某商业银行战略部正在评估四项拟推进项目，并试图依据《金融科技》课程口径界定各项目属性。下列关于金融科技（FinTech）、科技金融（TechFin）、互联网金融及新型银行的判断中，\textbf{最准确}的一项是（\qquad）。
+\begin{enumerate}[label=\Alph*.,leftmargin=2em,nosep]
+  \item 银行设立专项股权投资基金，以“耐心资本”投早、投小、投长期、投硬科技初创企业，该项目在概念上最典型地体现了“金融科技（FinTech）”的内涵
+  \item 微众银行作为无实体物理网点的原生纯线上银行，其组织形态属于“新型银行（New Banking / Neobank）”，而非传统银行线上化改造后的“数字银行（Digital Banking）”
+  \item 从演进与包含关系看，互联网金融是金融科技的最终高级形态，而数字金融是互联网金融的早期子集
+  \item 金融科技通过去中介化彻底取代了支付（pay）、储蓄（save）、借贷（borrow/lend）等传统金融基本活动，使金融功能论不再适用
+\end{enumerate}
+\vspace{0.5cm}
+
+% D:easy
+\noindent\textbf{2.} 某全国性股份制银行同时建设两套跨地域分布式系统：系统甲用于\textbf{核心账务与实时资金清算}，要求任何时刻各节点账户余额视图绝对一致，宁可在网络分区时短暂拒绝部分请求也不能出现错账；系统乙用于\textbf{全网财经舆情与社交媒体情绪实时监测}，要求服务持续高可用、快速响应，容忍极短时间内各节点数据视图非最新一致。根据分布式系统 CAP 定理及课程案例，下列架构决策最合理的是（\qquad）。
+\begin{enumerate}[label=\Alph*.,leftmargin=2em,nosep]
+  \item 系统甲与系统乙均应同时满足一致性（C）、可用性（A）与分区容错性（P），以消除架构妥协
+  \item 系统甲优先选择 CA 组合（如传统关系型数据库 PostgreSQL），系统乙优先选择 CP 组合（如谷歌 Bigtable）
+  \item 系统甲优先选择 CP 组合（如谷歌 Bigtable 思路），系统乙优先选择 AP 组合（如亚马逊 DynamoDB 思路）
+  \item 系统甲优先选择 AP 组合以确保全天候永不中断，系统乙优先选择 CA 组合以实现 PB 级跨广域网容错
+\end{enumerate}
+\vspace{0.5cm}
+
+% D:medium
+\noindent\textbf{3.} 某证券与财富科技公司计划开展两项云端升级：（1）将对低延迟与物理隔离要求极高的核心交易撮合系统部署在依托云厂商底座、但由本公司独享物理隔离资源的环境中；（2）研发团队希望快速开发一款 AI 投研助手应用，仅专注编写核心业务逻辑代码与管理应用数据，而由云厂商提供运行环境、数据库、中间件及可直接调用的即用型大模型能力。下列关于云部署模式、服务模式及相关概念的判断，\textbf{正确}的是（\qquad）。
+\begin{enumerate}[label=\Alph*.,leftmargin=2em,nosep]
+  \item 任务（1）契合专属云/专有云部署思路；任务（2）契合 PaaS 结合 MaaS（作为 AIaaS 的子集）的服务模式
+  \item 任务（1）只能通过将私有云建设在公司自有物理机房内部来实现，无法依托第三方托管地点
+  \item 任务（2）应选择 SaaS 模式，因为 SaaS 是三大基础云服务中最灵活、允许用户自行深度编写核心代码的模式
+  \item 我国“东数西算”战略由科技部在《中国云科技发展“十二五”专项规划》中正式定义，专门用于规范证券业私有云建设
+\end{enumerate}
+\vspace{0.5cm}
+
+% D:medium
+\noindent\textbf{4.} 某金融机构风控团队在评估人工智能技术路线时，提出以下四项技术观点。结合人工智能分类体系、机器学习原理与深度学习特征，其中\textbf{完全正确}的一项是（\qquad）。
+\begin{enumerate}[label=\Alph*.,leftmargin=2em,nosep]
+  \item 战胜人类围棋冠军的 AlphaGo 与当前商用语音助手均已具备跨领域通用泛化能力，标志着金融业已全面进入强人工智能（AGI）时代
+  \item 客户细分中常用的 K-means 聚类与主成分分析（PCA）属于无监督学习，利用未标记数据发现内在结构；深度学习作为机器学习的子集，可通过多层隐藏层实现自动特征提取，但也存在算力需求高、可解释性差（算法黑箱）等局限
+  \item 神经网络由输入层、隐藏层、输出层构成，其中激活函数（如 ReLU、sigmoid）的核心作用是消除非线性干扰，使网络严格保持线性映射
+  \item 自 1956 年达特茅斯会议以来，人工智能一直沿着直线平稳上升，从未因算法瓶颈或知识获取成本过高而陷入发展低谷
+\end{enumerate}
+\vspace{0.5cm}
+
+% D:hard
+\noindent\textbf{5.} 在某跨机构跨境供应链与数字支付联合试点项目中，技术团队对密码学机制、区块链选型及数字货币定位作出如下设计方案。下列四项设计说明中，\textbf{全部符合}《金融科技》原理与合规口径的是（\qquad）。
+\begin{enumerate}[label=\Alph*.,leftmargin=2em,nosep]
+  \item 交易发起方使用自己的公钥对转账指令进行数字签名，接收方使用发起方的私钥验证签名，从而在不泄露公钥的前提下证明资金所有权
+  \item 利用 SHA-256 哈希函数的可逆性，监管机构可以直接从 64 位哈希值反向还原出原始商业合同全文以完成穿透式审计
+  \item 银行间跨境清算与供应链金融征信共享适合采用由多家机构共同维护、预选节点共识的联盟链；接入数字人民币（e-CNY）时，应认识到其由央行发行、具无限法偿性并实行“可控匿名”，与支付宝等属于 M1/M2 级商业银行存款货币数字化的第三方支付存在本质区别
+  \item 若引入基于区块链的证券型代币发行（STO）与首次代币发行（ICO），二者均不赋予投资者现实资产权益，且均不受各国证券法监管
+\end{enumerate}
+\vspace{0.5cm}
+
+% ============================================================
+\section*{二、简答题（本大题共 3 小题，每小题 10 分，共 30 分）}
+\noindent\textit{说明：请先给出准确的核心概念与分析框架，再结合课堂或现实案例分点适当展开，切忌只写一句话。}
+
+\vspace{6pt}
+
+% D:easy
+\noindent\textbf{6.} \exam{金融基本活动视角与 ABCD 核心技术协同评估}
+
+课程指出，分析金融科技如何赋能金融，可以紧扣\textbf{支付（pay）、投资（invest）、储蓄（save）、借入（borrow）、贷出（lend）}等金融基本活动展开。请简述金融科技四大核心技术（ABCD）各自的一句话定位，并以“金融基本活动”为视角，评价 ABCD 技术组合如何协同缓解信息不对称、降低交易成本并提升金融服务的\textbf{可获得性}与\textbf{便利性}（请结合至少两个具体金融案例展开说明）。
+\vspace{3.8cm}
+
+% D:medium
+\noindent\textbf{7.} \exam{大数据 CAP 定理与云计算服务/部署模式的金融级架构权衡}
+
+某大型商业银行拟同步建设两类云上金融系统：一是面向全国亿级客户的\textbf{高并发核心支付与实时账户清算系统}（需应对“双 11”、春节红包等瞬时峰值并满足严格数据安全与监管合规要求）；二是面向长尾客群的\textbf{智能营销、客户画像与舆情分析平台}。请结合\textbf{云计算的基本原理、三大服务模式（IaaS/PaaS/SaaS）与部署模式（公有云、私有云、混合云、专属云等）}以及\textbf{分布式系统 CAP 定理}，阐述该银行在两类系统上的架构选型与权衡决策，并结合课件中的金融云真实案例加以佐证。
+\vspace{3.8cm}
+
+% D:medium
+\noindent\textbf{8.} \exam{数字人民币（CBDC）、私人加密货币与智能合约的合规对比}
+
+请对比分析\textbf{央行数字货币（以我国数字人民币 e-CNY 为例）}、\textbf{私人加密货币（以比特币为例）}与\textbf{第三方互联网支付（以支付宝/微信支付为例）}在发行主体与信用背书、货币层次定位（含数字人民币 1.0 与 2.0 演进）、运行架构及匿名性设计上的核心区别；并结合现实场景（如预付式消费、电商担保交易或航延险理赔），说明\textbf{智能合约}在防欺诈、防“卷款跑路”方面的技术原理及其在金融应用中的潜在风险。
+\vspace{3.8cm}
+
+% ============================================================
+\section*{三、判断题（本大题共 3 小题，每小题 10 分，共 30 分）}
+\noindent\textit{说明：必须\textbf{先明确表态（正确或错误），再分点阐述理由}。未表态或无理由最多得一半分，蒙对不给分。本卷判断题具有高阶思辨特征，若能围绕正反两面展开严密、自圆其说的专业论证，均可获得高分。}
+
+\vspace{6pt}
+
+% D:medium
+\noindent\textbf{9.} \exam{去中心化金融（DeFi）与金融中介演进的辩证分析}
+
+“去中心化金融（DeFi）依托区块链和智能合约实现了无需许可的点对点交易，用数学证明和代码取代了传统信用机构，因此它必然彻底消灭银行、交易所等金融中介，并从根本上消除金融体系中的集中化风险。”
+\vspace{3.5cm}
+
+% D:hard
+\noindent\textbf{10.} \exam{AI 前沿密码学研究、区块链安全底座与技术双刃剑的辩证判断}
+
+“随着前沿人工智能大模型被探索用于密码学分析与复杂系统漏洞挖掘，叠加现实中加密资产私钥与接口频频被攻破，区块链‘不可篡改’的去中心化安全底座已被彻底颠覆，因此金融机构在所有核心业务场景中都应全面放弃区块链技术。”
+\vspace{3.5cm}
+
+% D:hard
+\noindent\textbf{11.} \exam{大数据相关性、深度学习自动特征提取与金融决策伦理的思辨}
+
+“在大数据量级达到 PB 级并广泛引入社交、消费、传感器等非结构化替代数据后，金融机构只需借助多层深度学习模型实现自动特征提取与相关性预测，即可完全取代经济学因果分析与人工风控复核，从而实现最公平、无偏差的金融资源配置。”
+\vspace{3.5cm}
+
+% ============================================================
+\newpage
+\section*{四、开放性综合题（本大题共 1 小题，共 25 分）}
+
+% D:hard
+\begin{infobox}[2026 年全球金融科技安全冲击与合规转型综合案例]
+2026 年初，全球金融科技与数字资产领域接连发生多起震动市场的标志性事件。首先，海外某头部加密资产托管及跨链交易平台因核心接口漏洞与私钥管理失守遭到黑客定向攻破，巨额链上资产被盗且因去中心化账本的不可逆与不可寻回特性难以追回。恐慌情绪迅速蔓延，导致比特币等主流私人加密货币价格单周大幅下挫（一度跌破 4 万美元关口），再次暴露了无国家信用背书加密资产的高波动性与网络安全脆弱性。
+
+几乎在同一时期，国际科技与金融监管界曝出另一则重磅新闻：两家全球领先的前沿人工智能大模型研发机构的部分算力与研究能力被违规用于探索密码学破解方向，触碰了本应严格禁止的技术安全红线。与此同时，多家跨国互联网金融平台在将生成式 AI 大模型嵌入智能投顾与自动化信贷审批后，接连出现“AI 幻觉”引发的虚假收益测算、错误合规结论，以及因算法黑箱和历史数据偏差导致的长尾群体信贷歧视与差异化定价争议，引发多国金融监管当局紧急介入约谈并收紧穿透式合规审查。
+
+在此轮全球安全冲击与强监管浪潮下，国内某大型综合金融科技集团（业务涵盖电商生态担保支付、中小微企业供应链融资与面向大众的财富科技平台，并已接入数字人民币试点）召开战略决策会。管理层面临严峻权衡：一方面，如果继续盲目追逐去中心化私人加密生态与全自动黑箱 AI 决策，将面临极高的私钥安全风险、声誉损失与合规处罚；另一方面，如果因噎废食、全面退回传统人工柜台与封闭单体系统，又将丧失高并发支付效率、长尾小微企业普惠授信能力与智能投顾成本优势。如何在“守住网络安全、密码学安全与伦理正义底线”与“保持 ABCD 科技创新活力及普惠金融效率”之间重构合规技术架构与治理体系，成为该集团 2026 年最核心的决策考题。
+\end{infobox}
+
+\noindent\textbf{12.} 请仔细阅读上述 2026 年综合案例材料，综合运用《金融科技》全书所学理论与核心技术思想，回答以下三个问题：
+
+\vspace{6pt}
+\noindent\textbf{（1）（8 分）} 结合材料中的加密资产私钥/接口被攻破事件、前沿 AI 模型触碰密码学研究红线以及智能投顾/信贷中的 AI 幻觉与算法黑箱争议，从\textbf{网络安全（含密码学安全）、数据安全、业务安全及金融科技伦理}等维度，系统剖析本案暴露的核心风险，并结合“技术双刃剑”属性阐述为何必须坚持“金融效率与正义有机统一”。
+\vspace{3.5cm}
+
+\noindent\textbf{（2）（9 分）} 假如你是该国内大型金融科技集团的首席架构师，请紧扣金融基本活动（\texttt{pay、invest、save、borrow、lend}），围绕\textbf{ABCD 技术协同、区块链类型选型（公有链 vs 联盟链/混合链）、数字人民币（e-CNY）双层运营与可控匿名设计、以及智能合约防欺诈机制}，为其高并发电商支付、中小微供应链融资与长尾财富管理三大业务设计一套合规转型架构方案，并说明你在\textbf{去中心化与可控性}（或区块链三难困境/CAP 权衡）上的关键取舍。
+\vspace{3.5cm}
+
+\noindent\textbf{（3）（8 分）} 面对跨界融合、算法黑箱、AI 违规涉足密码学研究及跨境加密风险外溢等监管难题，请从\textbf{金融科技监管模式（如监管沙盒、穿透式监管、功能性监管等）}与\textbf{监管科技（RegTech）/智能监管}两个层面，提出兼顾风险底线与技术创新的系统性监管与治理建议。
+\vspace{3.5cm}
+
+% ============================================================
+\newpage
+\section*{草稿区}
+\mbox{}
+
+\end{document}

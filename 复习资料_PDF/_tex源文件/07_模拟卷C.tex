@@ -1,0 +1,210 @@
+\documentclass[12pt,a4paper,fontset=fandol]{ctexart}
+
+% === Packages ===
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,CJKbookmarks=true]{hyperref}
+\usepackage{geometry}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{xcolor}
+\usepackage{array,multirow,booktabs}
+\usepackage{enumitem}
+\usepackage[normalem]{ulem}
+
+% === Fix headheight warning ===
+\setlength{\headheight}{14.5pt}
+
+% === Colors (12 required) ===
+\definecolor{boxorange}{RGB}{255,165,0}
+\definecolor{bgorange}{RGB}{255,245,230}
+\definecolor{boxblue}{RGB}{0,102,204}
+\definecolor{bgblue}{RGB}{230,242,255}
+\definecolor{boxgreen}{RGB}{0,128,0}
+\definecolor{bggreen}{RGB}{230,255,230}
+\definecolor{boxred}{RGB}{204,0,0}
+\definecolor{bgred}{RGB}{255,230,230}
+\definecolor{boxpurple}{RGB}{128,0,128}
+\definecolor{bgpurple}{RGB}{245,230,255}
+\definecolor{boxgray}{RGB}{100,100,100}
+\definecolor{bggray}{RGB}{245,245,245}
+\definecolor{noteyellow}{RGB}{255,255,220}
+
+% === tcolorbox styles ===
+\newtcolorbox{keybox}[1][]{colback=bgorange,colframe=boxorange,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{defbox}[1][]{colback=bgblue,colframe=boxblue,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{warnbox}[1][]{colback=bgred,colframe=boxred,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{formulabox}[1][]{colback=bggray,colframe=boxgray,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{infobox}[1][]{colback=bgpurple,colframe=boxpurple,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{notebox}[1][]{colback=noteyellow,colframe=boxorange,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+
+% === Headers (English only) ===
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{FinTech Final Review}
+\fancyhead[R]{Mock Exam C}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% === Exam Header ===
+\begin{center}
+  {\LARGE\bfseries 《金融科技》期末考试模拟试卷（C卷）}\\[0.35em]
+  {\large 专题定位：区块链、现实应用与伦理监管卷}\\[0.5em]
+  {\normalsize 考试形式：闭卷 \quad 满分：100分 \quad 建议时长：120分钟}
+\end{center}
+
+\vspace{0.3em}
+\noindent 姓名：\uline{\hspace{3.2cm}} \hfill 学号：\uline{\hspace{3.5cm}} \hfill 班级：\uline{\hspace{3.2cm}}
+
+\vspace{0.4em}
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+题号 & 一（15分） & 二（30分） & 三（30分） & 四（25分） & 总分（100分） \\
+\hline
+得分 & \hspace{1.8cm} & \hspace{1.8cm} & \hspace{1.8cm} & \hspace{1.8cm} & \hspace{2.2cm} \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{notebox}[考生作答须知]
+\begin{enumerate}[nosep,leftmargin=*]
+  \item 本卷实行\textbf{闭卷}考试，严禁携带任何教材、课件、电子设备或纸质资料进入考场。
+  \item \textbf{单项选择题}不提供考点提示，部分表述与课件常规说法存在变形，请仔细审题。
+  \item \textbf{简答题}标明【考点提示】，切忌只写一句话，须围绕核心概念结合课堂案例或现实事例适当展开。
+  \item \textbf{判断题}标明【考点提示】，\textbf{必须先明确亮出“正确”或“错误”立场，再分点阐述理由}；未表态或无理由最多得一半分，蒙对不给分。
+  \item \textbf{开放性综合题}基于 2026 年金融科技真实场景提炼，请紧扣材料分点论述、逻辑严谨。
+\end{enumerate}
+\end{notebox}
+
+% ============================================================
+\section*{一、单项选择题（本大题共5小题，每小题3分，共15分）}
+\noindent\textit{在每小题列出的四个备选项中只有一个是最符合题目要求的，请将其代码填写在题后的括号内。}
+
+\vspace{0.3em}
+
+% D:easy
+\noindent\textbf{1.} 在区块链密码学体系中，关于哈希函数（Hash Function）与非对称加密（Asymmetric Encryption）的下列说法，\textbf{正确}的是（\hspace{1.2cm}）。
+\begin{enumerate}[label=\Alph*.,nosep,leftmargin=2em]
+  \item 哈希函数不仅能将任意长度的输入映射为固定长度的哈希值，还能通过逆向算法从哈希值快速还原原始数据
+  \item 在比特币等区块链交易的数字签名过程中，发送方使用自己的私钥对交易签名，接收方使用发送方的公钥验证签名真伪
+  \item 对称加密（如 AES）采用公钥与私钥配对机制，因此彻底解决了大规模网络中的密钥分发难题
+  \item 哈希函数的“雪崩效应”是指当输入数据发生微小变化时，输出的哈希值仅在末尾数位发生轻微偏移
+\end{enumerate}
+\vspace{0.5cm}
+
+% D:easy
+\noindent\textbf{2.} 关于我国法定数字货币——数字人民币（DC/EP，e-CNY）的性质、版本演进与运行架构，下列描述\textbf{不正确}的是（\hspace{1.2cm}）。
+\begin{enumerate}[label=\Alph*.,nosep,leftmargin=2em]
+  \item 数字人民币具有无限法偿性，与实物人民币 1:1 兑换，其 1.0 版本旨在替代流通中的纸币 M0，2.0 版本已定位为数字存款
+  \item 数字人民币实行“中央银行—商业银行”双层运营体系，由央行先向指定运营机构发行，再由运营机构向公众提供兑换服务
+  \item 与微信支付、支付宝等商业银行存款货币（M1/M2 级别）不同，数字人民币由国家主权信用背书，并采用“可控匿名性”设计
+  \item 数字人民币与比特币一样采用完全去中心化的账本治理架构，且从广义上讲，电子支付是数字支付的一个子集
+\end{enumerate}
+\vspace{0.5cm}
+
+% D:medium
+\noindent\textbf{3.} 某区域性跨行征信与清算合作组织计划搭建一套共享区块链基础设施：要求仅限获准加入的 20 家金融机构接入，由预选机构节点通过多轮投票达成共识（可容忍少于 1/3 的恶意或故障节点），兼顾高吞吐量、低能耗与商业隐私。该组织最适合采用的“区块链类型 + 共识机制”组合是（\hspace{1.2cm}）。
+\begin{enumerate}[label=\Alph*.,nosep,leftmargin=2em]
+  \item 公有链 + 工作量证明（PoW）
+  \item 私有链 + 权益证明（PoS）
+  \item 联盟链 + 实用拜占庭容错（PBFT）
+  \item 混合链 + 委托权益证明（DPoS）
+\end{enumerate}
+\vspace{0.5cm}
+
+% D:medium
+\noindent\textbf{4.} 下列关于去中心化金融（DeFi）中的“区块链三难困境”以及区块链融资方式（ICO 与 STO）的表述，\textbf{正确}的是（\hspace{1.2cm}）。
+\begin{enumerate}[label=\Alph*.,nosep,leftmargin=2em]
+  \item 区块链三难困境由以太坊联合创始人 Vitalik Buterin 提出，指安全性、去中心化与可扩展性难以同时完美兼顾，闪电网络等状态通道通过减少链上负载提升可扩展性，但会牺牲部分去中心化
+  \item 比特币为追求极致的每秒交易处理量（TPS），选择牺牲去中心化和安全性，从而实现数千笔每秒的实时清算
+  \item 首次代币发行（ICO）与首次公开募股（IPO）本质相同，ICO 投资者购买代币后即依法获得发行公司的股票与所有权
+  \item 证券型代币发行（STO）完全游离于各国证券法监管之外，其代币仅代表软件产品未来的使用权与社区投票权
+\end{enumerate}
+\vspace{0.5cm}
+
+% D:hard
+\noindent\textbf{5.} 下列关于金融科技安全威胁、国际监管实践及监管模式（含 Regchain 与 RegTech）的表述中，\textbf{不正确}的是（\hspace{1.2cm}）。
+\begin{enumerate}[label=\Alph*.,nosep,leftmargin=2em]
+  \item 英国金融行为监管局（FCA）于 2016 年 5 月率先推出监管沙盒机制，包含申请、测试与评估三个阶段
+  \item 美国金融消费者权益保护局（CFPB）在法律未明确禁止的条件下采用“无异议函政策”，而德国监管当局与企业间强调“命令与服从”，属典型的规则型监管理念
+  \item 基于区块链技术的监管模式（Regchain）采用“声誉链 + 交易链”双重架构，旨在实现实时监控、数据共享与简化合规
+  \item 在金融科技三大安全威胁分类中，DDoS 攻击、勒索病毒属于数据安全威胁，而 API 接口漏洞与第三方云托管风险属于业务安全威胁
+\end{enumerate}
+\vspace{0.6cm}
+
+% ============================================================
+\section*{二、简答题（本大题共3小题，每小题10分，共30分）}
+\noindent\textit{要求：准确回答基本概念与核心要点，并结合课堂或现实案例适当展开，切忌只写一句话。}
+
+\vspace{0.4em}
+
+% D:easy
+\noindent\textbf{1.} 【考点提示：区块链本质定义、四大核心特性与信任机制】\\
+在金融科技 ABCD 四大核心技术中，区块链的核心价值定位是什么？请阐释区块链的本质定义与四大核心特性，并结合至少一个现实金融应用案例（如比特币记账、蚂蚁“双链通”供应链金融、上海树图公链 RWA 或安盛 Fizzy 航班延误险等）说明区块链如何在无需信任第三方中介的情况下建立信任与传播价值。（10分）
+\vspace{3.8cm}
+
+% D:medium
+\noindent\textbf{2.} 【考点提示：数字人民币与私人数字货币、第三方支付辨析】\\
+数字人民币（DC/EP，e-CNY）是我国金融科技应用的特色重点。请从\textbf{发行主体与信用背书、货币层次与法律效力、隐私保护机制、运行架构}四个维度，系统辨析数字人民币与\textbf{私人加密货币（如比特币）}及\textbf{第三方互联网支付（如支付宝、微信支付）}的本质区别，并结合日常零售或企业母子钱包应用场景加以说明。（10分）
+\vspace{3.8cm}
+
+% D:medium
+\noindent\textbf{3.} 【考点提示：财富科技（WealthTech）的核心技术、积极影响与现实挑战】\\
+什么是财富科技（WealthTech）？传统财富管理向财富科技升级背后依托了哪些核心技术手段？请结合典型实践案例（如智能投顾 Betterment/Wealthfront 或数字经纪平台 Robinhood），阐述财富科技对财富管理行业带来的四大积极影响以及当前面临的主要现实挑战。（10分）
+\vspace{3.8cm}
+
+% ============================================================
+\section*{三、判断题（本大题共3小题，每小题10分，共30分）}
+\noindent\textit{要求：每题必须先明确给出“正确”或“错误”的立场，再分点阐述充分理由；若未表态或理由缺失，最多得一半分，蒙对不给分。}
+
+\vspace{0.4em}
+
+% D:easy
+\noindent\textbf{1.} 【考点提示：非对称加密与工作量证明（PoW）共识机制】\\
+\textbf{判断下列说法是否正确并说明理由}：“在区块链非对称加密体系中，为了防止交易被伪造，发送方应当使用接收方的公钥对交易进行数字签名；同时，在比特币的工作量证明（PoW）机制下，矿工找到符合难度目标的随机数（Nonce）后，全网其他节点验证该区块是否有效同样需要耗费巨大的计算能力。”（10分）
+\vspace{3.5cm}
+
+% D:easy
+\noindent\textbf{2.} 【考点提示：去中心化金融（DeFi）的特性与风险】\\
+\textbf{判断下列说法是否正确并说明理由}：“去中心化金融（DeFi）建立在区块链与智能合约之上，消除了对银行、经纪公司和交易所等传统金融中介的依赖，因此彻底消除了金融体系中的集中化风险与信任隐患。”（10分）
+\vspace{3.5cm}
+
+% D:medium
+\noindent\textbf{3.} 【考点提示：金融科技监管、监管沙盒与监管科技（RegTech）】\\
+\textbf{判断下列说法是否正确并说明理由}：“金融科技监管的根本目标是彻底消除金融科技创新中的一切技术与业务风险，因此推行监管沙盒（Regulatory Sandbox）等同于放松监管、放任企业野蛮生长；此外，监管科技（RegTech）是专供中央银行等监管部门使用的执法规工具，与商业银行等金融机构自身的合规经营无关。”（10分）
+\vspace{3.5cm}
+
+% ============================================================
+\newpage
+\section*{四、开放性综合题（本大题共1小题，共25分）}
+\noindent\textit{请仔细阅读以下基于 2026 年金融科技真实场景提炼的案例材料，结合课程所学原理分点作答。}
+
+\begin{infobox}[2026年金融科技真实场景综合案例]
+2026年，国内某大型综合电商生态平台（类似淘宝模式的亿级用户平台）为破解预付式消费“商家卷款跑路”顽疾并升级跨境贸易结算体验，正式上线“可信数字商务 2.0”计划。该计划依托联盟链基础设施与数字人民币（e-CNY）2.0 数字存款能力，推出两项核心创新：第一，在健身、教培及大额预售电商场景中嵌入\textbf{数字人民币智能合约母子钱包}，消费者预付款项直接锁定在链上合约中，只有当消费核销、物流签收或服务节点被系统验证达成时，资金才按比例自动划转至商家账户，从技术上杜绝平台或商家挪用资金；第二，在跨境电商结算与小微商户融资板块，引入基于链上应收账款通证的自动化融资模块，并叠加 AI 大模型驱动的个性化金融产品推荐引擎，帮助长尾商户与普通消费者便捷获取融资与理财服务。
+
+然而，该计划上线半年内接连遭遇两起突发风波，引发行业与监管高度关注：其一，该平台对接的某第三方钱包托管与跨链接口曝出 \textbf{API 权限漏洞与部分私钥管理缺陷}，黑客借机发起渗透攻击，导致少量测试通道资产异常外流并一度引发市场对加密资产安全的恐慌（此前国际市场亦刚经历比特币因私钥及接口安全事件引发的价格剧烈震荡）；其二，部分小微商户与消费者投诉，其 AI 推荐与风控模型不仅存在\textbf{“算法黑箱”}（拒绝授信或推荐高风险分期产品时无法给出合理解释），还被曝对高粘性老客户实施差异化高费率定价，且模型偶发\textbf{“AI幻觉”}，生成看似专业实则错误的合规与收益测算文本。事件发生后，监管部门迅速介入，责令其高风险创新模块退回\textbf{监管沙盒}接受穿透式合规评估与整改。
+\end{infobox}
+
+% D:hard
+\noindent\textbf{请结合《金融科技》所学知识，回答以下三个问题：}
+
+\vspace{0.3em}
+\noindent\textbf{(1)} 结合区块链核心特性、智能合约运行原理以及数字人民币（e-CNY）的制度与技术优势，分析该电商平台引入“数字人民币智能合约母子钱包”与链上应收账款通证，分别解决了传统预付消费、跨境/电商支付以及小微商户融资中的哪些核心痛点？（9分）
+\vspace{3.5cm}
+
+\noindent\textbf{(2)} 紧扣案例中的两起突发风波，从\textbf{安全威胁（网络/密码学安全、数据安全）}与\textbf{伦理失范（算法黑箱、大数据杀熟、AI幻觉、消费者操纵等）}两个维度，系统剖析该平台暴露出的主要风险及其成因。（8分）
+\vspace{3.5cm}
+
+\noindent\textbf{(3)} 结合“技术双刃剑”理念与“金融效率与正义有机统一”的伦理观，从\textbf{企业技术内控、监管沙盒机制、监管科技（RegTech）以及我国“穿透式/网格式”监管}等角度，为该平台的合规整改与行业长远治理提出具体对策建议。（8分）
+\vspace{3.5cm}
+
+% ============================================================
+\newpage
+\section*{草稿区}
+\mbox{}
+
+\end{document}

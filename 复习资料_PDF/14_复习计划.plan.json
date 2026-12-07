@@ -1,0 +1,57 @@
+{
+  "course": "金融科技",
+  "exam_date": "2026-12-14",
+  "hours_per_day": 5,
+  "target_score": 90,
+  "topics": [
+    {
+      "name": "第1讲 金融科技导论（内涵、科技金融辨析、ABCD与六大理论）",
+      "weight": 5,
+      "level": "red",
+      "type": "mixed",
+      "materials": "01_知识点汇总 Ch1；02_章节练习 Ch1；03_模拟卷A；unit/1.html"
+    },
+    {
+      "name": "第2讲 大数据（5V、PB量级、CAP不可能三角与可视化）",
+      "weight": 5,
+      "level": "red",
+      "type": "mixed",
+      "materials": "01_知识点汇总 Ch2；02_章节练习 Ch2；03_模拟卷A；unit/2.html"
+    },
+    {
+      "name": "第3讲 云计算（五大原理、IaaS/PaaS/SaaS、五部署模式与金融云）",
+      "weight": 5,
+      "level": "red",
+      "type": "mixed",
+      "materials": "01_知识点汇总 Ch3；02_章节练习 Ch3；05_模拟卷B；unit/3.html"
+    },
+    {
+      "name": "第4讲 人工智能（ANI/AGI/ASI、五大技术、机器学习与神经网络）",
+      "weight": 5,
+      "level": "red",
+      "type": "mixed",
+      "materials": "01_知识点汇总 Ch4；02_章节练习 Ch4；05_模拟卷B；unit/4.html"
+    },
+    {
+      "name": "第5讲 区块链（四大特性、四大技术、四类链、智能合约与比特币）",
+      "weight": 5,
+      "level": "red",
+      "type": "mixed",
+      "materials": "01_知识点汇总 Ch5；02_章节练习 Ch5；07_模拟卷C；unit/5.html"
+    },
+    {
+      "name": "第6讲 金融科技现实应用（数字人民币、DeFi与财富科技）",
+      "weight": 4,
+      "level": "yellow",
+      "type": "mixed",
+      "materials": "01_知识点汇总 Ch6；02_章节练习 Ch6；07_模拟卷C；unit/6.html"
+    },
+    {
+      "name": "第7讲 金融科技伦理与监管（五大风险、双刃剑与RegTech）",
+      "weight": 3,
+      "level": "yellow",
+      "type": "mixed",
+      "materials": "01_知识点汇总 Ch7；02_章节练习 Ch7；09/11_模拟卷D/E；unit/7.html"
+    }
+  ]
+}

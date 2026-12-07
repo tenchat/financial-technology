@@ -1,0 +1,233 @@
+\documentclass[12pt,a4paper,fontset=fandol]{ctexart}
+
+% === Packages ===
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,CJKbookmarks=true]{hyperref}
+\usepackage{geometry}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{array,multirow,booktabs}
+\usepackage{enumitem}
+\usepackage[normalem]{ulem}
+
+% === Fix headheight warning ===
+\setlength{\headheight}{14.5pt}
+
+% === Colors (12 required) ===
+\definecolor{boxorange}{RGB}{255,165,0}
+\definecolor{bgorange}{RGB}{255,245,230}
+\definecolor{boxblue}{RGB}{0,102,204}
+\definecolor{bgblue}{RGB}{230,242,255}
+\definecolor{boxgreen}{RGB}{0,128,0}
+\definecolor{bggreen}{RGB}{230,255,230}
+\definecolor{boxred}{RGB}{204,0,0}
+\definecolor{bgred}{RGB}{255,230,230}
+\definecolor{boxpurple}{RGB}{128,0,128}
+\definecolor{bgpurple}{RGB}{245,230,255}
+\definecolor{boxgray}{RGB}{100,100,100}
+\definecolor{bggray}{RGB}{245,245,245}
+\definecolor{noteyellow}{RGB}{255,255,220}
+
+% === tcolorbox styles ===
+\newtcolorbox{keybox}[1][]{colback=bgorange,colframe=boxorange,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{defbox}[1][]{colback=bgblue,colframe=boxblue,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{warnbox}[1][]{colback=bgred,colframe=boxred,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{formulabox}[1][]{colback=bggray,colframe=boxgray,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{infobox}[1][]{colback=bgpurple,colframe=boxpurple,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{notebox}[1][]{colback=noteyellow,colframe=boxorange,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+
+% === Text Labels (no emoji) ===
+\newcommand{\core}[1]{\textbf{\textcolor{boxred}{[核心] #1}}}
+\newcommand{\key}[1]{\textbf{\textcolor{boxorange}{[重点] #1}}}
+\newcommand{\nb}[1]{\textbf{\textcolor{boxblue}{[注意] #1}}}
+\newcommand{\correct}{\textbf{\textcolor{boxgreen}{[对]}}}
+\newcommand{\incorrect}{\textbf{\textcolor{boxred}{[错]}}}
+\newcommand{\exam}[1]{\textbf{\textcolor{boxpurple}{[考点] #1}}}
+\newcommand{\tip}[1]{\textcolor{boxgreen}{[提示] #1}}
+
+% === Headers (English only) ===
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Mock Exam A}
+\fancyhead[R]{FinTech Final Review}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% === Exam Title Block ===
+\begin{center}
+  {\LARGE\bfseries 《金融科技》期末闭卷模拟试卷 A（基础夯实卷）}\\[0.6em]
+  {\normalsize 考查重点：第1讲（金融科技导论）+ 第2讲（金融科技的核心技术——大数据）}\\[0.5em]
+  {\small 考试形式：闭卷 \quad\textbar\quad 满分：100 分 \quad\textbar\quad 建议时长：120 分钟}
+\end{center}
+
+\medskip
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{题号} & \textbf{一、单选题} & \textbf{二、简答题} & \textbf{三、判断题} & \textbf{四、综合题} & \textbf{总分} \\
+\hline
+\textbf{分值} & 15 分 & 30 分 & 30 分 & 25 分 & 100 分 \\
+\hline
+\textbf{得分} & & & & & \\
+\hline
+\end{tabular}
+\end{center}
+\medskip
+
+\begin{notebox}[考生答题须知]
+\begin{enumerate}[nosep,leftmargin=*]
+  \item 本卷为\textbf{闭卷模拟测试}，严格对齐课程期末真实题型与分值结构，请独立在规定时间内完成作答。
+  \item \textbf{单项选择题}不提供考点提示，部分表述可能与教材原句不同，请仔细审题抓准关键词，切忌凭死记硬背作答。
+  \item \textbf{简答题}标有考点提示，作答时不可仅写一句话，须在准确阐明核心概念与要点的基础上，结合课堂案例或现实金融场景适当展开。
+  \item \textbf{判断题}标有考点提示，作答时\textbf{必须先明确表态（对/错），再分点说明理由}；未表态或无理由最多得一半分，蒙对不给分。
+  \item \textbf{开放性综合题}基于2026年金融科技真实演进场景命制，请调动经济金融理论与核心技术思想分层次作答。
+\end{enumerate}
+\end{notebox}
+
+% ============================================================
+\section*{一、单项选择题（本大题共 5 小题，每小题 3 分，共 15 分）}
+% ============================================================
+
+\noindent\textit{说明：每小题只有一个最符合题意的选项，请将正确选项的字母填写在题干括号内。}
+
+\medskip
+
+% D:easy
+\noindent\textbf{1.} 关于“金融科技（FinTech）”“科技金融（TechFin）”“互联网金融”与“数字金融”四个概念的内涵及相互关系，下列表述最为准确的是（\qquad）。
+\begin{enumerate}[label=\Alph*.,nosep,leftmargin=2em]
+  \item 科技金融的落脚点是利用现代科技改造金融产品与业务流程，属于技术驱动的金融创新
+  \item 互联网金融是整个金融体系全面数字化后的高级形态与最终结果
+  \item 科技金融侧重金融服务于科技型企业，强调发挥耐心资本作用，坚持投早、投小、投长期、投硬科技
+  \item 金融科技与传统金融的核心区别仅在于将线下柜台业务转移至 PC 端或移动端线上办理
+\end{enumerate}
+\vspace{0.5cm}
+
+% D:easy
+\noindent\textbf{2.} 回顾全球金融科技四次演进浪潮（1.0 电子化 $\rightarrow$ 2.0 信息化 $\rightarrow$ 3.0 深度融合 $\rightarrow$ 4.0 智能化），下列标志性事件与所属阶段的对应关系中，完全正确的一项是（\qquad）。
+\begin{enumerate}[label=\Alph*.,nosep,leftmargin=2em]
+  \item 1866年第一条跨大西洋电报电缆建成 $\rightarrow$ 金融科技 1.0；1967年巴克莱银行推出 ATM $\rightarrow$ 金融科技 2.0
+  \item 1967年巴克莱银行推出 ATM $\rightarrow$ 金融科技 1.0；1998年 PayPal 成立 $\rightarrow$ 金融科技 3.0
+  \item 1970年代 NASDAQ 与 SWIFT 建立 $\rightarrow$ 金融科技 3.0；2008年比特币白皮书发布 $\rightarrow$ 金融科技 4.0
+  \item 2007年 iPhone 发布与移动支付普及 $\rightarrow$ 金融科技 2.0；多国央行试点 CBDC 与 AI 全面赋能 $\rightarrow$ 金融科技 3.0
+\end{enumerate}
+\vspace{0.5cm}
+
+% D:medium
+\noindent\textbf{3.} 某大型移动支付平台早期以“低门槛、小额高频”的二维码支付切入街边小微商户与普通个人用户；随着消费者规模持续扩大，越来越多实体商户和线上小程序主动接入该平台，进而反向提升了消费者的支付便利性，并沉淀出海量交易行为数据用于精准风控。这一发展过程集中体现了金融科技理论基础中的（\qquad）。
+\begin{enumerate}[label=\Alph*.,nosep,leftmargin=2em]
+  \item 期限转换功能与直接网络效应
+  \item 破坏性创新（长尾市场切入）与间接网络效应
+  \item 传统中介规模经济与完全去中介化
+  \item 交易成本上升与逆向选择加剧
+\end{enumerate}
+\vspace{0.5cm}
+
+% D:easy
+\noindent\textbf{4.} 在金融科技核心技术（ABCD）体系中，主要负责提供海量、多样化数据资源（不限于数字，数据量通常达到 PB 级别起），且在数据量、数据类型、处理速度和价值密度等方面超越传统数据处理技术和架构能力的核心技术是（\qquad）。
+\begin{enumerate}[label=\Alph*.,nosep,leftmargin=2em]
+  \item Artificial Intelligence（人工智能）
+  \item Blockchain（区块链）
+  \item Cloud Computing（云计算）
+  \item Big Data（大数据）
+\end{enumerate}
+\vspace{0.5cm}
+
+% D:medium
+\noindent\textbf{5.} 在金融分布式大数据架构设计中，依据分布式系统的 CAP 定理（一致性 C、可用性 A、分区容错性 P 不可兼得），下列关于不同组合类型与典型系统或金融场景的匹配，表述正确的是（\qquad）。
+\begin{enumerate}[label=\Alph*.,nosep,leftmargin=2em]
+  \item 银行实时核心账务与资金清算系统更倾向于 AP 型（如亚马逊 DynamoDB），以容忍账目短时不一致来换取高可用性
+  \item 金融舆情与社交媒体数据分析平台更倾向于 CP 型（如谷歌 Bigtable），发生网络分区时优先拒绝用户访问
+  \item 传统关系型数据库（如 PostgreSQL）属于 CA 型，在跨广域网的大规模分布式集群环境下难以很好地处理网络分区
+  \item 只要持续增加服务器节点并升级网络带宽，现代金融分布式系统就可以在发生网络分区时同时满足 C、A、P 三项特性
+\end{enumerate}
+\vspace{0.6cm}
+
+% ============================================================
+\section*{二、简答题（本大题共 3 小题，每小题 10 分，共 30 分）}
+% ============================================================
+
+\noindent\textit{说明：每题均附有考点提示。作答须先清晰阐述核心概念与理论要点，再结合课堂案例或现实金融实践适当展开，切忌只写一句话。}
+
+\medskip
+
+% D:easy
+\noindent\textbf{6.} \textbf{【考点提示】金融科技（FinTech）的内涵、核心价值与 ABCD 核心技术定位}\\[0.3em]
+请简述金融科技（FinTech）的内涵与核心价值，概括 ABCD 四大核心技术在金融科技体系中的各自定位，并结合至少一个现实金融案例加以说明。
+\vspace{3.8cm}
+
+% D:medium
+\noindent\textbf{7.} \textbf{【考点提示】金融科技的理论基础（信息不对称、交易成本、破坏性创新、金融功能论等）}\\[0.3em]
+请运用至少三项金融科技的核心理论基础，阐释金融科技为何能够突破传统金融服务局限并重塑金融业竞争格局，并结合具体案例进行适当展开。
+\vspace{3.8cm}
+
+% D:hard
+\noindent\textbf{8.} \textbf{【考点提示】大数据 5V 特征与金融大数据处理核心步骤（编码与嵌入、预处理、特征工程）}\\[0.3em]
+请简述大数据的 5V 基本特征，并说明金融大数据从原始多源数据（含文本、图像等非结构化数据）到形成可用于风控建模的特征集，需经历哪些核心处理步骤，结合银行业、证券业或保险业中的一个实际应用场景加以说明。
+\vspace{3.8cm}
+
+% ============================================================
+\section*{三、判断题（本大题共 3 小题，每小题 10 分，共 30 分）}
+% ============================================================
+
+\noindent\textit{说明：请判断下列各题表述的正误，并说明理由。\textbf{答题必须先给立场（对/错），再说明理由；未表态或无理由最多得一半分，蒙对不给分。}}
+
+\medskip
+
+% D:easy
+\noindent\textbf{9.} \textbf{【考点提示】金融科技的新组织形态（New Banking 与 Digital Banking 的辨析）}\\[0.3em]
+请先给立场（对/错），再说明理由（未表态或无理由最多得一半分，蒙对不给分）：\\[0.2em]
+“微众银行作为我国首家互联网银行，其本质与传统大型商业银行推出手机银行 App 并无根本区别，均属于传统银行业务线上化改造后的‘数字银行（Digital Banking）’。”
+\vspace{3.5cm}
+
+% D:medium
+\noindent\textbf{10.} \textbf{【考点提示】大数据关键技术栈与数据可视化（Data Visualization）}\\[0.3em]
+请先给立场（对/错），再说明理由（未表态或无理由最多得一半分，蒙对不给分）：\\[0.2em]
+“在金融大数据分析流程中，数据可视化仅仅是统计建模结束后用于美化汇报材料的附属步骤，算不上一门独立的技术，对金融风控与投资决策并无实质性贡献。”
+\vspace{3.5cm}
+
+% D:medium
+\noindent\textbf{11.} \textbf{【考点提示】大数据科学精神（相关性与因果性）、Veracity 特征及技术伦理风险}\\[0.3em]
+请先给立场（对/错），再说明理由（未表态或无理由最多得一半分，蒙对不给分）：\\[0.2em]
+“在大数据时代，只要金融机构采集的数据体量（Volume）足够庞大，就可以完全依赖机器学习挖掘的统计相关性直接开展信贷审批和风险定价，无需关注数据真实性（Veracity）、经济学因果逻辑以及算法伦理风险。”
+\vspace{3.5cm}
+
+% ============================================================
+\newpage
+\section*{四、开放性综合题（本大题共 1 小题，共 25 分）}
+% ============================================================
+
+% D:hard
+\noindent\textbf{12.} 请仔细阅读以下背景材料，结合《金融科技》课程所学理论与核心技术思想，回答文后 3 个问题。
+
+\begin{infobox}[背景材料：2026年我国数字银行与供应链金融的大数据风控实践]
+2026年，中国实体经济数字化转型迈入深水区，中小微制造企业与电商链属供应商的“短、小、频、急”融资需求持续攀升。然而，传统商业银行长期依赖不动产抵押物与标准化财务报表，面临线下尽调成本高昂、信用评估信息不足等难题，难以有效覆盖这一庞大的长尾客户群体。
+
+在此背景下，以\textbf{微众银行}（无实体网点、纯线上原生架构的新型银行）和\textbf{京东供应链金融}为代表的金融科技模式在2026年进一步迭代升级。一方面，微众银行深化“微业贷”等纯线上小微金融服务，借助企业纳税记录、发票流水、经营交易及多维度替代数据（Alternative Data）与数字足迹，构建自动化大数据信用评分模型，实现 7$\times$24 小时线上申请、分钟级授信审批，大幅压降单户获客与风控运营成本。另一方面，京东供应链金融依托与上下游供应商签订的长期稳定采购协议，整合电商平台沉淀的海量采购订单、评价系统与结算系统数据，并结合 5G 与物联网传感器（如 GPS、RFID 与智能仓储视频监控）实时追踪货物物流与库存状态，打通“物流、资金流、信息流”三流合一；供应商在线提交融资申请后，系统自动核定额度、\textbf{最快 3 分钟放款}，并在商品销售结算时由内部财务系统自动从销售收入中扣划贷款本息，形成闭环还款机制。
+
+与此同时，2026年全球与中国金融监管部门在纵深推进金融“五篇大文章”与数据要素市场化配置改革（落实“数据二十条”）的进程中，也多次就金融大数据跨域采集的隐私合规、分布式核心账务系统高并发下的稳定性保障，以及黑箱风控模型可能引发的算法歧视与过度拟合风险发出审慎提示，要求金融机构在坚持技术服务实体经济与普惠金融正道的同时，同步强化数据治理与监管科技（RegTech）能力。
+\end{infobox}
+
+\medskip
+
+\noindent\textbf{（1）（8分）} 请结合第1讲金融科技的内涵、核心价值与理论基础（如信息不对称理论、交易成本理论、破坏性创新与长尾理论、金融基本活动等），分析微众银行与京东供应链金融为何能有效破解传统银行面临的中小微企业“融资难、融资贵”痛点？
+\vspace{3.5cm}
+
+\noindent\textbf{（2）（9分）} 请结合第2讲大数据核心技术，从\textbf{大数据 5V 特征}、\textbf{多源数据获取与处理链路}（含物联网三流合一、数据预处理与特征工程）以及\textbf{分布式系统架构权衡（CAP 定理）}三个维度，拆解上述场景中大数据风控与“最快 3 分钟放款及实时清算”背后的技术思想。
+\vspace{3.5cm}
+
+\noindent\textbf{（3）（8分）} 结合材料末段的监管提示与课程强调的“\textbf{技术双刃剑}”理念，指出大数据驱动的金融创新在实际落地中可能面临哪些主要风险与伦理挑战，并分别从金融机构与监管部门两个层面提出针对性的治理建议。
+\vspace{3.5cm}
+
+% === Blank Scratch Area ===
+\newpage
+\section*{草稿区}
+\mbox{}
+
+\end{document}

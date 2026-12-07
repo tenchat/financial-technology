@@ -1,0 +1,5136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《金融科技》期末全书考点导图</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --bg-dot: #d6deeb;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-2: #475569;
+    --text-3: #64748b;
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10);
+    --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --hot: #dc2626;
+    --hot-soft: #fef2f2;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --ok: #059669;
+    --ok-soft: #ecfdf5;
+    --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  }
+
+  body.dark {
+    --bg: #0b1120;
+    --bg-dot: #1e293b;
+    --surface: #131c31;
+    --surface-2: #1e293b;
+    --border: #26344d;
+    --text: #f1f5f9;
+    --text-2: #cbd5e1;
+    --text-3: #94a3b8;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.55);
+    --accent: #60a5fa;
+    --accent-soft: rgba(59, 130, 246, 0.16);
+    --hot: #f87171;
+    --hot-soft: rgba(239, 68, 68, 0.16);
+    --warn: #fbbf24;
+    --warn-soft: rgba(245, 158, 11, 0.16);
+    --ok: #34d399;
+    --ok-soft: rgba(16, 185, 129, 0.16);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--text);
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top Toolbar */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column;
+  }
+
+  .toolbar-row {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 14px; flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 800; font-size: 14px; letter-spacing: -0.2px;
+    margin-right: 4px; white-space: nowrap;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff; font-size: 11px; font-weight: 700;
+    padding: 2px 7px; border-radius: 6px;
+  }
+
+  .divider {
+    width: 1px; height: 20px; background: var(--border); margin: 0 2px;
+  }
+
+  .btn-group {
+    display: inline-flex; align-items: center;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 2px; gap: 2px;
+  }
+
+  .tbtn {
+    border: none; background: transparent; color: var(--text-2);
+    font-family: inherit; font-size: 12px; font-weight: 600;
+    padding: 5px 9px; border-radius: 6px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+    transition: all 0.15s ease; white-space: nowrap;
+  }
+  .tbtn:hover { background: var(--surface); color: var(--text); }
+  .tbtn.active {
+    background: var(--surface); color: var(--accent);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .tbtn.standalone {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 10px;
+  }
+  .tbtn.standalone:hover { border-color: var(--accent); color: var(--accent); }
+  .tbtn.recall-on {
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    color: #fff !important; border-color: transparent;
+    box-shadow: 0 2px 10px rgba(124, 58, 237, 0.32);
+  }
+
+  .search-wrap {
+    position: relative; display: flex; align-items: center;
+    flex: 0 1 200px; min-width: 140px;
+  }
+  .search-wrap input {
+    width: 100%; padding: 5px 26px 5px 28px;
+    border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text);
+    font-size: 12px; font-family: inherit; outline: none;
+    transition: all 0.15s ease;
+  }
+  .search-wrap input:focus {
+    background: var(--surface); border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .search-icon {
+    position: absolute; left: 8px; font-size: 12px; pointer-events: none; opacity: 0.65;
+  }
+  .search-clear {
+    position: absolute; right: 6px; border: none; background: transparent;
+    color: var(--text-3); cursor: pointer; font-size: 13px; display: none;
+    padding: 0 3px;
+  }
+  .search-count {
+    font-size: 11px; color: var(--text-3); white-space: nowrap;
+  }
+
+  .mastery-pill {
+    margin-left: auto;
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; color: var(--ok);
+    background: var(--ok-soft); padding: 4px 10px; border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Chapter Quick-Jump Row */
+  .chapter-bar {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 14px 7px;
+    border-top: 1px solid var(--border);
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .chapter-bar::-webkit-scrollbar { display: none; }
+  .ch-pill {
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text-2); font-family: inherit; font-size: 12px; font-weight: 600;
+    padding: 3px 10px; border-radius: 999px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+    white-space: nowrap; transition: all 0.15s ease;
+  }
+  .ch-pill:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); color: var(--text); }
+  .ch-pill.active {
+    color: #fff !important; border-color: transparent !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .ch-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* Canvas Stage */
+  #stage {
+    position: fixed; inset: 0;
+    background-image: radial-gradient(var(--bg-dot) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    cursor: grab; overflow: hidden;
+    touch-action: none;
+    -webkit-user-select: none;
+  }
+  #stage.dragging { cursor: grabbing; }
+
+  #viewport {
+    position: absolute; top: 0; left: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+
+  #edges-svg {
+    position: absolute; top: 0; left: 0;
+    overflow: visible; pointer-events: none;
+  }
+
+  #nodes-layer {
+    position: absolute; top: 0; left: 0;
+  }
+
+  /* Mindmap Nodes */
+  .mm-node {
+    position: absolute;
+    display: inline-flex; align-items: center; gap: 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.18s ease, transform 0.12s ease;
+    line-height: 1.38;
+    white-space: nowrap;
+  }
+  .mm-node:hover { z-index: 10; }
+
+  /* Level 0: Root */
+  .mm-node.lvl-0 {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: #ffffff;
+    padding: 14px 22px;
+    border-radius: 16px;
+    font-size: 18px; font-weight: 800;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.28), 0 0 0 3px rgba(37, 99, 235, 0.22);
+    letter-spacing: 0.3px;
+  }
+  body.dark .mm-node.lvl-0 {
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    box-shadow: 0 12px 34px rgba(37, 99, 235, 0.42), 0 0 0 3px rgba(96, 165, 250, 0.28);
+  }
+  .mm-node.lvl-0 .node-sub {
+    display: block; font-size: 11px; font-weight: 500; opacity: 0.8; margin-top: 2px;
+  }
+
+  /* Level 1: Chapters */
+  .mm-node.lvl-1 {
+    color: #ffffff;
+    padding: 9px 15px;
+    border-radius: 12px;
+    font-size: 14.5px; font-weight: 700;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+  }
+  .mm-node.lvl-1:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+  /* Level 2: Main Branches */
+  .mm-node.lvl-2 {
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 9px;
+    font-size: 13px; font-weight: 700;
+    border: 1.5px solid var(--branch-color, var(--border));
+    box-shadow: var(--shadow-sm);
+  }
+  .mm-node.lvl-2:hover { box-shadow: var(--shadow-md); }
+
+  /* Level 3: Core Exam Points (三级考点) */
+  .mm-node.lvl-3 {
+    background: var(--surface);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 12.4px; font-weight: 600;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--branch-color, var(--accent));
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  }
+  /* Level 4: Concrete Knowledge Points (四级具体知识点) */
+  .mm-node.lvl-4 {
+    background: var(--surface);
+    color: var(--text-2);
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 11.8px; font-weight: 450;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    width: max-content;
+    max-width: 380px;
+    white-space: normal;
+    line-height: 1.45;
+  }
+  .mm-node.lvl-3:hover, .mm-node.lvl-4:hover {
+    border-color: var(--branch-color, var(--accent));
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Selected & Highlighted states */
+  .mm-node.selected {
+    outline: 2.5px solid var(--accent);
+    outline-offset: 2px;
+    z-index: 15;
+  }
+  .mm-node.search-hit {
+    background: #fef08a !important;
+    color: #713f12 !important;
+    border-color: #eab308 !important;
+    box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.35) !important;
+    z-index: 20;
+  }
+  .mm-node.dimmed { opacity: 0.25; }
+
+  /* Mastered check mark */
+  .mm-node.mastered {
+    border-color: var(--ok) !important;
+  }
+  .mm-node.lvl-3.mastered, .mm-node.lvl-4.mastered, .mm-node.lvl-2.mastered {
+    background: var(--ok-soft);
+  }
+  .mastered-badge {
+    font-size: 11px; color: var(--ok); font-weight: 800;
+  }
+
+  /* Tag pills inside nodes */
+  .ntag {
+    font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px;
+    letter-spacing: 0.2px; flex-shrink: 0;
+  }
+  .ntag.hot { background: #fee2e2; color: #b91c1c; }
+  .ntag.star { background: #fef3c7; color: #b45309; }
+  .ntag.trap { background: #ffedd5; color: #c2410c; }
+  .lvl-1 .ntag.hot { background: rgba(255,255,255,0.25); color: #fff; }
+  .lvl-1 .ntag.star { background: rgba(255,255,255,0.22); color: #fff; }
+  body.dark .ntag.hot { background: rgba(239,68,68,0.24); color: #fca5a5; }
+  body.dark .ntag.star { background: rgba(245,158,11,0.24); color: #fcd34d; }
+  body.dark .ntag.trap { background: rgba(249,115,22,0.24); color: #fdba74; }
+
+  /* Recall / Cloze Cram Mode */
+  body.recall-mode .mm-node.is-leaf:not(.revealed) .node-label {
+    filter: blur(5.5px);
+    opacity: 0.45;
+    transition: all 0.2s ease;
+  }
+  body.recall-mode .mm-node.is-leaf:not(.revealed) {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--surface),
+      var(--surface) 6px,
+      var(--surface-2) 6px,
+      var(--surface-2) 12px
+    );
+    border-style: dashed;
+  }
+  body.recall-mode .mm-node.is-leaf:not(.revealed):hover .node-label {
+    opacity: 0.72;
+  }
+  body.recall-mode .mm-node.is-leaf.revealed {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.18);
+  }
+
+  /* Collapse Toggle Dot (XMind style) */
+  .mm-toggle {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 19px; height: 19px; border-radius: 50%;
+    border: 1.5px solid var(--branch-color, #94a3b8);
+    background: var(--surface); color: var(--branch-color, #64748b);
+    font-size: 10px; font-weight: 800; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; z-index: 12;
+    transition: all 0.15s ease;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  .mm-toggle:hover {
+    background: var(--branch-color, var(--accent));
+    color: #fff;
+    transform: translateY(-50%) scale(1.14);
+  }
+  .mm-toggle.right { right: -23px; }
+  .mm-toggle.left { left: -23px; }
+  .mm-toggle.collapsed {
+    background: var(--branch-color, var(--accent));
+    color: #fff;
+  }
+
+  /* Bottom-Left Zoom Controls */
+  .zoom-controls {
+    position: fixed; left: 16px; bottom: 16px; z-index: 25;
+    display: flex; align-items: center; gap: 4px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 4px 6px;
+    box-shadow: var(--shadow-md);
+  }
+  .zbtn {
+    border: none; background: transparent; color: var(--text-2);
+    width: 28px; height: 28px; border-radius: 7px; cursor: pointer;
+    font-size: 14px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .zbtn:hover { background: var(--surface-2); color: var(--text); }
+  .zoom-pct {
+    font-size: 12px; font-weight: 700; min-width: 44px; text-align: center;
+    color: var(--text-2); cursor: pointer;
+  }
+
+  /* Bottom-Right Detail / Memory Card */
+  .detail-card {
+    position: fixed; right: 16px; bottom: 16px; z-index: 26;
+    width: 340px; max-width: calc(100vw - 32px);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 16px;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(16px); opacity: 0; pointer-events: none;
+    transition: all 0.2s ease;
+  }
+  .detail-card.open {
+    transform: translateY(0); opacity: 1; pointer-events: auto;
+  }
+  .dc-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .dc-crumb {
+    font-size: 11px; color: var(--text-3); margin-bottom: 3px;
+  }
+  .dc-title {
+    font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.35;
+  }
+  .dc-close {
+    border: none; background: var(--surface-2); color: var(--text-3);
+    width: 24px; height: 24px; border-radius: 6px; cursor: pointer;
+    font-size: 13px; flex-shrink: 0;
+  }
+  .dc-close:hover { color: var(--text); }
+  .dc-body {
+    font-size: 12.5px; color: var(--text-2); line-height: 1.6;
+    user-select: text;
+    background: var(--surface-2); border-radius: 9px; padding: 9px 11px;
+    margin-bottom: 10px;
+  }
+  .dc-body strong { color: var(--text); }
+  .dc-actions {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .dc-btn {
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); font-family: inherit; font-size: 12px; font-weight: 600;
+    padding: 5px 11px; border-radius: 8px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+    transition: all 0.15s ease;
+  }
+  .dc-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .dc-btn.done {
+    background: var(--ok); color: #fff; border-color: var(--ok);
+  }
+
+  /* Helper tip pill */
+  .hint-bar {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+    z-index: 20; pointer-events: none;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 5px 14px; font-size: 11.5px; color: var(--text-3);
+    box-shadow: var(--shadow-sm); white-space: nowrap;
+  }
+  @media (max-width: 900px) {
+    .hint-bar { display: none; }
+    .mastery-pill { display: none; }
+  }
+</style>
+
+<style id="apple-frost-mindmap">
+body { background: #f5f5f7 !important; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif !important; }
+.topbar, header { background: rgba(255,255,255,0.82) !important; backdrop-filter: saturate(180%) blur(20px) !important; -webkit-backdrop-filter: saturate(180%) blur(20px) !important; border-bottom: 1px solid rgba(0,0,0,0.08) !important; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="toolbar-row">
+    <div class="brand">
+      <span class="brand-badge">Apple Frost · XMind 4级冲刺版</span>
+      <span>《金融科技》期末全书考点导图</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="btn-group" title="切换导图布局">
+      <button class="tbtn active" id="layoutBalanced" type="button">⚖️ 左右导图</button>
+      <button class="tbtn" id="layoutRight" type="button">🌲 逻辑图</button>
+    </div>
+
+    <div class="btn-group" title="按层级展开，快速抓骨架">
+      <button class="tbtn" id="lvl1Btn" type="button">1级章</button>
+      <button class="tbtn active" id="lvl2Btn" type="button">2级骨架</button>
+      <button class="tbtn" id="lvl3Btn" type="button">3级考点</button>
+      <button class="tbtn" id="lvlAllBtn" type="button">4级详情</button>
+    </div>
+
+    <button class="tbtn standalone" id="recallBtn" type="button" title="隐藏所有细节点，点击逐个自测背诵">🧠 背诵遮罩</button>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input id="searchInput" type="text" placeholder="搜考点/口诀/案例 (如 VRIO、70%)">
+      <button class="search-clear" id="searchClear" type="button" title="清空">×</button>
+    </div>
+    <span class="search-count" id="searchCount"></span>
+
+    <div class="mastery-pill" id="masteryPill" title="点击任意节点可标记为已背熟">✅ 已背熟 <span id="masteryText">0/0</span></div>
+
+    <button class="tbtn standalone" id="darkBtn" type="button" title="切换护眼夜间模式">🌙</button>
+    <button class="tbtn standalone" id="fullBtn" type="button" title="全屏专注">⛶</button>
+  </div>
+
+  <div class="chapter-bar" id="chapterBar"></div>
+</header>
+
+<main id="stage">
+  <div id="viewport">
+    <svg id="edges-svg"></svg>
+    <div id="nodes-layer"></div>
+  </div>
+</main>
+
+<div class="zoom-controls">
+  <button class="zbtn" id="zoomOut" type="button" title="缩小">−</button>
+  <span class="zoom-pct" id="zoomPct" title="点击重置为 100%">100%</span>
+  <button class="zbtn" id="zoomIn" type="button" title="放大">+</button>
+  <div class="divider" style="height:16px"></div>
+  <button class="tbtn" id="fitBtn" type="button" style="padding:4px 8px">🎯 适应屏幕</button>
+</div>
+
+<div class="hint-bar">🖱️ 拖拽移动画布 · 滚轮缩放 · 点击节点看速记口诀 · 点击 +/- 折叠分支 · 双击空白适应全图</div>
+
+<aside class="detail-card" id="detailCard">
+  <div class="dc-head">
+    <div>
+      <div class="dc-crumb" id="dcCrumb"></div>
+      <div class="dc-title" id="dcTitle"></div>
+    </div>
+    <button class="dc-close" id="dcClose" type="button">×</button>
+  </div>
+  <div class="dc-body" id="dcBody"></div>
+  <div class="dc-actions">
+    <button class="dc-btn" id="dcMasterBtn" type="button">✅ 标记已背熟</button>
+    <button class="dc-btn" id="dcToggleChildren" type="button">📂 展开/折叠子分支</button>
+    <button class="dc-btn" id="dcFocusBtn" type="button">🎯 居中放大</button>
+  </div>
+</aside>
+
+<script>
+// ============================================================
+// 1. 全书完整知识树数据（严格覆盖第1/2/3/5/6/7/8章 + 考情防踩坑 + 5大经典案例）
+// ============================================================
+const MINDMAP_DATA = {
+  "id": "root",
+  "label": "《金融科技》期末全书考点导图",
+  "sub": "闭卷100分（5单选+3简答+3判断+1综合）· 前5讲核心重点",
+  "note": "<strong>总策略：</strong>前5讲（导论+ABCD）为核心重点；简答需结合案例展开，判断必须先明确立场再阐明理由。",
+  "children": [
+    {
+      "id": "ch1",
+      "side": "left",
+      "short": "01 导论",
+      "color": "#0066cc",
+      "label": "第1讲 金融科技导论",
+      "tag": {
+        "type": "star",
+        "text": "核心基础"
+      },
+      "note": "<strong>本讲重点：</strong>内涵、概念辨析、ABCD定位、演进历程、六大理论基础（唯一难点）、作用与伦理。",
+      "children": [
+        {
+          "id": "ch1-1",
+          "label": "1.1 金融科技的内涵与核心价值",
+          "note": "<strong>答题金句：</strong>绝非线下搬到线上，而是由技术引发的金融范式革命（以机构为中心→以用户为中心）。",
+          "children": [
+            {
+              "id": "ch1-1-1",
+              "label": "官方权威定义（FSB与央行）",
+              "tag": {
+                "type": "star",
+                "text": "必背"
+              },
+              "children": [
+                {
+                  "id": "ch1-1-1-1",
+                  "label": "① FSB定义（2016.3）：首次国际界定，指运用技术手段推动金融创新，显著影响市场、机构与服务的模式流程产品"
+                },
+                {
+                  "id": "ch1-1-1-2",
+                  "label": "② 央行定义（2019.8）：延续FSB口径，指基于技术的金融创新，利用现代科技优化或创新金融产品、经营模式和业务流程"
+                },
+                {
+                  "id": "ch1-1-1-3",
+                  "label": "③ 核心共性：落脚点都在金融，强调技术创新属性以及对传统金融业务流程与效率的深度优化作用"
+                }
+              ]
+            },
+            {
+              "id": "ch1-1-2",
+              "label": "金融范式革命与三大表现",
+              "tag": {
+                "type": "hot",
+                "text": "高频判断"
+              },
+              "children": [
+                {
+                  "id": "ch1-1-2-1",
+                  "label": "① 本质定位：非金融与科技简单叠加或线上搬家，而是深刻改变生产方式、交付渠道、风险定价与竞争格局的范式革命"
+                },
+                {
+                  "id": "ch1-1-2-2",
+                  "label": "② 中心转移：推动金融业从以机构为中心向以用户为中心转变，构建更高效、普惠、智能的新金融生态"
+                },
+                {
+                  "id": "ch1-1-2-3",
+                  "label": "③ 三大具体表现：去中介化（DeFi/P2P）、业务自动化（区块链智能合约自动履约）、新组织形态（微众银行）"
+                },
+                {
+                  "id": "ch1-1-2-4",
+                  "label": "④ 经典名言引用：PayPal CEO称完善轮子而非重造；比尔·盖茨称银行业务是必需的，但传统银行机构不是"
+                }
+              ]
+            },
+            {
+              "id": "ch1-1-3",
+              "label": "金融基本活动五大动词",
+              "note": "<strong>综合题框架：</strong>分析任意FinTech新产品时，可紧扣 pay/invest/save/borrow/lend 及保险拆解赋能环节。",
+              "children": [
+                {
+                  "id": "ch1-1-3-1",
+                  "label": "① 支付（pay or get paid）：促进货币与商品服务的交换，如移动支付与央行数字货币大幅降低支付摩擦"
+                },
+                {
+                  "id": "ch1-1-3-2",
+                  "label": "② 投资与储蓄（invest or save）：用货币换取股票类风险调整回报，如智能投顾与互联网低门槛理财"
+                },
+                {
+                  "id": "ch1-1-3-3",
+                  "label": "③ 借贷（borrow or lend）：用货币换取债务类风险调整回报，如大数据小微信用贷与供应链金融"
+                },
+                {
+                  "id": "ch1-1-3-4",
+                  "label": "④ 保险（Insurance）：在满足特定条件时用资金换取风险赔付，如保险科技实现精准核保与快速理赔"
+                }
+              ]
+            },
+            {
+              "id": "ch1-1-4",
+              "label": "金融科技两大核心价值",
+              "children": [
+                {
+                  "id": "ch1-1-4-1",
+                  "label": "① 可获得性（Accessibility）：降低金融准入门槛，让更多长尾人群享受服务，使金融更具包容性与普惠性"
+                },
+                {
+                  "id": "ch1-1-4-2",
+                  "label": "② 便利性（Convenience）：简化业务流程、减少交易摩擦、整合多渠道服务，显著改善产品易用性与用户体验"
+                },
+                {
+                  "id": "ch1-1-4-3",
+                  "label": "③ 底层作用机制：以更低成本、更便捷方式普惠大众，核心在于缓解信息不对称与降低交易成本"
+                }
+              ]
+            },
+            {
+              "id": "ch1-1-5",
+              "label": "看待金融科技的四个视角",
+              "children": [
+                {
+                  "id": "ch1-1-5-1",
+                  "label": "① 业务视角：涵盖支付结算、网络借贷、数字货币、智能投顾与新型金融基础设施等具体业务线"
+                },
+                {
+                  "id": "ch1-1-5-2",
+                  "label": "② 技术视角：聚焦大数据、云计算、人工智能、区块链及移动互联网等底层驱动技术集群"
+                },
+                {
+                  "id": "ch1-1-5-3",
+                  "label": "③ 属性视角：本质属金融还是科技虽存争议，但强监管逻辑下凡从事金融业务均须持牌合规经营"
+                },
+                {
+                  "id": "ch1-1-5-4",
+                  "label": "④ 参与者视角：包括大型科技公司（BigTech）、传统持牌金融机构以及原生互联网金融公司"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch1-2",
+          "label": "1.2 四大高频概念辨析",
+          "tag": {
+            "type": "hot",
+            "text": "极易考查"
+          },
+          "note": "<strong>必背口诀：</strong>FinTech落脚在金融（科技赋能金融）；TechFin落脚在服务科技（耐心资本投早投小投硬科技）。",
+          "children": [
+            {
+              "id": "ch1-2-1",
+              "label": "金融科技（FinTech）定位",
+              "children": [
+                {
+                  "id": "ch1-2-1-1",
+                  "label": "① 核心落脚点：落脚在金融，是用ABCD等现代科技全方位赋能与变革金融产品、经营模式和业务流程"
+                },
+                {
+                  "id": "ch1-2-1-2",
+                  "label": "② 关系地位：是更广泛的中性概念与核心驱动力，典型案例如蚂蚁集团、微众银行、智能投顾与大数据风控"
+                }
+              ]
+            },
+            {
+              "id": "ch1-2-2",
+              "label": "科技金融（TechFin）定位",
+              "tag": {
+                "type": "trap",
+                "text": "易混必考"
+              },
+              "children": [
+                {
+                  "id": "ch1-2-2-1",
+                  "label": "① 核心落脚点：金融服务于科技型企业，是出发点和目标，旨在促进科技—产业—金融良性循环"
+                },
+                {
+                  "id": "ch1-2-2-2",
+                  "label": "② 关键特征：强调发挥耐心资本与长期资本作用，坚持投早、投小、投长期、投硬科技"
+                },
+                {
+                  "id": "ch1-2-2-3",
+                  "label": "③ 政策地位与案例：位列2023年中央金融工作会议五篇大文章首位，代表案例如科创板与VC/PE基金"
+                }
+              ]
+            },
+            {
+              "id": "ch1-2-3",
+              "label": "互联网金融定位",
+              "children": [
+                {
+                  "id": "ch1-2-3-1",
+                  "label": "① 核心特征：依托PC或移动互联网将原本线下金融业务流程转移至线上，互联网主要作为拓客与发展渠道"
+                },
+                {
+                  "id": "ch1-2-3-2",
+                  "label": "② 包含关系陷阱：互联网金融是金融科技的早期形态和子集，切勿反过来说金融科技是互联网金融的子集"
+                },
+                {
+                  "id": "ch1-2-3-3",
+                  "label": "③ 典型案例：早期网上银行、余额宝、P2P网络借贷与第三方线上支付平台"
+                }
+              ]
+            },
+            {
+              "id": "ch1-2-4",
+              "label": "数字金融定位",
+              "children": [
+                {
+                  "id": "ch1-2-4-1",
+                  "label": "① 核心特征：利用数字技术提升金融服务效率与覆盖面，适应数字经济发展需求，推动金融体系全面数字化转型"
+                },
+                {
+                  "id": "ch1-2-4-2",
+                  "label": "② 关系地位与案例：是金融科技演进的最终结果和高级形态，代表如数字人民币、全流程数字化银行与开放银行"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch1-3",
+          "label": "1.3 ABCD四大核心技术定位",
+          "note": "<strong>协同闭环：</strong>以技术为骨、以数据为血、以用户为中心——算力(C)+数据(D)+算法决策(A)+信任底座(B)。",
+          "children": [
+            {
+              "id": "ch1-3-1",
+              "label": "A 人工智能（决策引擎）",
+              "children": [
+                {
+                  "id": "ch1-3-1-1",
+                  "label": "① 一句话定位：金融科技的决策引擎，负责基于海量数据进行智能决策分析（如判断是否欺诈）"
+                },
+                {
+                  "id": "ch1-3-1-2",
+                  "label": "② 典型金融应用：智能投顾、实时反欺诈识别、24小时智能客服以及自动化AI信贷审批"
+                }
+              ]
+            },
+            {
+              "id": "ch1-3-2",
+              "label": "B 区块链（信任骨架）",
+              "children": [
+                {
+                  "id": "ch1-3-2-1",
+                  "label": "① 一句话定位：金融科技的信任骨架，核心在于建立信任，解决去中心化环境下的信任机制问题"
+                },
+                {
+                  "id": "ch1-3-2-2",
+                  "label": "② 典型金融应用：数字货币（CBDC/加密货币）、智能合约防跑路、跨境清算与供应链金融确权"
+                }
+              ]
+            },
+            {
+              "id": "ch1-3-3",
+              "label": "C 云计算（算力底座）",
+              "children": [
+                {
+                  "id": "ch1-3-3-1",
+                  "label": "① 一句话定位：负责提供灵活可扩展的算力资源，使算力像水、电、气一样拧开即用、按需获取"
+                },
+                {
+                  "id": "ch1-3-3-2",
+                  "label": "② 典型金融应用：商业银行核心系统上云，弹性应对双十一与春节红包等高并发支付峰值"
+                }
+              ]
+            },
+            {
+              "id": "ch1-3-4",
+              "label": "D 大数据（数据资源）",
+              "children": [
+                {
+                  "id": "ch1-3-4-1",
+                  "label": "① 一句话定位：负责提供海量多样化的数据资源，是AI训练与金融风控的生产资料和血液"
+                },
+                {
+                  "id": "ch1-3-4-2",
+                  "label": "② 典型金融应用：大数据征信、替代数据信用画像、客户精准营销与异常交易预警"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch1-4",
+          "label": "1.4 全球与中国发展演进历程",
+          "note": "<strong>速记口诀：</strong>全球四浪潮=电子化→信息化→深度融合→智能化；中国四阶段=电子化→线上化→深度融合→智能化。",
+          "children": [
+            {
+              "id": "ch1-4-1",
+              "label": "全球金融科技1.0（电子化）",
+              "children": [
+                {
+                  "id": "ch1-4-1-1",
+                  "label": "① 时间与起点：1866—1967年，以1866年第一条跨大西洋电报电缆建成为标志性起点"
+                },
+                {
+                  "id": "ch1-4-1-2",
+                  "label": "② 核心特征与案例：实现金融业务电子化，代表如银行电报汇款及1950年代信用卡开启无现金消费信贷"
+                }
+              ]
+            },
+            {
+              "id": "ch1-4-2",
+              "label": "全球金融科技2.0（信息化）",
+              "tag": {
+                "type": "trap",
+                "text": "起点易错"
+              },
+              "children": [
+                {
+                  "id": "ch1-4-2-1",
+                  "label": "① 时间与起点：约1967—2008年，以1967年巴克莱银行推出ATM为起点（避坑：非1.0起点）"
+                },
+                {
+                  "id": "ch1-4-2-2",
+                  "label": "② 里程碑事件：1970年代NASDAQ与SWIFT诞生、1980年代网上银行、1998年PayPal等电子支付平台"
+                }
+              ]
+            },
+            {
+              "id": "ch1-4-3",
+              "label": "全球金融科技3.0（深度融合）",
+              "children": [
+                {
+                  "id": "ch1-4-3-1",
+                  "label": "① 时间与起点：约2008—2020年，以2007年iPhone发布与2008年中本聪比特币白皮书为双引擎"
+                },
+                {
+                  "id": "ch1-4-3-2",
+                  "label": "② 核心特征：互联网金融涌现与BigTech生态竞争，移动支付（支付宝/微信/印度UPI）与蚂蚁集团崛起"
+                }
+              ]
+            },
+            {
+              "id": "ch1-4-4",
+              "label": "全球金融科技4.0（智能化）",
+              "children": [
+                {
+                  "id": "ch1-4-4-1",
+                  "label": "① 时间与本质：2020年至今，步入智能化与范式革命阶段，以AI和区块链为核心重构金融底层架构"
+                },
+                {
+                  "id": "ch1-4-4-2",
+                  "label": "② 代表形态：机器学习全面赋能风控投顾、DeFi/稳定币/CBDC试点成熟、新型银行Neobank与监管科技RegTech兴起"
+                }
+              ]
+            },
+            {
+              "id": "ch1-4-5",
+              "label": "中国演进四阶段与央行规划",
+              "children": [
+                {
+                  "id": "ch1-4-5-1",
+                  "label": "① 金融电子化（1970s—2000s初）：如1970年代中国银行引进理光-8型主机系统，以计算机替代手工操作"
+                },
+                {
+                  "id": "ch1-4-5-2",
+                  "label": "② 传统金融线上化（2005—2010）：线下柜台向PC端网银转移，IT技术作为后台支持提升效率"
+                },
+                {
+                  "id": "ch1-4-5-3",
+                  "label": "③ 互联网金融兴起（2011—2015）：实现资产端、交易端、支付端与资金端四端全面互联互通"
+                },
+                {
+                  "id": "ch1-4-5-4",
+                  "label": "④ 深度融合（2016至今）与两部规划：央行先后印发2019—2021年与2022—2025年金融科技发展规划"
+                }
+              ]
+            },
+            {
+              "id": "ch1-4-6",
+              "label": "未来四大发展趋势",
+              "children": [
+                {
+                  "id": "ch1-4-6-1",
+                  "label": "① 四大方向：更大范围的应用、更加智能的应用、更加安全的应用、更加普惠的应用"
+                },
+                {
+                  "id": "ch1-4-6-2",
+                  "label": "② 总体生态图景：构建更具效率、包容性、韧性和可持续性的全球金融新生态"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch1-5",
+          "label": "1.5 金融科技六大理论基础",
+          "tag": {
+            "type": "hot",
+            "text": "本讲难点"
+          },
+          "note": "<strong>答题模板：</strong>理论核心逻辑 + FinTech技术如何作用 + 现实金融案例（如微众银行/余额宝/DeFi）。",
+          "children": [
+            {
+              "id": "ch1-5-1",
+              "label": "金融中介理论",
+              "children": [
+                {
+                  "id": "ch1-5-1-1",
+                  "label": "① 传统逻辑：市场存在交易成本与信息不对称等摩擦，传统中介靠规模经济实现期限转换、信息处理、降本与分散风险"
+                },
+                {
+                  "id": "ch1-5-1-2",
+                  "label": "② 去中介化（Disintermediation）：当区块链、大数据更低成本消除摩擦时，供需双方绕开传统银行直接交易（如DeFi）"
+                },
+                {
+                  "id": "ch1-5-1-3",
+                  "label": "③ 再中介化（Re-intermediation）：传统中介弱化，但大型科技平台凭流量与数据成为新型数字中介（如蚂蚁集团）"
+                }
+              ]
+            },
+            {
+              "id": "ch1-5-2",
+              "label": "信息不对称理论",
+              "tag": {
+                "type": "star",
+                "text": "高频"
+              },
+              "children": [
+                {
+                  "id": "ch1-5-2-1",
+                  "label": "① 传统痛点：借贷双方信息掌握不均，引发事前逆向选择（Adverse Selection）与事后道德风险（Moral Hazard）"
+                },
+                {
+                  "id": "ch1-5-2-2",
+                  "label": "② 大数据替代数据：挖掘社交、消费等替代数据与数字足迹构建精准信用画像（如Berg 2020与Chang 2025视频分析研究）"
+                },
+                {
+                  "id": "ch1-5-2-3",
+                  "label": "③ 区块链透明降本：分布式不可篡改账本增强多方信任，大幅降低信息核验成本，但只能缓解而无法彻底消除风险"
+                }
+              ]
+            },
+            {
+              "id": "ch1-5-3",
+              "label": "交易成本理论",
+              "children": [
+                {
+                  "id": "ch1-5-3-1",
+                  "label": "① 传统逻辑：科斯与威廉姆森提出，企业与市场的边界由交易成本决定，哪种组织形式成本更低就采用哪种"
+                },
+                {
+                  "id": "ch1-5-3-2",
+                  "label": "② FinTech重塑边界：云计算、自动化与智能合约压降搜寻、谈判、执行与监督成本，使业务转向平台或去中心化网络"
+                }
+              ]
+            },
+            {
+              "id": "ch1-5-4",
+              "label": "破坏性创新理论与长尾逻辑",
+              "tag": {
+                "type": "star",
+                "text": "高频"
+              },
+              "children": [
+                {
+                  "id": "ch1-5-4-1",
+                  "label": "① 理论提出：克里斯坦森提出，颠覆者用更简单便捷廉价的产品从边缘或低端市场切入，最终颠覆主流格局"
+                },
+                {
+                  "id": "ch1-5-4-2",
+                  "label": "② 长尾与普惠切入：瞄准被传统银行忽视的中小微企业与信用白户，以低门槛移动支付与小额信贷打开缺口"
+                },
+                {
+                  "id": "ch1-5-4-3",
+                  "label": "③ 向上侵蚀案例：余额宝以1元起购货币基金切入零钱理财，逐步倒逼传统商业银行活期存款与理财体系改革"
+                }
+              ]
+            },
+            {
+              "id": "ch1-5-5",
+              "label": "网络效应理论",
+              "children": [
+                {
+                  "id": "ch1-5-5-1",
+                  "label": "① 指数增长双机制：用户增多既增强用户粘性与壁垒，又沉淀海量多样化数据反哺算法，提升决策精准度"
+                },
+                {
+                  "id": "ch1-5-5-2",
+                  "label": "② 直接网络效应：同边用户数量增加直接提升彼此效用，如微信好友越多，社交与转账网络价值越高"
+                },
+                {
+                  "id": "ch1-5-5-3",
+                  "label": "③ 间接网络效应：一边用户扩大带动互补侧价值上升，如支付宝消费者增多吸引更多商户接入，形成双边正循环"
+                }
+              ]
+            },
+            {
+              "id": "ch1-5-6",
+              "label": "金融功能论",
+              "children": [
+                {
+                  "id": "ch1-5-6-1",
+                  "label": "① 核心观点（Merton 1995）：金融机构形态可变，但金融核心功能相对稳定，FinTech本质是优化这些功能的实现方式"
+                },
+                {
+                  "id": "ch1-5-6-2",
+                  "label": "② 四大功能优化：资金配置（大数据精准匹配）、风险管理（AI识别）、信息处理（区块链可信）、支付清算（移动与数字货币）"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch1-6",
+          "label": "1.6 作用、新组织形态与伦理风险",
+          "children": [
+            {
+              "id": "ch1-6-1",
+              "label": "金融科技的六大核心作用",
+              "children": [
+                {
+                  "id": "ch1-6-1-1",
+                  "label": "① 提效降本：提高金融服务可及性与秒级审批效率，显著降低运营、搜寻、风控与跨境汇款等综合成本费用"
+                },
+                {
+                  "id": "ch1-6-1-2",
+                  "label": "② 创新与安全：推动智能投顾、数字货币等新业态创新，借助区块链溯源与AI反欺诈增强交易透明度与安全性"
+                },
+                {
+                  "id": "ch1-6-1-3",
+                  "label": "③ 普惠与可持续：精准支持中小微企业等普惠金融发展，并通过ESG数据评估促进绿色金融与可持续金融"
+                }
+              ]
+            },
+            {
+              "id": "ch1-6-2",
+              "label": "新型银行与传统银行数字化辨析",
+              "tag": {
+                "type": "trap",
+                "text": "必考陷阱"
+              },
+              "children": [
+                {
+                  "id": "ch1-6-2-1",
+                  "label": "① New Banking（新型银行/Neobank）：原生科技基因的新组织形态，无实体网点，代表为微众银行"
+                },
+                {
+                  "id": "ch1-6-2-2",
+                  "label": "② Digital Banking（传统银行数字化）：传统持牌银行依托实体体系进行线上化改造，如传统大行手机银行App"
+                },
+                {
+                  "id": "ch1-6-2-3",
+                  "label": "③ 避坑红线：判断题若称微众银行属于Digital Banking必判错误，必须明确指出其属于New Banking"
+                }
+              ]
+            },
+            {
+              "id": "ch1-6-3",
+              "label": "技术双刃剑与五大新型风险",
+              "tag": {
+                "type": "trap",
+                "text": "判断陷阱"
+              },
+              "children": [
+                {
+                  "id": "ch1-6-3-1",
+                  "label": "① 伦理基调：技术是双刃剑，用好提效普惠、用坏沦为作恶工具，必须坚守正道正义并配套监管科技（RegTech）"
+                },
+                {
+                  "id": "ch1-6-3-2",
+                  "label": "② AI幻觉与算法风险：大模型可能产生看似合理实则错误的幻觉，深度学习存在算法黑箱与数据偏差导致的算法歧视"
+                },
+                {
+                  "id": "ch1-6-3-3",
+                  "label": "③ 网络安全与隐私监管：如比特币因私钥或接口被攻破暴跌、大数据侵犯隐私，以及AI公司违规研究密码学等监管挑战"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch2",
+      "side": "left",
+      "short": "02 大数据",
+      "color": "#0891b2",
+      "label": "第2讲 核心技术：大数据",
+      "tag": {
+        "type": "hot",
+        "text": "ABCD核心"
+      },
+      "note": "<strong>本讲重点：</strong>5V特征（PB级起）、Hadoop MapReduce、CAP定理不可能三角、数据可视化独立技术、京东供应链案例。",
+      "children": [
+        {
+          "id": "ch2-1",
+          "label": "2.1 大数据定义、5V特征与生产要素",
+          "note": "<strong>易错提醒：</strong>大数据不限于数字，量级为PB级别起；Value特征是价值密度<strong>低</strong>而非高！",
+          "children": [
+            {
+              "id": "ch2-1-1",
+              "label": "大数据核心定义与五大金融价值",
+              "tag": {
+                "type": "star",
+                "text": "必背"
+              },
+              "children": [
+                {
+                  "id": "ch2-1-1-1",
+                  "label": "① 权威定义：在数据量、数据类型、处理速度和价值密度方面超越传统数据处理技术和架构能力的海量多样化数据集合"
+                },
+                {
+                  "id": "ch2-1-1-2",
+                  "label": "② 形式不限于数字：除数值外还涵盖海量文本、图像、音频、视频等非结构化数据（单选定位为D：Big Data）"
+                },
+                {
+                  "id": "ch2-1-1-3",
+                  "label": "③ 五大金融价值：风险管理与信用评估、个性化金融服务、运营效率与成本控制、市场洞察与战略决策、欺诈检测与安全"
+                }
+              ]
+            },
+            {
+              "id": "ch2-1-2",
+              "label": "大数据5V核心特征",
+              "tag": {
+                "type": "hot",
+                "text": "最高频"
+              },
+              "children": [
+                {
+                  "id": "ch2-1-2-1",
+                  "label": "① Volume（数据量大）：规模极其庞大且快速增长，复习纪要明确量级为PB级别起（避坑：非TB级）"
+                },
+                {
+                  "id": "ch2-1-2-2",
+                  "label": "② Variety（类型多样）：覆盖结构化与文本图像音视频等非结构化数据，来源涵盖社媒、物联网与移动应用"
+                },
+                {
+                  "id": "ch2-1-2-3",
+                  "label": "③ Velocity（处理速度快）：强调实时处理高速产生的数据流而非静态数据集，如高频量化与毫秒级反欺诈"
+                },
+                {
+                  "id": "ch2-1-2-4",
+                  "label": "④ Value（价值密度低）：总价值巨大但单条数据价值密度低，须靠数据挖掘从海量噪声中提炼隐藏规律"
+                },
+                {
+                  "id": "ch2-1-2-5",
+                  "label": "⑤ Veracity（准确性/真实性高）：须通过清洗、整合与验证确保数据真实可靠，防止虚假流水导致风控误判"
+                }
+              ]
+            },
+            {
+              "id": "ch2-1-3",
+              "label": "拓展第6V（可变性）与生产要素",
+              "children": [
+                {
+                  "id": "ch2-1-3-1",
+                  "label": "① Variability（可变性）：数据含义、上下文及采集方式持续动态变化，如同一财经热词在不同周期情绪含义迥异"
+                },
+                {
+                  "id": "ch2-1-3-2",
+                  "label": "② 新型生产要素：数据是数字化智能化社会基石，已渗透生产、分配、流通、消费与社会治理全环节"
+                },
+                {
+                  "id": "ch2-1-3-3",
+                  "label": "③ 政策呼应：2022年数据二十条构建数据基础制度，加快培育全国一体化数据市场与要素市场化配置"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch2-2",
+          "label": "2.2 数据分类与全生命周期技术栈",
+          "note": "<strong>五步生命周期：</strong>收集 → 存取 → 预处理 → 分析挖掘 → 可视化（独立技术，科学+艺术）。",
+          "children": [
+            {
+              "id": "ch2-2-1",
+              "label": "三类数据分类（结构化至非结构化）",
+              "children": [
+                {
+                  "id": "ch2-2-1-1",
+                  "label": "① 结构化数据：具固定二维表模式（账户流水、财报），主要存于关系型数据库（如PostgreSQL），可直接统计建模"
+                },
+                {
+                  "id": "ch2-2-1-2",
+                  "label": "② 半结构化数据：有自描述标记但无严格表结构（JSON、XML、网页日志），主要存于NoSQL或分布式文件系统"
+                },
+                {
+                  "id": "ch2-2-1-3",
+                  "label": "③ 非结构化数据：无固定格式（文本、图像、音视频），存于HDFS与云存储，提供结构化数据无法捕捉的深度洞察"
+                }
+              ]
+            },
+            {
+              "id": "ch2-2-2",
+              "label": "数据收集（采集）技术",
+              "children": [
+                {
+                  "id": "ch2-2-2-1",
+                  "label": "① 三大核心来源：企业内部管理信息系统（MIS）、Web信息系统以及物理信息系统"
+                },
+                {
+                  "id": "ch2-2-2-2",
+                  "label": "② 关键采集技术：网络爬虫（抓取新闻舆情）、传感器网络（物联网设备）以及系统日志记录"
+                }
+              ]
+            },
+            {
+              "id": "ch2-2-3",
+              "label": "数据存取（存储）技术",
+              "children": [
+                {
+                  "id": "ch2-2-3-1",
+                  "label": "① 多元存储体系：同时覆盖结构化、半结构化与非结构化三类异构数据的海量持久化存储需求"
+                },
+                {
+                  "id": "ch2-2-3-2",
+                  "label": "② 代表存储技术：云存储、分布式文件系统（如HDFS）、NoSQL数据库以及传统关系型数据库"
+                }
+              ]
+            },
+            {
+              "id": "ch2-2-4",
+              "label": "数据预处理四大操作",
+              "children": [
+                {
+                  "id": "ch2-2-4-1",
+                  "label": "① 核心目标：消除原始数据中的噪声、缺失、重复与格式冲突，全面提高后续建模所需的数据质量"
+                },
+                {
+                  "id": "ch2-2-4-2",
+                  "label": "② 四大标准操作：数据清理、异构数据集成、数据归约（降维压缩）以及数据转换（标准化/编码）"
+                }
+              ]
+            },
+            {
+              "id": "ch2-2-5",
+              "label": "数据挖掘与统计分析",
+              "children": [
+                {
+                  "id": "ch2-2-5-1",
+                  "label": "① 统计分析方法：综合运用假设检验、回归分析、聚类分析与主成分分析（PCA）等经典计量统计工具"
+                },
+                {
+                  "id": "ch2-2-5-2",
+                  "label": "② 挖掘与建模目标：结合机器学习算法深入探索数据内在规律，发现有商业价值的隐藏模式与风险关联"
+                }
+              ]
+            },
+            {
+              "id": "ch2-2-6",
+              "label": "数据可视化独立技术",
+              "tag": {
+                "type": "star",
+                "text": "纪要点名"
+              },
+              "children": [
+                {
+                  "id": "ch2-2-6-1",
+                  "label": "① 独立技术定位：复习纪要明确其为一门独立技术而非美化附属品，课件强调数据可视化既是科学更是艺术"
+                },
+                {
+                  "id": "ch2-2-6-2",
+                  "label": "② 机理与四步流程：利用人脑视觉处理优势，按连接导入→数据处理→探索式分析→可视化设计四步展现规律"
+                },
+                {
+                  "id": "ch2-2-6-3",
+                  "label": "③ 主流代表工具：商业智能巨头Tableau（交互式仪表板）、前端库D3.js以及国产软件FineBI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch2-3",
+          "label": "2.3 分布式计算与CAP定理",
+          "tag": {
+            "type": "hot",
+            "text": "本讲难点"
+          },
+          "note": "<strong>CAP对照口诀：</strong>Bigtable选CP（实时交易保一致），DynamoDB选AP（社媒分析保可用），PostgreSQL属CA。",
+          "children": [
+            {
+              "id": "ch2-3-1",
+              "label": "Hadoop MapReduce五步并行流程",
+              "tag": {
+                "type": "star",
+                "text": "高频简答"
+              },
+              "children": [
+                {
+                  "id": "ch2-3-1-1",
+                  "label": "① 数据输入与切片：InputFormat将数据集切分为多个InputSplit逻辑分片，大小通常与HDFS块大小匹配"
+                },
+                {
+                  "id": "ch2-3-1-2",
+                  "label": "② Map映射阶段：各Map任务读取分片转化为<key, value>键值对，并按键分区传输至对应Reduce节点"
+                },
+                {
+                  "id": "ch2-3-1-3",
+                  "label": "③ Shuffle洗牌阶段：核心桥梁，执行数据复制、解码、排序与合并，将多Map任务同键数据汇集排序"
+                },
+                {
+                  "id": "ch2-3-1-4",
+                  "label": "④ Reduce归约与输出：Reducer对同键所有值聚合生成最终键值对并存入HDFS，体现数据并行与容错机制"
+                }
+              ]
+            },
+            {
+              "id": "ch2-3-2",
+              "label": "CAP定理三要素（不可能三角）",
+              "tag": {
+                "type": "hot",
+                "text": "必考三角"
+              },
+              "children": [
+                {
+                  "id": "ch2-3-2-1",
+                  "label": "① 一致性（Consistency, C）：所有节点数据视图在同一时间点完全相同，强一致会增加延迟并降低分区时可用性"
+                },
+                {
+                  "id": "ch2-3-2-2",
+                  "label": "② 可用性（Availability, A）：即使部分节点故障系统仍能响应每次请求，保障服务不中断但可能牺牲最新数据可见性"
+                },
+                {
+                  "id": "ch2-3-2-3",
+                  "label": "③ 分区容错性（Partition Tolerance, P）：跨地域分布式系统在子网络通信中断（网络分区）时仍能继续运行"
+                },
+                {
+                  "id": "ch2-3-2-4",
+                  "label": "④ 核心定理结论：分布式系统面临网络分区时无法同时满足C、A、P三者，架构师必须三选二权衡取舍"
+                }
+              ]
+            },
+            {
+              "id": "ch2-3-3",
+              "label": "CAP三类组合与金融场景权衡",
+              "tag": {
+                "type": "trap",
+                "text": "系统对应"
+              },
+              "children": [
+                {
+                  "id": "ch2-3-3-1",
+                  "label": "① CP组合（谷歌Bigtable）：保一致性与分区容错、牺牲可用性，适用于金融实时交易与核心清算系统（防错账）"
+                },
+                {
+                  "id": "ch2-3-3-2",
+                  "label": "② AP组合（亚马逊DynamoDB）：保可用性与分区容错、牺牲强一致，适用于社交媒体或金融舆情数据分析平台"
+                },
+                {
+                  "id": "ch2-3-3-3",
+                  "label": "③ CA组合（传统关系库PostgreSQL）：保一致性与可用性但无法处理网络分区，仅适单机或局域网集中式事务"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch2-4",
+          "label": "2.4 金融大数据获取与处理链路",
+          "note": "<strong>核心链路：</strong>编码与嵌入 → 预处理（清洗+集成） → 特征工程（特征决定机器学习模型上限）。",
+          "children": [
+            {
+              "id": "ch2-4-1",
+              "label": "金融数据三大获取渠道",
+              "children": [
+                {
+                  "id": "ch2-4-1-1",
+                  "label": "① 传统金融数据库：国内含国泰安、锐思、万德、CCER；国际含晨星、Wind、彭博（Bloomberg）、穆迪"
+                },
+                {
+                  "id": "ch2-4-1-2",
+                  "label": "② 网页采集与传感技术：利用网络爬虫抓取新闻公告与舆情，借助穿戴设备、智能货架、GPS与RFID采集物理数据"
+                }
+              ]
+            },
+            {
+              "id": "ch2-4-2",
+              "label": "物联网金融（三流合一）",
+              "children": [
+                {
+                  "id": "ch2-4-2-1",
+                  "label": "① 核心机制：整合传感器采集技术，打通物流、资金流与信息流三流合一，连接虚拟金融与实体经济"
+                },
+                {
+                  "id": "ch2-4-2-2",
+                  "label": "② 课件典型案例：集成了5G与物联网的抵质押物管理方案，有效解决动产质押监管难与重复质押痛点"
+                }
+              ]
+            },
+            {
+              "id": "ch2-4-3",
+              "label": "编码（Encoding）与嵌入（Embedding）",
+              "children": [
+                {
+                  "id": "ch2-4-3-1",
+                  "label": "① 三类基础编码：序号编码（整数编号但含虚假序）、独热编码（稀疏0/1向量易维度灾难）、二进制编码（兼顾低维）"
+                },
+                {
+                  "id": "ch2-4-3-2",
+                  "label": "② 嵌入（Embedding）机制：将高维离散特征映射为低维连续稠密向量，既降低维度又保留深层语义信息"
+                },
+                {
+                  "id": "ch2-4-3-3",
+                  "label": "③ 文本与图像代表模型：文本用词嵌入（Word2Vec、BERT）；图像用CNN提取特征（ImageNet发起人李飞飞）"
+                }
+              ]
+            },
+            {
+              "id": "ch2-4-4",
+              "label": "金融数据预处理（清洗与集成）",
+              "children": [
+                {
+                  "id": "ch2-4-4-1",
+                  "label": "① 数据清洗任务：去除异常值、填补缺失值、去重纠错、标准化/归一化以及类别变量编码，减少噪声干扰"
+                },
+                {
+                  "id": "ch2-4-4-2",
+                  "label": "② 数据集成任务：将异构数据库、文件与API数据整合为统一格式，重点消除时间戳差异与计量单位不一致问题"
+                }
+              ]
+            },
+            {
+              "id": "ch2-4-5",
+              "label": "特征工程五步法与主流工具",
+              "tag": {
+                "type": "star",
+                "text": "核心链路"
+              },
+              "children": [
+                {
+                  "id": "ch2-4-5-1",
+                  "label": "① 核心金句与三大好处：特征决定机器学习模型上限，好特征可提高模型性能、降低计算成本并增强可解释性"
+                },
+                {
+                  "id": "ch2-4-5-2",
+                  "label": "② 五大标准步骤：特征创建 → 特征转换（缩放/归一化） → 特征提取（PCA降维） → 特征选择（防过拟合） → 评估迭代"
+                },
+                {
+                  "id": "ch2-4-5-3",
+                  "label": "③ 主流工具栈：Python Pandas用于清洗，Scikit-learn提供丰富特征处理工具，Spark MLlib/H2O.ai支撑大规模建模"
+                }
+              ]
+            },
+            {
+              "id": "ch2-4-6",
+              "label": "大数据思维与科学精神",
+              "children": [
+                {
+                  "id": "ch2-4-6-1",
+                  "label": "① 相关性与因果性辩证：大数据擅长全样本发现相关性，但相关不等于因果，政策与风控仍需结合因果推断防伪相关"
+                },
+                {
+                  "id": "ch2-4-6-2",
+                  "label": "② 批判审视与人机协同：警惕垃圾进垃圾出与过度拟合，坚持Man+Machine协同而非盲从算法黑箱（开放题言之有理即可）"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch2-5",
+          "label": "2.5 金融大数据应用案例与治理",
+          "children": [
+            {
+              "id": "ch2-5-1",
+              "label": "京东供应链融资五步闭环案例",
+              "tag": {
+                "type": "star",
+                "text": "简答案例"
+              },
+              "children": [
+                {
+                  "id": "ch2-5-1-1",
+                  "label": "① 长期合作与信用评估：签长期采购协议保数据真实连续，整合商城交易评价与应收账款历史构建信用模型"
+                },
+                {
+                  "id": "ch2-5-1-2",
+                  "label": "② 自动化极速放款：供应商在线申请后系统自动核定授信额度并迅速放款，高度自动化最快可达3分钟到账"
+                },
+                {
+                  "id": "ch2-5-1-3",
+                  "label": "③ 闭环还款与风控：销售结算后财务系统自动从销售收入中直接扣款还款，实时监控物流资金流大幅降低道德风险"
+                }
+              ]
+            },
+            {
+              "id": "ch2-5-2",
+              "label": "银行业大数据应用场景",
+              "children": [
+                {
+                  "id": "ch2-5-2-1",
+                  "label": "① 客户画像与细分：整合社交行为、电商交易与企业产业链等内外部数据构建全面画像，推送个性化金融产品"
+                },
+                {
+                  "id": "ch2-5-2-2",
+                  "label": "② 风险管控与运营优化：支撑中小企业贷款信用评分、实时欺诈检测与反洗钱，并通过业务自动化降本减错"
+                }
+              ]
+            },
+            {
+              "id": "ch2-5-3",
+              "label": "证券业大数据应用场景",
+              "children": [
+                {
+                  "id": "ch2-5-3-1",
+                  "label": "① 量化投资与智能投顾：分析市场行情、新闻与社媒情绪指导自动化交易，结合客户偏好与大数据定制投资组合"
+                },
+                {
+                  "id": "ch2-5-3-2",
+                  "label": "② 风险管理与合规监控：实时扫描海量交易流水，精准识别异常交易、内幕操纵与市场欺诈行为"
+                }
+              ]
+            },
+            {
+              "id": "ch2-5-4",
+              "label": "保险业大数据应用场景",
+              "children": [
+                {
+                  "id": "ch2-5-4-1",
+                  "label": "① 精准定价与反欺诈：结合健康记录与可穿戴设备数据定制健康险保费，比对历史索赔与社媒行为识别骗保"
+                },
+                {
+                  "id": "ch2-5-4-2",
+                  "label": "② 理赔服务优化：借助大数据自动化核验流程实现快速理赔，大幅缩短结案周期并提升客户满意度"
+                }
+              ]
+            },
+            {
+              "id": "ch2-5-5",
+              "label": "大数据金融风险与合规治理",
+              "children": [
+                {
+                  "id": "ch2-5-5-1",
+                  "label": "① 核心风险维度：敏感数据隐私泄露与接口安全风险、虚假噪声数据引发的准确性危机、算法黑箱过拟合与大数据杀熟"
+                },
+                {
+                  "id": "ch2-5-5-2",
+                  "label": "② 治理对策：落实数据二十条产权合规制度，强化脱敏加密与采集边界规范，发展监管科技（RegTech）实施穿透式监管"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch3",
+      "side": "left",
+      "short": "03 云计算",
+      "color": "#2563eb",
+      "label": "第3讲 核心技术：云计算",
+      "tag": {
+        "type": "hot",
+        "text": "ABCD核心"
+      },
+      "note": "<strong>本讲重点：</strong>水电气比喻、东数西算非科技部定义陷阱、NIST五大特征、IaaS/PaaS/SaaS、五大部署模式、金融云案例。",
+      "children": [
+        {
+          "id": "ch3-1",
+          "label": "3.1 云计算定义、口径辨析与特征",
+          "children": [
+            {
+              "id": "ch3-1-1",
+              "label": "云计算通用定义与水电气比喻",
+              "children": [
+                {
+                  "id": "ch3-1-1-1",
+                  "label": "① 通用定义：通过互联网远程访问庞大计算资源池，按需获取算力存储应用、按量付费，无需管理底层软硬件细节"
+                },
+                {
+                  "id": "ch3-1-1-2",
+                  "label": "② 核心比喻与定位：在ABCD中负责提供算力，让算力像水、电、气（自来水）一样拧开即用，大幅降低科技门槛"
+                }
+              ]
+            },
+            {
+              "id": "ch3-1-2",
+              "label": "权威机构定义与东数西算辨析",
+              "tag": {
+                "type": "trap",
+                "text": "最高频陷阱"
+              },
+              "children": [
+                {
+                  "id": "ch3-1-2-1",
+                  "label": "① 美国NIST标准定义（2011）：随时随地便捷按需访问可配置共享资源池，快速供应释放且只需极少管理工作量"
+                },
+                {
+                  "id": "ch3-1-2-2",
+                  "label": "② 中国科技部定义（2012十二五规划）：界定云计算为信息基础设施重要形态，以三组模式提供高效能低成本低功耗服务"
+                },
+                {
+                  "id": "ch3-1-2-3",
+                  "label": "③ 东数西算必考避坑：东数西算是国家算力布局战略，属于不同机构给出的定义，绝非科技部给出的云计算定义"
+                }
+              ]
+            },
+            {
+              "id": "ch3-1-3",
+              "label": "NIST五大基本特征",
+              "tag": {
+                "type": "hot",
+                "text": "必背"
+              },
+              "children": [
+                {
+                  "id": "ch3-1-3-1",
+                  "label": "① 按需自助服务（On-Demand Self-Service）：用户通过网络自行申请与释放计算资源，无需人工干预"
+                },
+                {
+                  "id": "ch3-1-3-2",
+                  "label": "② 广泛的网络接入（Broad Network Access）：支持桌面、移动等多终端在任何地点经互联网访问云服务"
+                },
+                {
+                  "id": "ch3-1-3-3",
+                  "label": "③ 资源池化（Resource Pooling）：将服务器存储网络虚拟化为共享池，用户无需了解底层具体物理位置"
+                },
+                {
+                  "id": "ch3-1-3-4",
+                  "label": "④ 快速弹性伸缩（Rapid Elasticity）：按负载变化自动快速增减资源（Automatic Scaling），从容应对交易峰值"
+                },
+                {
+                  "id": "ch3-1-3-5",
+                  "label": "⑤ 可度量服务（Measured Service）：监控控制并报告资源消耗以按量计费，配套清晰的服务级别协议（SLA）"
+                }
+              ]
+            },
+            {
+              "id": "ch3-1-4",
+              "label": "云计算四大扩展特征",
+              "children": [
+                {
+                  "id": "ch3-1-4-1",
+                  "label": "① 易于维护与安全性：由云厂商统一负责系统更新维护保连续性，并通过数据备份、加密与访问控制保障高级别安全"
+                },
+                {
+                  "id": "ch3-1-4-2",
+                  "label": "② 经济适用与随用随付：按实际用量付费（Pay-as-you-go），将高额前期固定资本支出（CAPEX）转化为运营支出"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch3-2",
+          "label": "3.2 云计算服务模式与智能云",
+          "note": "<strong>边界记忆：</strong>IaaS管到虚拟硬件（最灵活）；PaaS用户只管写代码和数据；SaaS全托管开箱即用；MaaS是AIaaS子集。",
+          "children": [
+            {
+              "id": "ch3-2-1",
+              "label": "IaaS（基础设施即服务）",
+              "tag": {
+                "type": "star",
+                "text": "必背"
+              },
+              "children": [
+                {
+                  "id": "ch3-2-1-1",
+                  "label": "① 定义与定位：通过互联网租用虚拟化服务器、存储与网络等底层设施，是最灵活但对用户运维要求最高的模式"
+                },
+                {
+                  "id": "ch3-2-1-2",
+                  "label": "② 责任边界与代表：厂商管底层硬件虚拟化，用户自管系统与应用；代表为AWS（S3/EC2）、Azure、阿里云、工行基础设施云"
+                }
+              ]
+            },
+            {
+              "id": "ch3-2-2",
+              "label": "PaaS（平台即服务）",
+              "tag": {
+                "type": "star",
+                "text": "必背"
+              },
+              "children": [
+                {
+                  "id": "ch3-2-2-1",
+                  "label": "① 定义与定位：面向开发者提供开发、测试、部署与管理应用程序的完整平台，显著降低底层运维门槛"
+                },
+                {
+                  "id": "ch3-2-2-2",
+                  "label": "② 责任边界与代表：厂商搭好运行环境、数据库与中间件，用户只专注写业务代码与管数据；代表如Google App Engine、Heroku"
+                }
+              ]
+            },
+            {
+              "id": "ch3-2-3",
+              "label": "SaaS（软件即服务）",
+              "tag": {
+                "type": "star",
+                "text": "必背"
+              },
+              "children": [
+                {
+                  "id": "ch3-2-3-1",
+                  "label": "① 定义与定位：成品软件通过互联网直接交付，用户免安装，经浏览器或客户端按订阅/用量即开即用，零技术门槛"
+                },
+                {
+                  "id": "ch3-2-3-2",
+                  "label": "② 责任边界与代表：厂商全权管理设施、中间件、软件与数据；代表为Salesforce、Office 365、Zoom、钉钉"
+                }
+              ]
+            },
+            {
+              "id": "ch3-2-4",
+              "label": "智能云演进（AIaaS与MaaS）",
+              "tag": {
+                "type": "trap",
+                "text": "包含关系"
+              },
+              "children": [
+                {
+                  "id": "ch3-2-4-1",
+                  "label": "① AIaaS与AIPaaS：AIaaS经云直接提供AI能力；AIPaaS提供简化开发平台，助开发者低门槛构建训练部署AI模型"
+                },
+                {
+                  "id": "ch3-2-4-2",
+                  "label": "② MaaS（模型即服务）：AIaaS的子集（易考包含关系），强调大模型即用性；2022年后云竞争从卖算力升级为卖AI模型"
+                },
+                {
+                  "id": "ch3-2-4-3",
+                  "label": "③ AISaaS（AI软件即服务）：直接面向终端提供AI增强型软件，如智能客服系统、个性化推荐引擎与自动化财务分析工具"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch3-3",
+          "label": "3.3 云计算五大部署模式",
+          "tag": {
+            "type": "star",
+            "text": "高频对比"
+          },
+          "note": "<strong>简答必全答5种：</strong>课件4大标准模式（私/公/社/混）+ 复习重点补充第5种（专属云/专有云）。",
+          "children": [
+            {
+              "id": "ch3-3-1",
+              "label": "私有云（Private Cloud）",
+              "tag": {
+                "type": "trap",
+                "text": "位置陷阱"
+              },
+              "children": [
+                {
+                  "id": "ch3-3-1-1",
+                  "label": "① 定义与位置避坑：专为单一组织构建，物理位置既可在企业内部机房，也可位于第三方托管地点（非必须自建机房）"
+                },
+                {
+                  "id": "ch3-3-1-2",
+                  "label": "② 特点与案例：数据安全与控制权极高但成本高，适严格合规金融机构，如中信百信银行基于百度智能云建私有云"
+                }
+              ]
+            },
+            {
+              "id": "ch3-3-2",
+              "label": "公有云（Public Cloud）",
+              "children": [
+                {
+                  "id": "ch3-3-2-1",
+                  "label": "① 定义与特点：第三方云厂商面向公众多租户共享开放，按需付费，成本最低且弹性最强（阿里云、腾讯云、AWS）"
+                },
+                {
+                  "id": "ch3-3-2-2",
+                  "label": "② 金融破除误区：并非不能承载金融核心系统，如中国首家互联网险企众安保险的核心业务系统即搭建在阿里云上"
+                }
+              ]
+            },
+            {
+              "id": "ch3-3-3",
+              "label": "社区云（行业云）",
+              "children": [
+                {
+                  "id": "ch3-3-3-1",
+                  "label": "① 定义与特点：服务于共享相似安全、合规或性能要求的特定社区或行业，可共同管理或第三方运营，成本分摊"
+                },
+                {
+                  "id": "ch3-3-3-2",
+                  "label": "② 课件典型案例：上海基层治理数字化平台（新版社区云），集社区治理与公共服务于一体提供智慧便民服务"
+                }
+              ]
+            },
+            {
+              "id": "ch3-3-4",
+              "label": "混合云（Hybrid Cloud）",
+              "children": [
+                {
+                  "id": "ch3-3-4-1",
+                  "label": "① 定义与机制：融合私有云与公有云优势，允许数据与应用在两者间灵活流动，在大中型金融机构中应用最主流"
+                },
+                {
+                  "id": "ch3-3-4-2",
+                  "label": "② 金融分工策略：核心账务与敏感客户数据放私有云保安全合规，高并发营销与互联网获客渠道放公有云降本增弹"
+                }
+              ]
+            },
+            {
+              "id": "ch3-3-5",
+              "label": "专属云（专有云）",
+              "children": [
+                {
+                  "id": "ch3-3-5-1",
+                  "label": "① 定义与优势：在公有云或独立物理环境中为单一客户独享物理级隔离资源，兼具公有云弹性运维与私有云高安全性"
+                },
+                {
+                  "id": "ch3-3-5-2",
+                  "label": "② 金融典型案例：富途证券依托腾讯云建设金融专有云，在满足持牌券商严苛物理隔离与合规前提下应对高并发交易"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch3-4",
+          "label": "3.4 基本原理、核心技术与演进",
+          "tag": {
+            "type": "hot",
+            "text": "本讲难点"
+          },
+          "children": [
+            {
+              "id": "ch3-4-1",
+              "label": "云计算基本原理与运转机制",
+              "tag": {
+                "type": "star",
+                "text": "纪要点名"
+              },
+              "children": [
+                {
+                  "id": "ch3-4-1-1",
+                  "label": "① 复习重点五大关键词：按需获取算力、远程访问、按量付费、资源池化、弹性伸缩"
+                },
+                {
+                  "id": "ch3-4-1-2",
+                  "label": "② 任务分拆并行机制：通过网络将计算任务自动分拆为多个子任务，分发至分布式集群并行处理后再汇总结果回传"
+                },
+                {
+                  "id": "ch3-4-1-3",
+                  "label": "③ 集中与分布式管理：底层硬件资源广泛分布，但依托中心化管理系统统一监控、调度与安全防护，保稳健运行"
+                }
+              ]
+            },
+            {
+              "id": "ch3-4-2",
+              "label": "虚拟化技术（实现云计算关键）",
+              "children": [
+                {
+                  "id": "ch3-4-2-1",
+                  "label": "① 核心机制：通过软件模拟硬件功能创建多个独立虚拟机（VM），各自运行独立操作系统与应用，互不干扰"
+                },
+                {
+                  "id": "ch3-4-2-2",
+                  "label": "② 核心价值与历史：允许多用户共享单一物理主机大幅提升硬件利用率；1965年由Christopher Strachey首次提出概念"
+                }
+              ]
+            },
+            {
+              "id": "ch3-4-3",
+              "label": "分布式存储与分布式计算技术",
+              "children": [
+                {
+                  "id": "ch3-4-3-1",
+                  "label": "① 分布式存储与数据管理：数据分散存于多台服务器并靠智能定位管理（高可用可扩展），配BigTable/HBase高效查询"
+                },
+                {
+                  "id": "ch3-4-3-2",
+                  "label": "② 网格计算与编程模型：网格计算聚合异地资源成逻辑超级计算机并动态调度；MapReduce大幅简化海量数据并行编程"
+                },
+                {
+                  "id": "ch3-4-3-3",
+                  "label": "③ 分布式资源与平台管理：算法自动调度分配资源抗负载波动，云平台管理技术统筹监控、安全、计费与用户管理"
+                }
+              ]
+            },
+            {
+              "id": "ch3-4-4",
+              "label": "SOA面向服务架构与微服务",
+              "children": [
+                {
+                  "id": "ch3-4-4-1",
+                  "label": "① SOA核心理念：一切皆服务，将应用拆分为独立服务经标准协议接口交互，强调自治、可重用性与松耦合（搭积木）"
+                },
+                {
+                  "id": "ch3-4-4-2",
+                  "label": "② 单体架构对比：传统单体是所有鸡蛋放一个篮子（简单但风险集中难扩展）；SOA是分篮存放协同工作，稳健灵活"
+                },
+                {
+                  "id": "ch3-4-4-3",
+                  "label": "③ 微服务（Microservices）演进：由SOA演进衍生，拆分更细粒度独立，配合容器技术极易实现独立部署与弹性伸缩"
+                }
+              ]
+            },
+            {
+              "id": "ch3-4-5",
+              "label": "容器化与智能编排平台",
+              "children": [
+                {
+                  "id": "ch3-4-5-1",
+                  "label": "① Docker容器化（2013发布）：相比传统虚拟机更轻量敏捷，打包应用及依赖环境实现跨平台快速一致部署"
+                },
+                {
+                  "id": "ch3-4-5-2",
+                  "label": "② Kubernetes（K8s）编排：管理云端容器化应用的智能平台，实现自动化部署、故障自愈、自动扩缩容与资源调度"
+                }
+              ]
+            },
+            {
+              "id": "ch3-4-6",
+              "label": "云计算里程碑与未来四大方向",
+              "children": [
+                {
+                  "id": "ch3-4-6-1",
+                  "label": "① 关键年份里程碑：1965虚拟化→1999 Salesforce开启SaaS→2006 AWS S3/EC2与Eric Schmidt首提云计算→2011 NIST标准→2022 MaaS爆发"
+                },
+                {
+                  "id": "ch3-4-6-2",
+                  "label": "② 边缘计算+云计算协同：将计算下沉至数据生成源头，实现即时处理、降延迟、减网络负担并增强隐私（非取代云）"
+                },
+                {
+                  "id": "ch3-4-6-3",
+                  "label": "③ 其他三大趋势：更高的安全隐私保护与智能运维管理、注重能效环保的绿色云计算，以及量子计算与云计算融合"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch3-5",
+          "label": "3.5 金融云四大领域应用与安全",
+          "note": "<strong>简答案例库：</strong>银行（工行金融云/百信银行）、证券（富途证券）、保险（众安保险）、支付（银联云）。",
+          "children": [
+            {
+              "id": "ch3-5-1",
+              "label": "银行业金融云应用（工行与百信）",
+              "tag": {
+                "type": "star",
+                "text": "案例库"
+              },
+              "children": [
+                {
+                  "id": "ch3-5-1-1",
+                  "label": "① 资产负债中间三线赋能：云端信贷审批与风控（资产）、数字化营销与反洗钱（负债）、跨境支付智能投顾与开放银行API（中间）"
+                },
+                {
+                  "id": "ch3-5-1-2",
+                  "label": "② 工行金融云：基于OpenStack自研覆盖IaaS/PaaS/SaaS三层，两地三中心分钟级调度+容器秒级伸缩，抗数万笔/秒峰值"
+                },
+                {
+                  "id": "ch3-5-1-3",
+                  "label": "③ 中信百信银行：首家独立法人直销银行，基于百度智能云建私有云与百信金融大脑，开放超3000个API对接近400场景"
+                }
+              ]
+            },
+            {
+              "id": "ch3-5-2",
+              "label": "证券业金融云应用（富途证券）",
+              "children": [
+                {
+                  "id": "ch3-5-2-1",
+                  "label": "① 核心赋能场景：如阿里云行情接入Tick级超低时延数据，分布式架构支撑高频交易与AI交易机器人，弹性抗开盘高峰"
+                },
+                {
+                  "id": "ch3-5-2-2",
+                  "label": "② 富途证券案例：依托腾讯云建设金融专有云应对高并发交易，定制DDoS攻击防护与协同防御方案，峰扩谷缩降IT成本"
+                }
+              ]
+            },
+            {
+              "id": "ch3-5-3",
+              "label": "保险业金融云应用（众安保险）",
+              "tag": {
+                "type": "star",
+                "text": "案例库"
+              },
+              "children": [
+                {
+                  "id": "ch3-5-3-1",
+                  "label": "① 全链路赋能：支撑精准定价快速核保，并用OCR光学字符识别结合深度学习自动审核医疗理赔单据，实现自动化赔付"
+                },
+                {
+                  "id": "ch3-5-3-2",
+                  "label": "② 众安保险案例：首家互联网险企，核心系统搭阿里云实现监管数据实时对接与两地三中心秒级灾备，快推运动险宠物险"
+                }
+              ]
+            },
+            {
+              "id": "ch3-5-4",
+              "label": "支付领域上云应用（银联云）",
+              "children": [
+                {
+                  "id": "ch3-5-4-1",
+                  "label": "① 三侧协同上云：银行侧实时防欺诈，收单侧靠智能路由分发与商户门户，清算侧加速跨行结算并做多地域备份与API标准化"
+                },
+                {
+                  "id": "ch3-5-4-2",
+                  "label": "② 中国银联银联云：2020年推出，采用多地多中心智网互联方案，强调软硬件全栈自主可控，支撑云闪付无卡便捷支付"
+                }
+              ]
+            },
+            {
+              "id": "ch3-5-5",
+              "label": "金融云安全合规与灾备挑战",
+              "children": [
+                {
+                  "id": "ch3-5-5-1",
+                  "label": "① 安全与连续性：防范云端数据泄露与DDoS攻击，依赖两地三中心或多地多中心实现极端故障下的秒级灾备切换"
+                },
+                {
+                  "id": "ch3-5-5-2",
+                  "label": "② 自主可控与合规绿色：强调全栈自主可控并以多云/混合云防供应商锁定，满足监管实时审计与SLA，向绿色云计算演进"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch4",
+      "side": "left",
+      "short": "04 人工智能",
+      "color": "#4f46e5",
+      "label": "第4讲 核心技术：人工智能",
+      "tag": {
+        "type": "hot",
+        "text": "ABCD核心"
+      },
+      "note": "<strong>本讲重点：</strong>ANI/AGI/ASI分类、多峰多谷历程、五大核心关键技术类比人类能力、机器学习四分类、神经网络三层结构、伦理幻觉。",
+      "children": [
+        {
+          "id": "ch4-1",
+          "label": "4.1 AI定义、分类与演进历程",
+          "note": "<strong>两大高频判断坑：</strong>① AI最终追求超越人类的超级智能；② AlphaGo虽强仍属弱人工智能（ANI），缺乏泛化能力。",
+          "children": [
+            {
+              "id": "ch4-1-1",
+              "label": "人工智能定义与超级智能目标",
+              "tag": {
+                "type": "trap",
+                "text": "判断陷阱"
+              },
+              "children": [
+                {
+                  "id": "ch4-1-1-1",
+                  "label": "① 官方定义：通过计算机系统模仿、增强、扩展和超越人类智能的计算机分支，在ABCD中承担核心决策分析职能"
+                },
+                {
+                  "id": "ch4-1-1-2",
+                  "label": "② 终极追求陷阱：AI绝不仅仅满足于模仿人类，其最终追求的是全面超越人类的超级智能（ASI）"
+                }
+              ]
+            },
+            {
+              "id": "ch4-1-2",
+              "label": "AI按能力分类（ANI至ASI）",
+              "tag": {
+                "type": "hot",
+                "text": "高频必背"
+              },
+              "children": [
+                {
+                  "id": "ch4-1-2-1",
+                  "label": "① 弱人工智能（ANI）：已实现并广泛商用，专注特定任务但缺乏泛化能力，如AlphaGo、语音助手、推荐系统"
+                },
+                {
+                  "id": "ch4-1-2-2",
+                  "label": "② 强人工智能（AGI）：可执行人类任何智力任务并跨领域迁移学习，属当前研究热点但仍面临巨大技术挑战"
+                },
+                {
+                  "id": "ch4-1-2-3",
+                  "label": "③ 超人工智能（ASI）：在几乎所有认知与创造任务上远超最聪明人类且可自我进化，处于理论探讨与伦理警示阶段"
+                }
+              ]
+            },
+            {
+              "id": "ch4-1-3",
+              "label": "AI按功能分类（反应式至自我意识）",
+              "children": [
+                {
+                  "id": "ch4-1-3-1",
+                  "label": "① 反应式AI：仅基于当前输入反应，不存过去经验也不预测，典型代表为下国际象棋的IBM深蓝（Deep Blue）"
+                },
+                {
+                  "id": "ch4-1-3-2",
+                  "label": "② 有限记忆AI：可利用短暂历史数据优化即时决策，典型代表为预测路况交通的自动驾驶汽车"
+                },
+                {
+                  "id": "ch4-1-3-3",
+                  "label": "③ 心智理论与自我意识AI：前者理解人类动机情感（初步探索阶段）；后者意识到自身存在与内部状态（科幻范畴）"
+                }
+              ]
+            },
+            {
+              "id": "ch4-1-4",
+              "label": "发展历程（六阶段与三次浪潮）",
+              "tag": {
+                "type": "trap",
+                "text": "多峰多谷"
+              },
+              "children": [
+                {
+                  "id": "ch4-1-4-1",
+                  "label": "① 起步与第一次AI冬天：1956年达特茅斯会议提出AI；首次浪潮靠逻辑推理，1973年莱特希尔报告批评后遇首次寒冬"
+                },
+                {
+                  "id": "ch4-1-4-2",
+                  "label": "② 专家系统与第二次低谷：1980s专家系统（DENDRAL）兴起，1986年Hinton引入反向传播；因知识获取成本高再入低谷"
+                },
+                {
+                  "id": "ch4-1-4-3",
+                  "label": "③ 深度学习第三次浪潮：IBM深蓝胜卡斯帕罗夫→2012 AlexNet突破→AlphaGo胜李世石→2024 Hopfield与Hinton获诺贝尔物理学奖"
+                }
+              ]
+            },
+            {
+              "id": "ch4-1-5",
+              "label": "AI三大技术层次（金字塔）",
+              "children": [
+                {
+                  "id": "ch4-1-5-1",
+                  "label": "① 计算智能（基石）：在数字世界处理数据规则（神经网络、进化计算、SVM），擅长不确定性计算但缺乏深层理解"
+                },
+                {
+                  "id": "ch4-1-5-2",
+                  "label": "② 感知智能（感官）：模拟视觉听觉触觉与物理世界交互（CV能看、语音能听），仍较依赖预设规则与模式识别"
+                },
+                {
+                  "id": "ch4-1-5-3",
+                  "label": "③ 认知智能（高级）：模拟理解、推理、记忆与自主决策，能解决复杂非结构化问题并适应新情境（如医疗法律诊断）"
+                }
+              ]
+            },
+            {
+              "id": "ch4-1-6",
+              "label": "人工智能未来四大发展趋势",
+              "children": [
+                {
+                  "id": "ch4-1-6-1",
+                  "label": "① 技术深化融合：从ANI迈向AGI认知智能，发展多模态学习、量子计算结合AI（Quantum AI）与具身智能（Embodied AI）"
+                },
+                {
+                  "id": "ch4-1-6-2",
+                  "label": "② 行业普及与伦理法规：拓展智能金融、医疗与AI for Science，同步完善数据安全、隐私保护与算法伦理法律框架"
+                },
+                {
+                  "id": "ch4-1-6-3",
+                  "label": "③ 人机交互革命：情感计算使AI理解人类情绪，脑机接口（BCI）开辟直接神经交互的全新人机协作方式"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch4-2",
+          "label": "4.2 AI七大关键技术（人类能力类比）",
+          "tag": {
+            "type": "hot",
+            "text": "核心必背"
+          },
+          "note": "<strong>五大核心一对一类比：</strong>ML=学习归纳，KG=记忆推理，NLP=听懂能说，HMI=沟通协作，CV=能看；补充生物识别与AR/VR。",
+          "children": [
+            {
+              "id": "ch4-2-1",
+              "label": "知识图谱（记忆与逻辑推理）",
+              "children": [
+                {
+                  "id": "ch4-2-1-1",
+                  "label": "① 定义与基本单元：结构化语义知识库，由实体、关系、属性构成，基本单元为实体—关系—实体三元组"
+                },
+                {
+                  "id": "ch4-2-1-2",
+                  "label": "② 两种构建方式：自顶向下（先定本体模式再填充）与自底向上（从非结构化数据自动抽取实体关系），含六大维护技术"
+                },
+                {
+                  "id": "ch4-2-1-3",
+                  "label": "③ 金融应用案例：分析企业复杂股东结构与关联交易网络，精准预警团伙欺诈与隐性关联信贷违约风险"
+                }
+              ]
+            },
+            {
+              "id": "ch4-2-2",
+              "label": "自然语言处理NLP（听懂与能说）",
+              "tag": {
+                "type": "star",
+                "text": "皇冠明珠"
+              },
+              "children": [
+                {
+                  "id": "ch4-2-2-1",
+                  "label": "① 地位与演进：被誉为AI技术皇冠上的明珠，从1950s规则法→乔姆斯基生成语法→统计与机器学习→Transformer（BERT/ChatGPT）"
+                },
+                {
+                  "id": "ch4-2-2-2",
+                  "label": "② 核心任务与金融应用：覆盖分词、句法语义分析、机器翻译、情感分析与文本生成，赋能智能客服、研报生成与合同审查"
+                }
+              ]
+            },
+            {
+              "id": "ch4-2-3",
+              "label": "人机交互HMI与HCI（沟通协作）",
+              "children": [
+                {
+                  "id": "ch4-2-3-1",
+                  "label": "① 概念辨析：HMI研究人与广义机器的友好交互；HCI更侧重人与计算机交互式计算系统的设计与用户体验评估"
+                },
+                {
+                  "id": "ch4-2-3-2",
+                  "label": "② 交互形态与要素：涵盖GUI、触控、语音、情感、体感与脑机多模态交互，坚持以用户为中心设计并融入NLP与感知技术"
+                }
+              ]
+            },
+            {
+              "id": "ch4-2-4",
+              "label": "计算机视觉CV（能看与图像理解）",
+              "children": [
+                {
+                  "id": "ch4-2-4-1",
+                  "label": "① 核心机制与八大任务：用传统图像处理与深度学习解析图像视频，涵盖特征提取、分类、目标检测、语义分割、跟踪与GAN生成"
+                },
+                {
+                  "id": "ch4-2-4-2",
+                  "label": "② 金融典型应用：车险理赔中自动识别车辆损伤照片精准定损，以及OCR证件与票据信息自动提取录入"
+                }
+              ]
+            },
+            {
+              "id": "ch4-2-5",
+              "label": "生物特征识别（身份锚定）",
+              "children": [
+                {
+                  "id": "ch4-2-5-1",
+                  "label": "① 识别依据与四步流程：基于人体固有生理特征（指纹、虹膜、人脸、DNA）或行为特征（步态、声纹），经采集→提取→存储→匹配"
+                },
+                {
+                  "id": "ch4-2-5-2",
+                  "label": "② 金融分级应用：人脸识别用于远程开户登录，指纹用于手机银行支付验证，高安全性的虹膜识别用于大额或金库级核验"
+                }
+              ]
+            },
+            {
+              "id": "ch4-2-6",
+              "label": "增强现实AR与虚拟现实VR（XR）",
+              "tag": {
+                "type": "trap",
+                "text": "易混区分"
+              },
+              "children": [
+                {
+                  "id": "ch4-2-6-1",
+                  "label": "① 增强现实（AR）：在真实世界基础上实时叠加虚拟信息并做三维空间定位（如Pokemon Go），并非隔绝现实"
+                },
+                {
+                  "id": "ch4-2-6-2",
+                  "label": "② 虚拟现实（VR）：创造完全由计算机生成的虚拟世界并实现感官隔离替代（如飞行模拟），二者截然不同但同属扩展现实XR"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch4-3",
+          "label": "4.3 机器学习原理与四大分类",
+          "tag": {
+            "type": "hot",
+            "text": "核心必背"
+          },
+          "note": "<strong>分类辨析：</strong>监督=带标签；无监督=无标签（K-means/PCA）；半监督=少标签+多无标签；强化=环境交互最大化累积奖励。",
+          "children": [
+            {
+              "id": "ch4-3-1",
+              "label": "机器学习核心概念与本质思想",
+              "children": [
+                {
+                  "id": "ch4-3-1-1",
+                  "label": "① 核心定义：AI底层基石，让计算机在没有明确编程（explicitly programmed）的情况下通过经验数据学习改善预测行为"
+                },
+                {
+                  "id": "ch4-3-1-2",
+                  "label": "② 本质思想与类比：非死记硬背个例，而是归纳特征规律以泛化判断未知新数据，如垃圾邮件分类或凭经验挑选好西瓜"
+                }
+              ]
+            },
+            {
+              "id": "ch4-3-2",
+              "label": "机器学习六步工作流",
+              "children": [
+                {
+                  "id": "ch4-3-2-1",
+                  "label": "① 前三步准备：数据收集 → 数据预处理（清洗、填缺失、归一化与特征工程） → 按任务性质选定算法模型"
+                },
+                {
+                  "id": "ch4-3-2-2",
+                  "label": "② 模型训练与评估：用梯度下降等优化参数降误差，靠验证集与损失函数测泛化能力，并用交叉验证微调超参数"
+                },
+                {
+                  "id": "ch4-3-2-3",
+                  "label": "③ 模型部署上线：将验证泛化能力良好的最终模型部署至真实金融业务生产环境持续预测服务"
+                }
+              ]
+            },
+            {
+              "id": "ch4-3-3",
+              "label": "监督学习（Supervised Learning）",
+              "tag": {
+                "type": "star",
+                "text": "必背"
+              },
+              "children": [
+                {
+                  "id": "ch4-3-3-1",
+                  "label": "① 核心机制：在带标签（labelled）数据集上训练，学习输入特征到输出标签的映射关系，用于分类与回归预测"
+                },
+                {
+                  "id": "ch4-3-3-2",
+                  "label": "② 代表算法与应用：线性回归、逻辑回归、SVM、决策树、随机森林与神经网络，广泛用于信用违约评分与反欺诈识别"
+                }
+              ]
+            },
+            {
+              "id": "ch4-3-4",
+              "label": "无监督学习（Unsupervised Learning）",
+              "tag": {
+                "type": "star",
+                "text": "必背"
+              },
+              "children": [
+                {
+                  "id": "ch4-3-4-1",
+                  "label": "① 核心机制：使用未标记（unlabeled）数据（避坑：同样需要海量数据），自主发现数据内在结构与隐藏模式"
+                },
+                {
+                  "id": "ch4-3-4-2",
+                  "label": "② 代表算法与应用：K-means聚类（顾客细分）、主成分分析PCA（特征降维）、分层聚类与商品关联规则学习"
+                }
+              ]
+            },
+            {
+              "id": "ch4-3-5",
+              "label": "半监督学习（Semi-supervised Learning）",
+              "children": [
+                {
+                  "id": "ch4-3-5-1",
+                  "label": "① 核心机制：结合少量标记数据与大量未标记数据共同训练，在人工标注成本高或标签稀缺时显著提升性能"
+                },
+                {
+                  "id": "ch4-3-5-2",
+                  "label": "② 代表算法与应用：标签传播算法（LPA）与生成对抗网络（GANs），常用于金融海量文本分类与图像分类场景"
+                }
+              ]
+            },
+            {
+              "id": "ch4-3-6",
+              "label": "强化学习（Reinforcement Learning）",
+              "children": [
+                {
+                  "id": "ch4-3-6-1",
+                  "label": "① 核心机制：无需静态标签，智能体通过与环境不断试错交互获取反馈，学习最优行动策略以最大化长期累积奖励"
+                },
+                {
+                  "id": "ch4-3-6-2",
+                  "label": "② 代表算法与应用：Q-learning、深度Q网络（DQN）与策略梯度法，应用于AlphaGo博弈、机器人控制、自动驾驶与量化调仓"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch4-4",
+          "label": "4.4 神经网络基本结构与深度学习",
+          "tag": {
+            "type": "hot",
+            "text": "纪要点名"
+          },
+          "note": "<strong>核心闭环：</strong>前向传播出预测 → 损失函数算误差 → 反向传播沿梯度反方向调权重偏置；激活函数核心是引入<strong>非线性</strong>。",
+          "children": [
+            {
+              "id": "ch4-4-1",
+              "label": "神经网络三层基本结构",
+              "tag": {
+                "type": "hot",
+                "text": "必背"
+              },
+              "children": [
+                {
+                  "id": "ch4-4-1-1",
+                  "label": "① 输入层（Input Layer）：模仿人脑神经元连接，负责接收图像像素或文本特征向量，每神经元对应一个输入特征"
+                },
+                {
+                  "id": "ch4-4-1-2",
+                  "label": "② 隐藏层（Hidden Layers）：对输入做多层非线性计算与特征转换，层数与神经元数量随问题复杂度动态设计"
+                },
+                {
+                  "id": "ch4-4-1-3",
+                  "label": "③ 输出层（Output Layer）：输出最终决策结果，回归预测任务输出单个连续值，多分类任务可输出多个类别概率"
+                }
+              ]
+            },
+            {
+              "id": "ch4-4-2",
+              "label": "神经网络核心组件（权重与激活函数）",
+              "tag": {
+                "type": "trap",
+                "text": "非线性考点"
+              },
+              "children": [
+                {
+                  "id": "ch4-4-2-1",
+                  "label": "① 权重（Weighted Edges）与偏置（Bias）：权重决定连接强度与输入重要性，偏置项用于调节神经元的激活阈值"
+                },
+                {
+                  "id": "ch4-4-2-2",
+                  "label": "② 激活函数（Activation Function）：将非线性引入网络使其能学习复杂模式（避坑：非保持线性），常见sigmoid、ReLU、tanh"
+                }
+              ]
+            },
+            {
+              "id": "ch4-4-3",
+              "label": "神经网络六步迭代工作原理",
+              "children": [
+                {
+                  "id": "ch4-4-3-1",
+                  "label": "① 前向传播（Feedforward）：输入乘权重汇总加偏置，经激活函数非线性输出，从输入层经隐藏层逐层传至输出层"
+                },
+                {
+                  "id": "ch4-4-3-2",
+                  "label": "② 损失函数（Loss Function）：量化比较网络预测输出与真实标签之间的误差大小，作为模型优化的客观标尺"
+                },
+                {
+                  "id": "ch4-4-3-3",
+                  "label": "③ 反向传播（Backpropagation）与迭代：计算损失对各权重梯度，沿梯度反方向更新权重偏置，反复迭代至性能达标"
+                }
+              ]
+            },
+            {
+              "id": "ch4-4-4",
+              "label": "深度学习核心特征与优缺点",
+              "tag": {
+                "type": "trap",
+                "text": "黑箱子集"
+              },
+              "children": [
+                {
+                  "id": "ch4-4-4-1",
+                  "label": "① 定位与两大特征：是机器学习的子集，拥有多个深度隐藏层，最大优势是自动特征提取（大幅减少人工特征工程）"
+                },
+                {
+                  "id": "ch4-4-4-2",
+                  "label": "② 代表架构：CNN（卷积神经网络）专攻图像识别，RNN（循环神经网络）与Transformer主攻自然语言处理"
+                },
+                {
+                  "id": "ch4-4-4-3",
+                  "label": "③ 三大突出缺点：计算资源需求极高、模型训练时间长、可解释性极差（算法黑箱），金融落地不可盲从全自动黑箱"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch4-5",
+          "label": "4.5 大模型、生成式AI与伦理监管",
+          "children": [
+            {
+              "id": "ch4-5-1",
+              "label": "大模型与生成式AI金融应用",
+              "children": [
+                {
+                  "id": "ch4-5-1-1",
+                  "label": "① 技术底座：依托Transformer深度学习架构（代表BERT、ChatGPT）及GANs生成模型，实现高质量文本与图像生成"
+                },
+                {
+                  "id": "ch4-5-1-2",
+                  "label": "② 金融落地与能力要求：证券业用于自动生成市场研报与模拟交易策略提效；学生需掌握人机协作、文本与量化分析思想"
+                }
+              ]
+            },
+            {
+              "id": "ch4-5-2",
+              "label": "AI伦理四大核心风险",
+              "tag": {
+                "type": "trap",
+                "text": "双刃剑"
+              },
+              "children": [
+                {
+                  "id": "ch4-5-2-1",
+                  "label": "① AI幻觉问题：大模型可能输出看似流畅专业实则虚假错误的内容，在金融投研与信贷风控中易引发严重决策误判"
+                },
+                {
+                  "id": "ch4-5-2-2",
+                  "label": "② 算法黑箱与算法歧视：深度模型缺乏可解释性导致问责难，训练数据偏差会固化对特定群体的信贷歧视或定价不公"
+                },
+                {
+                  "id": "ch4-5-2-3",
+                  "label": "③ 隐私与密码学安全警示：海量敏感金融数据面临泄露风险；复习纪要点名两大AI公司违规研究密码学属重大监管红线"
+                }
+              ]
+            },
+            {
+              "id": "ch4-5-3",
+              "label": "AI安全治理框架与监管科技",
+              "children": [
+                {
+                  "id": "ch4-5-3-1",
+                  "label": "① 双刃剑治理原则：坚持技术服务正道正义与普惠金融，金融机构与监管层协同发展监管科技（RegTech）提升透明度"
+                },
+                {
+                  "id": "ch4-5-3-2",
+                  "label": "② 前沿政策框架：对标2026人工智能安全治理框架3.0版、2025全球治理行动计划及国务院深入实施人工智能+行动意见"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch4-6",
+          "label": "4.6 人工智能在金融领域的应用案例",
+          "children": [
+            {
+              "id": "ch4-6-1",
+              "label": "银行业AI典型应用场景",
+              "children": [
+                {
+                  "id": "ch4-6-1-1",
+                  "label": "① 前台交互与身份核验：线上NLP智能客服24/7应答、线下大堂引导机器人，以及人脸/指纹/虹膜分级生物识别验证"
+                },
+                {
+                  "id": "ch4-6-1-2",
+                  "label": "② 中台风控与财富营销：机器学习智能风控与反诈预警异常交易、智能投顾动态配置资产、用户画像精准智能营销"
+                },
+                {
+                  "id": "ch4-6-1-3",
+                  "label": "③ 后台智能审计与办公：自动化采集审计证据提效，结合岗位胜任力模型与网点人流视觉分析辅助经营管理决策"
+                }
+              ]
+            },
+            {
+              "id": "ch4-6-2",
+              "label": "证券业AI应用（Wealthfront与FICO）",
+              "tag": {
+                "type": "star",
+                "text": "案例库"
+              },
+              "children": [
+                {
+                  "id": "ch4-6-2-1",
+                  "label": "① 智能投顾案例（Wealthfront）：融合大数据、机器学习与现代资产组合理论，提供个性化配置、自动跟踪与定期再平衡"
+                },
+                {
+                  "id": "ch4-6-2-2",
+                  "label": "② 智能风控案例（FICO）：美国个人消费信用评估标杆，利用行为大数据与AI机器学习风控模型实时反欺诈与信用评估"
+                },
+                {
+                  "id": "ch4-6-2-3",
+                  "label": "③ 投研与运维赋能：覆盖智能客服、智能投研挖掘投资机会、智能运维降人工干预，以及生成式AI辅助研报与策略模拟"
+                }
+              ]
+            },
+            {
+              "id": "ch4-6-3",
+              "label": "保险业AI典型应用场景",
+              "children": [
+                {
+                  "id": "ch4-6-3-1",
+                  "label": "① 智能理赔与定损反欺诈：人脸语音核身+OCR提证件+大数据筛骗保；车险靠图像识别分析车辆损伤照片实现即时精准赔付"
+                },
+                {
+                  "id": "ch4-6-3-2",
+                  "label": "② 自动核保与动态定价：自动分析医疗记录核保与审单，结合客户健康行为习惯实现个性化定价与保费动态调整"
+                },
+                {
+                  "id": "ch4-6-3-3",
+                  "label": "③ 渠道革新：提供24/7 NLP智能客服与个性化产品推荐，推动无中介化产品推广以减少对传统保险代理人的依赖"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch5",
+      "side": "right",
+      "short": "05 区块链",
+      "color": "#0d9488",
+      "label": "第5讲 金融科技的核心技术——区块链",
+      "tag": {
+        "type": "hot",
+        "text": "🔥 核心重点"
+      },
+      "note": "<strong>考情定位：</strong>ABCD四大核心技术压轴章，侧重技术原理与思想（idea），不考代码推导。核心价值是<strong>建立信任、传播价值</strong>。",
+      "children": [
+        {
+          "id": "ch5-1",
+          "label": "5.1 本质定义、核心价值与四大特性",
+          "note": "<strong>简答四步法：</strong>本质（去中心化账本）+ 结构（区块哈希链）+ 价值（去中介建信任）+ 案例（比特币/树图RWA）。",
+          "children": [
+            {
+              "id": "ch5-1-1",
+              "label": "区块链的本质定义",
+              "tag": {
+                "type": "star",
+                "text": "必背"
+              },
+              "children": [
+                {
+                  "id": "ch5-1-1-1",
+                  "label": "① 狭义定义：按时间顺序以加密哈希链接区块的分布式账本，确保数据安全与历史记录不可更改"
+                },
+                {
+                  "id": "ch5-1-1-2",
+                  "label": "② 广义定义：无中心、集体维护的分布式数据库，依托P2P网络节点验证存储，全程留痕且可追溯"
+                },
+                {
+                  "id": "ch5-1-1-3",
+                  "label": "③ 链式结构比喻：如无限长火车，各区块含前块哈希值、时间戳与交易数据，改一节即断后续整链"
+                },
+                {
+                  "id": "ch5-1-1-4",
+                  "label": "④ 思想源头：1990年Haber等提时间戳哈希链，2008年中本聪正式提出区块链并用于比特币"
+                }
+              ]
+            },
+            {
+              "id": "ch5-1-2",
+              "label": "区块链的核心价值与RWA案例",
+              "tag": {
+                "type": "hot",
+                "text": "高频简答"
+              },
+              "children": [
+                {
+                  "id": "ch5-1-2-1",
+                  "label": "① ABCD分工定位：云计算供算力、大数据供数据、AI做决策，区块链核心在于建立信任与传播价值"
+                },
+                {
+                  "id": "ch5-1-2-2",
+                  "label": "② 根本问题与四要素：以数据块存证、密码学防篡改、分布式抗单点故障、共识机制实现激励相容"
+                },
+                {
+                  "id": "ch5-1-2-3",
+                  "label": "③ 信用重塑：打造可信的数据信用与物的信用，有效缓解中小企业信用不透明导致的融资难题"
+                },
+                {
+                  "id": "ch5-1-2-4",
+                  "label": "④ 我国首个公链RWA案例：树图联合蚂蚁数科与巡鹰集团，将4000个换电柜资产上链并在香港合规发行"
+                }
+              ]
+            },
+            {
+              "id": "ch5-1-3",
+              "label": "区块链平台五层架构",
+              "children": [
+                {
+                  "id": "ch5-1-3-1",
+                  "label": "① 数据层与网络层：数据层以哈希与数字签名加密存区块；网络层采用P2P架构负责节点通信与同步"
+                },
+                {
+                  "id": "ch5-1-3-2",
+                  "label": "② 共识层（核心层）：通过PoW、PoS、DPoS等算法使分布式节点就交易有效性达成一致，防止双花"
+                },
+                {
+                  "id": "ch5-1-3-3",
+                  "label": "③ 合约层与应用层：合约层封装自动执行的智能合约代码；应用层面向用户提供DApp与交互界面"
+                },
+                {
+                  "id": "ch5-1-3-4",
+                  "label": "④ 补充激励层：虽常不单列但至关重要，通过挖矿奖励等经济激励机制保障节点诚实维护账本"
+                }
+              ]
+            },
+            {
+              "id": "ch5-1-4",
+              "label": "区块链四大核心特性",
+              "tag": {
+                "type": "hot",
+                "text": "必考"
+              },
+              "note": "<strong>防踩坑：</strong>不可篡改≠绝对物理不可改，而是重算后续区块成本极高在现实中几乎不可能；透明≠身份公开，而是伪匿名。",
+              "children": [
+                {
+                  "id": "ch5-1-4-1",
+                  "label": "① 去中心化：不依赖单一中心机构，多节点共同维护账本，消除单点故障并增强系统韧性"
+                },
+                {
+                  "id": "ch5-1-4-2",
+                  "label": "② 不可篡改性：区块通过哈希链式紧扣，修改历史记录需重算后续全部区块，经济与算力成本极高"
+                },
+                {
+                  "id": "ch5-1-4-3",
+                  "label": "③ 透明性：交易记录对全网公开可见、全程留痕可追溯，同时借助公钥地址与密码学保护隐私"
+                },
+                {
+                  "id": "ch5-1-4-4",
+                  "label": "④ 安全性与无信任要求：结合哈希、非对称加密与共识机制抵御欺诈，无需信任第三方中介即可交易"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch5-2",
+          "label": "5.2 比特币原理与区块链演进",
+          "children": [
+            {
+              "id": "ch5-2-1",
+              "label": "比特币交易四步流程",
+              "children": [
+                {
+                  "id": "ch5-2-1-1",
+                  "label": "① 创建与签名：用户填接收方公钥地址与金额，用自身私钥数字签名，不泄露私钥即可证所有权"
+                },
+                {
+                  "id": "ch5-2-1-2",
+                  "label": "② 广播与验证：交易广播至全网矿工，依次核验签名有效性、链上余额充足性及是否发生双花"
+                },
+                {
+                  "id": "ch5-2-1-3",
+                  "label": "③ 打包与竞争：有效交易入交易池mempool，矿工打包区块并竞争PoW数学难题以争夺记账权"
+                },
+                {
+                  "id": "ch5-2-1-4",
+                  "label": "④ 确认与奖励：新区块获全网验证上链后持续累积确认，胜出矿工赚取新币区块奖励与交易手续费"
+                }
+              ]
+            },
+            {
+              "id": "ch5-2-2",
+              "label": "工作量证明PoW挖矿机制",
+              "tag": {
+                "type": "star",
+                "text": "高频"
+              },
+              "children": [
+                {
+                  "id": "ch5-2-2-1",
+                  "label": "① 区块头构造：包含前区块哈希值、本区块交易哈希值、随机数Nonce以及当前网络难度目标"
+                },
+                {
+                  "id": "ch5-2-2-2",
+                  "label": "② 暴力试错机制：矿工投入海量算力与电力不断更换Nonce，直至区块头哈希值小于等于难度目标"
+                },
+                {
+                  "id": "ch5-2-2-3",
+                  "label": "③ 核心特征（避坑）：呈现难于计算、易于验证，解难题耗巨量算力但他节点仅算一次哈希即可核验"
+                },
+                {
+                  "id": "ch5-2-2-4",
+                  "label": "④ 信任引擎本质：将电力与硬件等物理世界成本转化为数字世界安全，使诚实记账收益远高于作恶"
+                }
+              ]
+            },
+            {
+              "id": "ch5-2-3",
+              "label": "比特币难度调控与稀缺性",
+              "tag": {
+                "type": "trap",
+                "text": "数字考点"
+              },
+              "children": [
+                {
+                  "id": "ch5-2-3-1",
+                  "label": "① 出块速度调控：为平衡安全与效率，比特币平均每10分钟出块一次，随全网算力动态调整难度目标"
+                },
+                {
+                  "id": "ch5-2-3-2",
+                  "label": "② 总量恒定机制：通过区块奖励发行并制造数字稀缺性，总量恒定2100万枚，预计约2140年全部挖完"
+                },
+                {
+                  "id": "ch5-2-3-3",
+                  "label": "③ 制度巧妙之处：以非对称密码学与经济激励取代中心化机构，在不可信网络中实现伪匿名价值交换"
+                }
+              ]
+            },
+            {
+              "id": "ch5-2-4",
+              "label": "区块链1.0至3.0三阶段演进",
+              "children": [
+                {
+                  "id": "ch5-2-4-1",
+                  "label": "① 区块链1.0（2008–2013）：加密货币阶段，聚焦去中心化电子支付，代表为比特币、莱特币、瑞波币"
+                },
+                {
+                  "id": "ch5-2-4-2",
+                  "label": "② 区块链2.0（2013–2015）：智能合约阶段，以太坊引入智能合约，支持自动协议与DApp"
+                },
+                {
+                  "id": "ch5-2-4-3",
+                  "label": "③ 区块链3.0（2015–至今）：大规模应用阶段，步入可编程社会与价值互联网，延伸至政务医疗及DAO"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch5-3",
+          "label": "5.3 区块链四大类型选型",
+          "note": "<strong>选型口诀：</strong>开放币选公链，内审私密选私链，银行跨机构B2B必选联盟链，分层兼顾选混合链。",
+          "children": [
+            {
+              "id": "ch5-3-1",
+              "label": "公有链（Public Blockchain）",
+              "children": [
+                {
+                  "id": "ch5-3-1-1",
+                  "label": "① 控制与权限：无单一实体控制，完全开放与完全去中心化，任何节点均可自由读写和验证交易"
+                },
+                {
+                  "id": "ch5-3-1-2",
+                  "label": "② 性能与场景：数据完全透明但速度较慢成本高，适用于加密货币交易与开放式去中心化应用DApp"
+                },
+                {
+                  "id": "ch5-3-1-3",
+                  "label": "③ 代表平台：比特币主链、以太坊以及国内探索实体资产上链的上海树图公链RWA项目"
+                }
+              ]
+            },
+            {
+              "id": "ch5-3-2",
+              "label": "私有链（Private Blockchain）",
+              "children": [
+                {
+                  "id": "ch5-3-2-1",
+                  "label": "① 控制与权限：由单个组织完全掌控准入与写权限，去中心化程度最低但权限与隐私控制最强"
+                },
+                {
+                  "id": "ch5-3-2-2",
+                  "label": "② 性能与场景：交易速度极快且运行成本低，专门适用于企业内部数据库管理、内部审计与高隐私业务"
+                }
+              ]
+            },
+            {
+              "id": "ch5-3-3",
+              "label": "联盟链（Consortium Blockchain）",
+              "tag": {
+                "type": "hot",
+                "text": "高频选型"
+              },
+              "children": [
+                {
+                  "id": "ch5-3-3-1",
+                  "label": "① 控制与权限：介于公链与私链之间，由多个机构共同管理，访问受限且共识由预选节点掌控"
+                },
+                {
+                  "id": "ch5-3-3-2",
+                  "label": "② 典型场景：兼顾效率、隐私与机构间透明，最适合银行间支付清算结算与征信共享等B2B场景"
+                },
+                {
+                  "id": "ch5-3-3-3",
+                  "label": "③ 国内代表平台：FISCO BCOS、长安链、蚂蚁链、百度超级链及征信共享联盟链LinkEye"
+                }
+              ]
+            },
+            {
+              "id": "ch5-3-4",
+              "label": "混合链（Hybrid Blockchain）",
+              "children": [
+                {
+                  "id": "ch5-3-4-1",
+                  "label": "① 架构特征：融合公有链开放大市场与私有链私人俱乐部优势，兼顾透明性、安全性与信息可控性"
+                },
+                {
+                  "id": "ch5-3-4-2",
+                  "label": "② 适用领域：按业务敏感度分层平衡效率与开放性，广泛适用于供应链管理、金融服务、医疗与物联网"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch5-4",
+          "label": "5.4 区块链五大核心技术全栈",
+          "note": "<strong>口径提示：</strong>复习重点讲四大关键技术（DLT、加密、共识、智能合约），课件P57列五大技术（含P2P网络），简答全写最稳。",
+          "children": [
+            {
+              "id": "ch5-4-1",
+              "label": "分布式账本技术（DLT）",
+              "children": [
+                {
+                  "id": "ch5-4-1-1",
+                  "label": "① 核心思想：去中心化多节点共享同步数据库，贯彻数学共识可以取代人类信任的底层理念"
+                },
+                {
+                  "id": "ch5-4-1-2",
+                  "label": "② 隐私保护机制：在账本公开可审计的同时，可结合椭圆曲线加密与零知识证明保护交易双方隐私"
+                },
+                {
+                  "id": "ch5-4-1-3",
+                  "label": "③ 数据结构与流程：经签名创建、共识验证后写入区块或有向无环图DAG，全网同步并永久可审计"
+                }
+              ]
+            },
+            {
+              "id": "ch5-4-2",
+              "label": "P2P点对点网络技术",
+              "children": [
+                {
+                  "id": "ch5-4-2-1",
+                  "label": "① 架构颠覆：打破传统客户端-服务器C-S模型，无中心服务器，每个节点兼具客户端与服务器双重角色"
+                },
+                {
+                  "id": "ch5-4-2-2",
+                  "label": "② 三种组织形式：分为高效检索的结构化P2P、节点自由进出的非结构化P2P及带索引服务器的混合型P2P"
+                },
+                {
+                  "id": "ch5-4-2-3",
+                  "label": "③ 优势与应用：具备可扩展性、高容错稳健性、低成本与隐私保护，用于BitTorrent、比特币及VoIP"
+                }
+              ]
+            },
+            {
+              "id": "ch5-4-3",
+              "label": "对称加密技术",
+              "children": [
+                {
+                  "id": "ch5-4-3-1",
+                  "label": "① 工作原理：通信双方对明文加密与对密文解密均使用同一把密钥，运算简单高效适合大批量数据"
+                },
+                {
+                  "id": "ch5-4-3-2",
+                  "label": "② 痛点与代表算法：最大短板在于密钥安全分发困难，经典代表算法包括DES、3DES与AES"
+                }
+              ]
+            },
+            {
+              "id": "ch5-4-4",
+              "label": "非对称加密与数字签名",
+              "tag": {
+                "type": "trap",
+                "text": "高频易混"
+              },
+              "note": "<strong>小白小红口诀：</strong>保密用<strong>对方公钥</strong>锁、对方私钥开；签名用<strong>自己私钥</strong>签、自己公钥验！",
+              "children": [
+                {
+                  "id": "ch5-4-4-1",
+                  "label": "① 密钥对机制：采用公开的公钥与保密的私钥配对，彻底解决密钥分发难题，代表为RSA、ECC与DH"
+                },
+                {
+                  "id": "ch5-4-4-2",
+                  "label": "② 保密通信流程：小白用小红的公钥加密消息，只有持有对应私钥的小红才能解密读取，旁人无法窃听"
+                },
+                {
+                  "id": "ch5-4-4-3",
+                  "label": "③ 数字签名流程：小白用自己私钥对信息签名，小红用小白公钥验证签名，确保身份真实且内容未被篡改"
+                }
+              ]
+            },
+            {
+              "id": "ch5-4-5",
+              "label": "哈希函数六大特征",
+              "tag": {
+                "type": "hot",
+                "text": "单选必背"
+              },
+              "children": [
+                {
+                  "id": "ch5-4-5-1",
+                  "label": "① 确定性与定长输出：相同输入恒得相同输出；任意大小输入均得固定长度，如SHA-256恒为64字符"
+                },
+                {
+                  "id": "ch5-4-5-2",
+                  "label": "② 极速计算与雪崩效应：正向计算极快；输入仅改一个标点符号即可令输出哈希值面目全非"
+                },
+                {
+                  "id": "ch5-4-5-3",
+                  "label": "③ 不可逆与抗碰撞性：无法由哈希值反推原文，且极难找到两不同输入产生相同哈希（避坑：单向不可逆）"
+                },
+                {
+                  "id": "ch5-4-5-4",
+                  "label": "④ 四大应用场景：广泛用于数据完整性校验、数据库密码哈希存储、数字签名及区块链区块串联"
+                }
+              ]
+            },
+            {
+              "id": "ch5-4-6",
+              "label": "五大主流共识机制",
+              "tag": {
+                "type": "star",
+                "text": "核心对比"
+              },
+              "children": [
+                {
+                  "id": "ch5-4-6-1",
+                  "label": "① PoW工作量证明：比拼哈希算力解难题，高度去中心化且安全，但能耗大确认慢，代表比特币、莱特币"
+                },
+                {
+                  "id": "ch5-4-6-2",
+                  "label": "② PoS权益证明：按持币量与持币时长分配记账权，更节能但易现富者愈富集中化，代表以太坊2.0、Tezos"
+                },
+                {
+                  "id": "ch5-4-6-3",
+                  "label": "③ DPoS委托权益证明：社区投票选代表出块，速度较快但集中度高，代表EOS与BitShares"
+                },
+                {
+                  "id": "ch5-4-6-4",
+                  "label": "④ PBFT实用拜占庭容错：五阶段投票需2/3诚实节点，适私链/联盟链如Hyperledger Fabric"
+                },
+                {
+                  "id": "ch5-4-6-5",
+                  "label": "⑤ PoET流逝时间证明：随机抽签等待时长，先等完者出块，低耗高效，代表Sawtooth"
+                }
+              ]
+            },
+            {
+              "id": "ch5-4-7",
+              "label": "智能合约防跑路机制",
+              "tag": {
+                "type": "hot",
+                "text": "判断简答"
+              },
+              "children": [
+                {
+                  "id": "ch5-4-7-1",
+                  "label": "① 定义与渊源：1994年尼克·萨博提出，是链上满足预设条件即自动强制执行的程序，理念为代码即法律"
+                },
+                {
+                  "id": "ch5-4-7-2",
+                  "label": "② 四大核心特性：具备自动执行无人工干预、部署后不可篡改、条款公开透明及去中心化降本防欺诈"
+                },
+                {
+                  "id": "ch5-4-7-3",
+                  "label": "③ 防卷款跑路机制：资金锁定于链上合约，仅在收货确认或预付核销等履约条件达成后自动划转，杜绝挪用"
+                },
+                {
+                  "id": "ch5-4-7-4",
+                  "label": "④ 四大典型应用：广泛支撑DeFi无中介借贷支付、供应链自动流转结算、透明投票系统与NFT确权"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch5-5",
+          "label": "5.5 数字资产与数字货币体系",
+          "children": [
+            {
+              "id": "ch5-5-1",
+              "label": "非同质化代币（NFT）",
+              "children": [
+                {
+                  "id": "ch5-5-1-1",
+                  "label": "① 数字资产四类：可确权计量流通的数字形式资产，含数字货币类、数据类、数字权益类与数字知识产权类"
+                },
+                {
+                  "id": "ch5-5-1-2",
+                  "label": "② 解决的核心痛点：破解传统数字内容无限复制且无真正所有权的困局，在数字世界创造唯一稀缺性"
+                },
+                {
+                  "id": "ch5-5-1-3",
+                  "label": "③ 三大特征与案例：具唯一标识不可互换、不可分割性及所有权可验证追溯；2021年最贵NFT售9180万美元"
+                }
+              ]
+            },
+            {
+              "id": "ch5-5-2",
+              "label": "广义与狭义数字货币分类",
+              "tag": {
+                "type": "trap",
+                "text": "判断陷阱"
+              },
+              "children": [
+                {
+                  "id": "ch5-5-2-1",
+                  "label": "① 电子货币（非区块链）：法币的电子化形式，如储值卡、银行卡、支付宝与微信支付，依赖传统银行体系"
+                },
+                {
+                  "id": "ch5-5-2-2",
+                  "label": "② 虚拟货币（非区块链）：企业或平台发行的生态内货币，如游戏币与Q币，管理权完全归属发行方"
+                },
+                {
+                  "id": "ch5-5-2-3",
+                  "label": "③ 狭义区块链货币二分：分为去中心化的私人数字货币（比特币、以太币、Libra）与央行发行的CBDC"
+                }
+              ]
+            },
+            {
+              "id": "ch5-5-3",
+              "label": "央行数字货币（CBDC）本质",
+              "tag": {
+                "type": "hot",
+                "text": "必考辨析"
+              },
+              "children": [
+                {
+                  "id": "ch5-5-3-1",
+                  "label": "① 中心化法定属性：由央行发行且直接代表央行负债，与纸币硬币同等法律地位，靠国家信用保币值稳定"
+                },
+                {
+                  "id": "ch5-5-3-2",
+                  "label": "② 两种形态分工：零售型CBDC面向公众与企业日常支付；批发型CBDC专供金融机构银行间结算"
+                },
+                {
+                  "id": "ch5-5-3-3",
+                  "label": "③ 收益与挑战：促普惠金融、降成本并优化货币政策，但面临隐私保护、网络安全及商业银行存款脱媒风险"
+                }
+              ]
+            },
+            {
+              "id": "ch5-5-4",
+              "label": "私人加密货币优缺点",
+              "children": [
+                {
+                  "id": "ch5-5-4-1",
+                  "label": "① 核心优势：依托区块链密码学与点对点网络，具备交易安全性高、全球低成本可及与账本高透明优势"
+                },
+                {
+                  "id": "ch5-5-4-2",
+                  "label": "② 三大显著缺陷：因总量固定无国家背书导致币值剧烈波动、私钥丢失后资产不可寻回且跨境监管难度极大"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch5-6",
+          "label": "5.6 金融六大落地场景与政策风险",
+          "children": [
+            {
+              "id": "ch5-6-1",
+              "label": "跨境支付结算场景（Ripple）",
+              "children": [
+                {
+                  "id": "ch5-6-1-1",
+                  "label": "① 传统痛点：依赖SWIFT等多层代理行清算，流程冗长、手续费昂贵、到账慢且易受中心节点攻击"
+                },
+                {
+                  "id": "ch5-6-1-2",
+                  "label": "② 标杆案例：Ripple网络以原生代币XRP作为桥梁货币，大幅削减中介环节实现几乎实时的跨境换汇"
+                }
+              ]
+            },
+            {
+              "id": "ch5-6-2",
+              "label": "供应链金融场景（双链通）",
+              "children": [
+                {
+                  "id": "ch5-6-2-1",
+                  "label": "① 行业痛点：破解多级供应链间信息不对称、人工验真成本高及末端小微供应商信用难传递的融资困局"
+                },
+                {
+                  "id": "ch5-6-2-2",
+                  "label": "② 标杆案例：蚂蚁双链通将核心企业应收账款上链，支持向二三级供应商拆分转让，实现穿透追溯与增信授信"
+                }
+              ]
+            },
+            {
+              "id": "ch5-6-3",
+              "label": "证券发行交易场景",
+              "children": [
+                {
+                  "id": "ch5-6-3-1",
+                  "label": "① 流程重塑：将多中介开户撮合清结算交割简化为交易创建、全网广播、共识验证与即时完成，防数据造假"
+                },
+                {
+                  "id": "ch5-6-3-2",
+                  "label": "② 三大标杆：Overstock的TØ实时清算、瑞士SIX的SDX追求24/7结算、纳斯达克Linq做私募"
+                }
+              ]
+            },
+            {
+              "id": "ch5-6-4",
+              "label": "保险自动理赔场景（Fizzy）",
+              "children": [
+                {
+                  "id": "ch5-6-4-1",
+                  "label": "① 业务价值：利用链上数据与智能合约降低核保理赔成本、减少信息不对称并有效防范骗保欺诈"
+                },
+                {
+                  "id": "ch5-6-4-2",
+                  "label": "② 标杆案例：安盛保险AXA推出Fizzy航延险平台，航班延误超2小时即由智能合约自动赔付无需人工索赔"
+                }
+              ]
+            },
+            {
+              "id": "ch5-6-5",
+              "label": "征信联盟共享场景（LinkEye）",
+              "children": [
+                {
+                  "id": "ch5-6-5-1",
+                  "label": "① 机制创新：以非对称加密授权与智能合约保障个人数据主权，打破机构信息孤岛并防信用记录篡改"
+                },
+                {
+                  "id": "ch5-6-5-2",
+                  "label": "② 标杆案例：LinkEye征信共享联盟链通过多源数据交叉验证，精准识别并有效遏制行业多头借贷问题"
+                }
+              ]
+            },
+            {
+              "id": "ch5-6-6",
+              "label": "国家政策支持与密码学安全风险",
+              "children": [
+                {
+                  "id": "ch5-6-6-1",
+                  "label": "① 政策与国标：2019年10月政治局集体学习定调，出台工信部意见及国标GB/T 42752-2023"
+                },
+                {
+                  "id": "ch5-6-6-2",
+                  "label": "② 安全双刃剑警示：比特币因私钥与接口被攻破曾暴跌约4万美金，且需警惕AI违规用于密码学破解的监管风险"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch6",
+      "side": "right",
+      "short": "06 现实应用",
+      "color": "#d97706",
+      "label": "第6讲 金融科技的现实应用",
+      "tag": {
+        "type": "star",
+        "text": "特色重点"
+      },
+      "note": "<strong>考情定位：</strong>复习重点点名三大必看：<strong>①数字人民币（e-CNY）</strong>、<strong>②DeFi与三难困境</strong>、<strong>③财富科技（WealthTech）</strong>；亦是25分综合案例题核心素材库。",
+      "children": [
+        {
+          "id": "ch6-1",
+          "label": "6.1 数字货币基础与价值重构",
+          "children": [
+            {
+              "id": "ch6-1-1",
+              "label": "数字货币定义与四大特征",
+              "children": [
+                {
+                  "id": "ch6-1-1-1",
+                  "label": "① 基本定义：以纯电子数据形式存在的货币，无物理形态，涵盖央行发行的CBDC与私人加密货币"
+                },
+                {
+                  "id": "ch6-1-1-2",
+                  "label": "② 系统依赖与高效性：依托计算机网络、区块链或金融科技系统运行，减少中介环节实现即时结算"
+                },
+                {
+                  "id": "ch6-1-1-3",
+                  "label": "③ 部分可编程性（避坑）：仅CBDC、稳定币等部分类型支持智能合约自动执行，并非所有数字货币皆可编程"
+                }
+              ]
+            },
+            {
+              "id": "ch6-1-2",
+              "label": "数字货币功能分类与稳定币",
+              "children": [
+                {
+                  "id": "ch6-1-2-1",
+                  "label": "① 货币类与匿名币：货币类（比特币等）作流通手段；匿名币（Dash/Monero/Zcash）重隐私"
+                },
+                {
+                  "id": "ch6-1-2-2",
+                  "label": "② 稳定币定位：锚定法币、黄金或一篮子资产以克服加密货币剧烈波动，充当稳定交易媒介与价值存储"
+                },
+                {
+                  "id": "ch6-1-2-3",
+                  "label": "③ 稳定币案例：USDT按1:1锚定美元存储备质疑；DAI锚定一篮子资产；Libra/Diem锚一篮子法币"
+                }
+              ]
+            },
+            {
+              "id": "ch6-1-3",
+              "label": "私人数字货币探索史与双花突破",
+              "children": [
+                {
+                  "id": "ch6-1-3-1",
+                  "label": "① 早期探索：乔姆盲签名、e-gold、戴伟B-money、萨博Bitgold虽含密码学思想但未解双花"
+                },
+                {
+                  "id": "ch6-1-3-2",
+                  "label": "② 2008年历史突破：比特币诞生成功解决去中心化与账本一致性难题，首次在无中介环境下根治双花问题"
+                },
+                {
+                  "id": "ch6-1-3-3",
+                  "label": "③ 替代币扩容演进：针对比特币慢且贵，莱特币用SegWit与闪电网络、以太坊引入智能合约、EOS主打高性能"
+                }
+              ]
+            },
+            {
+              "id": "ch6-1-4",
+              "label": "数字货币对货币本质的根本重构",
+              "tag": {
+                "type": "star",
+                "text": "课后作业"
+              },
+              "children": [
+                {
+                  "id": "ch6-1-4-1",
+                  "label": "① 信任与中介重构：用数学证明和密码验证取代盲目制度信任，用自动化代码取代高成本第三方金融中介"
+                },
+                {
+                  "id": "ch6-1-4-2",
+                  "label": "② 稀缺与普惠重构：将货币稀缺性从依赖央行政策转为依赖数学规则，将惠及14亿无账户人群的普惠变为权利"
+                },
+                {
+                  "id": "ch6-1-4-3",
+                  "label": "③ 验证与主权重构：以不可变账本支持实时透明审计，通过自我托管抵制审查并赋能可编程金融产品创新"
+                }
+              ]
+            },
+            {
+              "id": "ch6-1-5",
+              "label": "数字支付定义与电子支付层级关系",
+              "tag": {
+                "type": "trap",
+                "text": "极易考反"
+              },
+              "children": [
+                {
+                  "id": "ch6-1-5-1",
+                  "label": "① 定义与范畴：依托数字科技转移货币价值，无需现金支票，涵盖移动支付、P2P、NFC、虚拟卡及ATM/POS"
+                },
+                {
+                  "id": "ch6-1-5-2",
+                  "label": "② 包含关系铁律：课件明确指出从广义上讲数字支付是电子支付的一个子集，切勿在单选判断题中颠倒主从"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch6-2",
+          "label": "6.2 特色重点：数字人民币（e-CNY）",
+          "note": "<strong>必背三句话：</strong>1.0替代M0、2.0定位数字存款；无限法偿性1:1兑换；央行—商行双层运营 + 可控匿名。",
+          "children": [
+            {
+              "id": "ch6-2-1",
+              "label": "数字人民币性质与版本定位",
+              "tag": {
+                "type": "hot",
+                "text": "🔥 最高重点"
+              },
+              "children": [
+                {
+                  "id": "ch6-2-1-1",
+                  "label": "① 名称与法律属性：中国人民银行数字货币DC/EP（国际简称e-CNY），属法定加密数字货币，与实物1:1兑换"
+                },
+                {
+                  "id": "ch6-2-1-2",
+                  "label": "② 无限法偿性：由国家主权信用背书，具有最高法偿效力，境内任何机构和个人均不得拒收数字人民币"
+                },
+                {
+                  "id": "ch6-2-1-3",
+                  "label": "③ 1.0至2.0演进：1.0版本旨在替代流通中的纸币M0，最新2.0版本已进一步明确升级定位为数字存款"
+                }
+              ]
+            },
+            {
+              "id": "ch6-2-2",
+              "label": "数字人民币与第三方支付本质区别",
+              "tag": {
+                "type": "trap",
+                "text": "必考辨析"
+              },
+              "children": [
+                {
+                  "id": "ch6-2-2-1",
+                  "label": "① 货币层次不同：支付宝与微信支付基于商业银行存款货币结算，属M1/M2级别数字化，非央行直接负债"
+                },
+                {
+                  "id": "ch6-2-2-2",
+                  "label": "② 法律效力不同：第三方互联网支付不具备M0级别法律效力与无限法偿性，且实行强实名制依赖商业信用"
+                }
+              ]
+            },
+            {
+              "id": "ch6-2-3",
+              "label": "央行商业银行双层运营体系",
+              "tag": {
+                "type": "hot",
+                "text": "核心架构"
+              },
+              "children": [
+                {
+                  "id": "ch6-2-3-1",
+                  "label": "① 两层职责分工：第一层由央行向六大国有行等指定运营机构发行，第二层由运营机构面向公众提供兑换服务"
+                },
+                {
+                  "id": "ch6-2-3-2",
+                  "label": "② 个人与企业模式：个人绑定银行卡开钱包扫码支付提现；企业开立母子对公钱包，对接H5、免密及子钱包推送"
+                },
+                {
+                  "id": "ch6-2-3-3",
+                  "label": "③ 三大核心子系统：由中央银行发行系统、商业银行e-CNY系统与认证系统协同支撑，确为中心化管理"
+                }
+              ]
+            },
+            {
+              "id": "ch6-2-4",
+              "label": "可控匿名性设计原则",
+              "tag": {
+                "type": "trap",
+                "text": "判断高频"
+              },
+              "children": [
+                {
+                  "id": "ch6-2-4-1",
+                  "label": "① 隐私保护侧：在日常小额交易场景中支持一定程度的匿名支付，避免商业机构过度收集个人消费隐私"
+                },
+                {
+                  "id": "ch6-2-4-2",
+                  "label": "② 监管安全侧：并非比特币式完全匿名，确保监管机构能依法追踪大额或可疑交易，满足反洗钱与金融安全要求"
+                }
+              ]
+            },
+            {
+              "id": "ch6-2-5",
+              "label": "数字人民币发行与现金兑换流程",
+              "children": [
+                {
+                  "id": "ch6-2-5-1",
+                  "label": "① 央行发行四步：前端机转发请求→央行发行系统在ACS会计数据集中系统扣减准备金→发指令→生成下发e-CNY"
+                },
+                {
+                  "id": "ch6-2-5-2",
+                  "label": "② 公众现金兑换：用户存现金入商行→商行提取e-CNY并向央行请求变更所有权→确认后发送至用户客户端"
+                }
+              ]
+            },
+            {
+              "id": "ch6-2-6",
+              "label": "数字人民币研发与试点时间轴",
+              "children": [
+                {
+                  "id": "ch6-2-6-1",
+                  "label": "① 筹备立项：2014年设研究小组、2016年建数研所成原型、2017年末确立双层与M0定位原则"
+                },
+                {
+                  "id": "ch6-2-6-2",
+                  "label": "② 试点推广期：2019年末起于深圳苏州雄安成都试点，现扩至17省市26地；2021年7月发布研发进展白皮书"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch6-3",
+          "label": "6.3 去中心化金融（DeFi）核心原理",
+          "children": [
+            {
+              "id": "ch6-3-1",
+              "label": "DeFi定义与六大关键特性",
+              "tag": {
+                "type": "star",
+                "text": "必背"
+              },
+              "children": [
+                {
+                  "id": "ch6-3-1-1",
+                  "label": "① 本质定义：建立在区块链与智能合约之上的点对点金融体系，消除银行、经纪商与交易所等传统中介"
+                },
+                {
+                  "id": "ch6-3-1-2",
+                  "label": "② 开放准入特性：具备去中心化、无需许可（联网即用免开户审核）与全球覆盖三大特征，增强金融包容性"
+                },
+                {
+                  "id": "ch6-3-1-3",
+                  "label": "③ 链上运作特性：交易与合约代码公开透明、钱包地址匿名，且具高度可编程性可拼接复杂协议即货币乐高"
+                }
+              ]
+            },
+            {
+              "id": "ch6-3-2",
+              "label": "DeFi四大核心应用领域",
+              "children": [
+                {
+                  "id": "ch6-3-2-1",
+                  "label": "① 去中心化借贷：用户抵押加密资产直接点对点借贷，借贷利率完全由链上算法根据市场供需动态决定"
+                },
+                {
+                  "id": "ch6-3-2-2",
+                  "label": "② 去中心化交易所（DEX）：支持用户直接点对点兑换加密资产，无需将资金托管至中心化交易所账户"
+                },
+                {
+                  "id": "ch6-3-2-3",
+                  "label": "③ 稳定币与资产代币化：稳定币充当DeFi生态稳定交易媒介；资产代币化将现实资产上链提升流动性与可交易性"
+                }
+              ]
+            },
+            {
+              "id": "ch6-3-3",
+              "label": "DeFi四大风险与再集中化陷阱",
+              "tag": {
+                "type": "trap",
+                "text": "判断必考"
+              },
+              "children": [
+                {
+                  "id": "ch6-3-3-1",
+                  "label": "① 市场与技术风险：高杠杆过度投机致剧烈波动；底层面临智能合约漏洞、预言机操纵及网络拥堵威胁"
+                },
+                {
+                  "id": "ch6-3-3-2",
+                  "label": "② 监管执法困难：因无单一运营中心导致法律责任主体难以界定，显著削弱传统属地监管与执法有效性"
+                },
+                {
+                  "id": "ch6-3-3-3",
+                  "label": "③ 再集中化风险（重点）：云服务、大数据池、大型矿池或验证者易成新集中点，往往比传统机构更不透明且缺监管"
+                }
+              ]
+            },
+            {
+              "id": "ch6-3-4",
+              "label": "区块链三难困境内涵",
+              "tag": {
+                "type": "hot",
+                "text": "课后作业"
+              },
+              "children": [
+                {
+                  "id": "ch6-3-4-1",
+                  "label": "① 提出与三维度：由以太坊创始人Vitalik提出，指安全性、去中心化与可扩展性难以同时兼得"
+                },
+                {
+                  "id": "ch6-3-4-2",
+                  "label": "② 指标与典型取舍：可扩展性以每秒交易数TPS衡量；比特币重安全与去中心化而牺牲扩展性，仅约7 TPS"
+                }
+              ]
+            },
+            {
+              "id": "ch6-3-5",
+              "label": "区块链三难困境四大缓解方案",
+              "tag": {
+                "type": "star",
+                "text": "高频简答"
+              },
+              "children": [
+                {
+                  "id": "ch6-3-5-1",
+                  "label": "① 共识机制转换：由高耗低速PoW转向PoS（如以太坊2.0），在维系安全与去中心化前提下提升吞吐量"
+                },
+                {
+                  "id": "ch6-3-5-2",
+                  "label": "② 分片（Sharding）：将区块链网络拆分为多个小分片实现交易并行处理，大幅提升整体系统可扩展性"
+                },
+                {
+                  "id": "ch6-3-5-3",
+                  "label": "③ 状态通道（避坑）：如比特币闪电网络与以太坊雷电网络，减少链上负载提速但会牺牲部分去中心化"
+                },
+                {
+                  "id": "ch6-3-5-4",
+                  "label": "④ 侧链（Sidechains）：连接主链的独立区块链专门分担特定业务任务，提高吞吐量并有效减轻主网拥堵"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch6-4",
+          "label": "6.4 DeFi五大融资与应用模式",
+          "children": [
+            {
+              "id": "ch6-4-1",
+              "label": "区块链P2P借贷模式",
+              "children": [
+                {
+                  "id": "ch6-4-1-1",
+                  "label": "① 传统P2P痛点：信息严重不对称、风控透明度不足、平台欺诈跑路频发且出借人合法权益难以保障"
+                },
+                {
+                  "id": "ch6-4-1-2",
+                  "label": "② 区块链重构价值：依托公开账本与智能合约自动撮合清分，降低道德风险并重塑借贷信任基础设施"
+                }
+              ]
+            },
+            {
+              "id": "ch6-4-2",
+              "label": "区块链众筹平台模式",
+              "children": [
+                {
+                  "id": "ch6-4-2-1",
+                  "label": "① 解决核心短板：化解传统众筹项目进展不透明、资金被挪用风险高及早期份额缺乏二级流动性的难题"
+                },
+                {
+                  "id": "ch6-4-2-2",
+                  "label": "② 运行机制：通过智能合约按项目里程碑条件自动释放募集资金，构建更透明可靠高效的融资环境"
+                }
+              ]
+            },
+            {
+              "id": "ch6-4-3",
+              "label": "区块链供应链金融生态圈",
+              "children": [
+                {
+                  "id": "ch6-4-3-1",
+                  "label": "① 业务痛点：针对传统供应链信息不透明、融资效率低、多级信用传递成本高及单据造假欺诈风险"
+                },
+                {
+                  "id": "ch6-4-3-2",
+                  "label": "② 生态运作：围绕核心企业构建链上金融生态圈，发行代表真实贸易背景的通证实现资金快速流转融资"
+                }
+              ]
+            },
+            {
+              "id": "ch6-4-4",
+              "label": "首次代币发行（ICO）融资特征",
+              "tag": {
+                "type": "trap",
+                "text": "与IPO辨析"
+              },
+              "children": [
+                {
+                  "id": "ch6-4-4-1",
+                  "label": "① 适用与支付：面向初创与加密项目的链上融资，投资者通常以BTC或ETH等主流加密货币参与认购"
+                },
+                {
+                  "id": "ch6-4-4-2",
+                  "label": "② 权益本质（避坑）：代币仅代表使用权、投票权或未来服务访问权，与IPO不同，绝不赋予公司股票或所有权"
+                }
+              ]
+            },
+            {
+              "id": "ch6-4-5",
+              "label": "证券型代币发行（STO）合规特征",
+              "tag": {
+                "type": "star",
+                "text": "对比考点"
+              },
+              "children": [
+                {
+                  "id": "ch6-4-5-1",
+                  "label": "① 合规证券属性：融合传统金融证券与区块链技术，代币具备法定证券属性并严格接受各国证券法监管"
+                },
+                {
+                  "id": "ch6-4-5-2",
+                  "label": "② 底层现实权益：对应股票、债券、房地产等现实世界资产权益，相比ICO提供更安全合规的资产数字化路径"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch6-5",
+          "label": "6.5 财富科技（WealthTech）全解",
+          "note": "<strong>综合题连招：</strong>财富科技（AI+大数据）服务<strong>长尾客户</strong>提升普惠，但同步带来<strong>算法偏见、黑箱与AI幻觉</strong>风险。",
+          "children": [
+            {
+              "id": "ch6-5-1",
+              "label": "财富科技定义与技术手段",
+              "tag": {
+                "type": "star",
+                "text": "必背"
+              },
+              "children": [
+                {
+                  "id": "ch6-5-1-1",
+                  "label": "① 核心定义：金融科技专业细分领域，利用AI、大数据分析、机器学习与区块链自动化并普及财富管理"
+                },
+                {
+                  "id": "ch6-5-1-2",
+                  "label": "② 目标与载体：提升效率、安全性与个性化服务，主要借智能投顾与组合优化工具提供定制投资方案"
+                }
+              ]
+            },
+            {
+              "id": "ch6-5-2",
+              "label": "智能投顾代表案例",
+              "children": [
+                {
+                  "id": "ch6-5-2-1",
+                  "label": "① 运作逻辑：基于算法与大数据综合评估客户风险偏好、投资目标与财务状况，全自动推荐并调仓投资组合"
+                },
+                {
+                  "id": "ch6-5-2-2",
+                  "label": "② 标杆平台：以Betterment与Wealthfront为代表，大幅降低人工投顾成本并扩大服务覆盖面"
+                }
+              ]
+            },
+            {
+              "id": "ch6-5-3",
+              "label": "数字化资产管理应用",
+              "children": [
+                {
+                  "id": "ch6-5-3-1",
+                  "label": "① 赋能对象：同时面向个人投资者与专业资管机构，通过前沿数据分析与量化预测模型洞察市场动态"
+                },
+                {
+                  "id": "ch6-5-3-2",
+                  "label": "② 核心效用：辅助优化大类资产配置与投资策略，持续动态监控组合业绩表现并前瞻性管控下行风险"
+                }
+              ]
+            },
+            {
+              "id": "ch6-5-4",
+              "label": "数字经纪平台代表案例",
+              "children": [
+                {
+                  "id": "ch6-5-4-1",
+                  "label": "① 商业模式：依托线上平台允许散户以极低费用甚至零佣金交易股票、ETF及其他证券，同步提供实时数据与投教"
+                },
+                {
+                  "id": "ch6-5-4-2",
+                  "label": "② 标杆平台：以Robinhood为典型代表，显著降低普通投资者参与资本市场的资金门槛与交易摩擦成本"
+                }
+              ]
+            },
+            {
+              "id": "ch6-5-5",
+              "label": "财富科技对财富管理的四大影响",
+              "tag": {
+                "type": "star",
+                "text": "高频简答"
+              },
+              "children": [
+                {
+                  "id": "ch6-5-5-1",
+                  "label": "① 提升服务效率与降低成本：借线上化集中化平台运营与规模效应，显著提效降本并增厚机构盈利能力"
+                },
+                {
+                  "id": "ch6-5-5-2",
+                  "label": "② 增强普惠水平：以精细化、智能化、标准化服务体系打破高净值门槛，大幅提升服务广大长尾客户能力"
+                },
+                {
+                  "id": "ch6-5-5-3",
+                  "label": "③ 提高客户满意度：持续追踪用户动态需求、优化交互体验与精准营销，提升对智能财富产品的满意度"
+                }
+              ]
+            },
+            {
+              "id": "ch6-5-6",
+              "label": "财富科技面临的四大现实挑战",
+              "tag": {
+                "type": "trap",
+                "text": "综合联动"
+              },
+              "children": [
+                {
+                  "id": "ch6-5-6-1",
+                  "label": "① 数据安全与监管合规：海量客户财务数据面临泄露与隐私侵权隐患，跨界智能投顾亦面临严格合规考验"
+                },
+                {
+                  "id": "ch6-5-6-2",
+                  "label": "② 人才短缺与算法治理：既懂金融又懂AI的复合技术人才紧缺，且突出面临算法偏见、黑箱透明度与问责难题"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch7",
+      "side": "right",
+      "short": "07 伦理监管",
+      "color": "#c9182b",
+      "label": "第7讲 金融科技伦理与监管",
+      "tag": {
+        "type": "star",
+        "text": "综合必考"
+      },
+      "note": "<strong>考情定位：</strong>25分开放性综合案例题的<strong>压轴收尾与拔高核心</strong>！紧扣<strong>技术双刃剑、五大伦理风险、RegTech与监管沙盒</strong>。",
+      "children": [
+        {
+          "id": "ch7-1",
+          "label": "7.1 技术双刃剑与金融科技安全",
+          "children": [
+            {
+              "id": "ch7-1-1",
+              "label": "技术双刃剑属性与科技向善观",
+              "tag": {
+                "type": "star",
+                "text": "总纲立意"
+              },
+              "children": [
+                {
+                  "id": "ch7-1-1-1",
+                  "label": "① 技术双刃剑本质：技术本身中性，用得好可降本增效促普惠，用不好则沦为大数据杀熟与金融诈骗作恶工具"
+                },
+                {
+                  "id": "ch7-1-1-2",
+                  "label": "② 金融伦理三重内涵：强调金融效率与正义有机统一，是科技伦理在金融领域延伸与传统金融伦理的数字演进"
+                },
+                {
+                  "id": "ch7-1-1-3",
+                  "label": "③ 答题定调：凡遇技术越先进越安全或必然正向收益的判断题必判错，须正反两面论证坚持正道与正义"
+                }
+              ]
+            },
+            {
+              "id": "ch7-1-2",
+              "label": "网络安全威胁与密码学安全风险",
+              "tag": {
+                "type": "hot",
+                "text": "前沿必看"
+              },
+              "children": [
+                {
+                  "id": "ch7-1-2-1",
+                  "label": "① 四类典型网络攻击：DDoS海量请求致服务器瘫痪、勒索病毒加密数据索财、钓鱼攻击骗取信息与渗透攻击"
+                },
+                {
+                  "id": "ch7-1-2-2",
+                  "label": "② 密码学安全案例：比特币因私钥与接口被攻破曾引发约4万美金暴跌，暴露底层密钥管理与网络安全脆弱性"
+                },
+                {
+                  "id": "ch7-1-2-3",
+                  "label": "③ AI密码学前沿隐患：复习重点警示两大AI公司被违规用于研究本应禁止的密码学破解，构成重大监管风险"
+                }
+              ]
+            },
+            {
+              "id": "ch7-1-3",
+              "label": "数据安全威胁类型",
+              "children": [
+                {
+                  "id": "ch7-1-3-1",
+                  "label": "① 数据泄露与API漏洞：未经授权访问引发敏感信息外泄，开放API接口暴露易遭越权调用与批量窃取"
+                },
+                {
+                  "id": "ch7-1-3-2",
+                  "label": "② 第三方供应链风险：将支付处理、云存储等关键技术外包或托管给第三方供应商，引入外部系统安全隐患"
+                }
+              ]
+            },
+            {
+              "id": "ch7-1-4",
+              "label": "业务安全威胁类型",
+              "children": [
+                {
+                  "id": "ch7-1-4-1",
+                  "label": "① 仿冒与金融钓鱼：伪造金融网页或手机App仿冒勒索，群发诈骗短信或钓鱼网站盗取个人资金与凭证"
+                },
+                {
+                  "id": "ch7-1-4-2",
+                  "label": "② 内部威胁与合规平衡：内部员工或承包商有意无意破坏系统安全，且企业须在业务创新与监管合规间寻求平衡"
+                }
+              ]
+            },
+            {
+              "id": "ch7-1-5",
+              "label": "金融科技安全七大治理对策",
+              "children": [
+                {
+                  "id": "ch7-1-5-1",
+                  "label": "① 制度监管对策：推行沙盒监管（如2017年贵阳区块链金融沙盒计划）以及先局部试点后逐步推广机制"
+                },
+                {
+                  "id": "ch7-1-5-2",
+                  "label": "② 技术防护对策：全面部署先进加密技术保护静态与传输数据，严格落实多因素身份验证防账号被盗"
+                },
+                {
+                  "id": "ch7-1-5-3",
+                  "label": "③ 管理审计对策：开展定期风险评估查漏补缺、加强员工安全意识培训，并对第三方供应商实施尽调与审计"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch7-2",
+          "label": "7.2 金融科技五大伦理风险与治理",
+          "note": "<strong>五大伦理高频词：</strong>算法歧视/大数据杀熟、算法黑箱、AI幻觉、隐私侵犯、消费者操纵（+技术沦为犯罪工具）。",
+          "children": [
+            {
+              "id": "ch7-2-1",
+              "label": "大数据杀熟与算法歧视",
+              "tag": {
+                "type": "hot",
+                "text": "判断高频"
+              },
+              "children": [
+                {
+                  "id": "ch7-2-1-1",
+                  "label": "① 大数据杀熟机制：利用大数据精准画像区分客群，专门对用户粘性较高的老客户实施差别高价宰割"
+                },
+                {
+                  "id": "ch7-2-1-2",
+                  "label": "② 算法歧视成因与后果：模型从历史数据或不良设计中继承偏见，致特定群体遭不公平拒贷或被收更高利率"
+                }
+              ]
+            },
+            {
+              "id": "ch7-2-2",
+              "label": "算法黑箱不可解释性",
+              "tag": {
+                "type": "hot",
+                "text": "核心术语"
+              },
+              "children": [
+                {
+                  "id": "ch7-2-2-1",
+                  "label": "① 本质定义：智能算法内部逻辑高度复杂且不可解释（Algorithmic Opacity），严重损害市场透明度"
+                },
+                {
+                  "id": "ch7-2-2-2",
+                  "label": "② 双重治理困境：消费者不知自身为何被拒贷或被推送某产品，监管机构亦难以核查系统是否符合公平与问责标准"
+                }
+              ]
+            },
+            {
+              "id": "ch7-2-3",
+              "label": "AI幻觉及其金融决策危害",
+              "tag": {
+                "type": "hot",
+                "text": "老师点名"
+              },
+              "children": [
+                {
+                  "id": "ch7-2-3-1",
+                  "label": "① 核心定义：大模型或AI系统输出表面逻辑自洽、看似专业合理但实质完全错误的虚假内容或数据"
+                },
+                {
+                  "id": "ch7-2-3-2",
+                  "label": "② 金融危害与防范：在投研、投顾与风控中盲信AI将致误导投资与风控失效，必须建立人工复核与合规校验"
+                }
+              ]
+            },
+            {
+              "id": "ch7-2-4",
+              "label": "数据滥用与隐私侵犯风险",
+              "tag": {
+                "type": "star",
+                "text": "必背"
+              },
+              "children": [
+                {
+                  "id": "ch7-2-4-1",
+                  "label": "① 数据滥用表现：金融科技平台未经用户明确知情同意擅自收集数据，或将已收集数据超原始授权目的使用"
+                },
+                {
+                  "id": "ch7-2-4-2",
+                  "label": "② 数据泄露后果：因安全防护薄弱导致敏感个人与财务信息外泄，极易诱发精准二次诈骗与机构信任危机"
+                }
+              ]
+            },
+            {
+              "id": "ch7-2-5",
+              "label": "消费者操纵与金融犯罪工具化",
+              "tag": {
+                "type": "trap",
+                "text": "判断陷阱"
+              },
+              "children": [
+                {
+                  "id": "ch7-2-5-1",
+                  "label": "① 消费者操纵：借助定制推荐利用人类行为偏差，在未充分披露风险下诱导冒险财务决策或推销不必要产品"
+                },
+                {
+                  "id": "ch7-2-5-2",
+                  "label": "② 诚信缺失与犯罪工具：存在恶意欺诈与数据造假，甚至利用区块链不可篡改特征实施洗钱与非法金融诈骗"
+                }
+              ]
+            },
+            {
+              "id": "ch7-2-6",
+              "label": "金融科技伦理三大基本原则",
+              "children": [
+                {
+                  "id": "ch7-2-6-1",
+                  "label": "① 三大基本原则：恪守诚信公正平等（金融普惠）、向上向善尊重人权（以人为本）以及负责任的创新"
+                },
+                {
+                  "id": "ch7-2-6-2",
+                  "label": "② 核心治理文件：涵盖《新一代人工智能伦理规范》（2021）、央行《金融领域科技伦理指引》（2022）等"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch7-3",
+          "label": "7.3 金融科技监管挑战与RegTech",
+          "children": [
+            {
+              "id": "ch7-3-1",
+              "label": "金融科技监管目标与平衡本质",
+              "children": [
+                {
+                  "id": "ch7-3-1-1",
+                  "label": "① 监管理论基础：旨在矫正信息不对称与负外部性，防范系统性金融风险并保护处于弱势的金融消费者"
+                },
+                {
+                  "id": "ch7-3-1-2",
+                  "label": "② 好的监管本质：绝非零风险一刀切禁止，而是在金融安全与金融效率之间精准寻找动态平衡"
+                }
+              ]
+            },
+            {
+              "id": "ch7-3-2",
+              "label": "金融科技带来的八大监管挑战",
+              "tag": {
+                "type": "star",
+                "text": "课后作业"
+              },
+              "children": [
+                {
+                  "id": "ch7-3-2-1",
+                  "label": "① 体系与法规滞后：跨界融合使传统分业监管失效，且技术创新迭代远快于法律法规更新，易现监管真空"
+                },
+                {
+                  "id": "ch7-3-2-2",
+                  "label": "② 技术与负荷难题：算法黑箱阻碍风险评估，高频交易与海量数据剧增监管负荷，专业人才与工具不足"
+                },
+                {
+                  "id": "ch7-3-2-3",
+                  "label": "③ 跨区与跨境外溢：跨地域加速风险传播（如中小银行借高息网贷突破地域），跨国业务面临各国监管标准不一"
+                },
+                {
+                  "id": "ch7-3-2-4",
+                  "label": "④ 历史警示案例：早期P2P网贷平台利用跨界化与去中心化监管真空野蛮生长，频现非法集资与卷款跑路"
+                }
+              ]
+            },
+            {
+              "id": "ch7-3-3",
+              "label": "监管科技（RegTech）定义与四大特点",
+              "tag": {
+                "type": "hot",
+                "text": "🔥 核心重点"
+              },
+              "children": [
+                {
+                  "id": "ch7-3-3-1",
+                  "label": "① 课件原定义：与FinTech对应，基于大数据、AI等技术的穿透式监管方法，提升对跨行业交叉产品风险甄别力"
+                },
+                {
+                  "id": "ch7-3-3-2",
+                  "label": "② 自动化与实时监测：自动执行报告、监测与欺诈检测等耗时合规任务，实时追踪交易快速响应可疑异常"
+                },
+                {
+                  "id": "ch7-3-3-3",
+                  "label": "③ 数据分析与系统集成：运用大数据与机器学习识别风险模式，并与CRM及会计软件无缝集成实现顺畅合规"
+                }
+              ]
+            },
+            {
+              "id": "ch7-3-4",
+              "label": "监管科技五大核心应用场景",
+              "tag": {
+                "type": "star",
+                "text": "必背"
+              },
+              "children": [
+                {
+                  "id": "ch7-3-4-1",
+                  "label": "① 反洗钱与欺诈检测：通过AML系统自动监测可疑资金流转，并利用算法实时识别不规则或欺诈性交易"
+                },
+                {
+                  "id": "ch7-3-4-2",
+                  "label": "② 身份验证与审计跟踪：借KYC高效核验客户身份满足合规要求，完整留存合规操作详细日志以备监管审计"
+                },
+                {
+                  "id": "ch7-3-4-3",
+                  "label": "③ 自动监管报告：系统按监管口径自动汇总并生成合规报表提交监管当局，大幅降低金融机构人工报送成本"
+                }
+              ]
+            },
+            {
+              "id": "ch7-3-5",
+              "label": "RegTech与智能监管（SupTech）辨析",
+              "tag": {
+                "type": "trap",
+                "text": "易错辨析"
+              },
+              "children": [
+                {
+                  "id": "ch7-3-5-1",
+                  "label": "① RegTech双侧服务（避坑）：既助监管穿透式甄别风险，也助金融机构完成KYC与自动合规报送"
+                },
+                {
+                  "id": "ch7-3-5-2",
+                  "label": "② 智能监管（SupTech）：专指金融监管当局运用大数据与机器学习自动检测异常交易，减少人工检查负荷"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch7-4",
+          "label": "7.4 四大监管模式与国际实践",
+          "note": "<strong>五国速记口诀：</strong>英FCA首推沙盒、美CFPB无异议函功能监管、德规则命令服从、日包容架构、新MAS推沙盒。",
+          "children": [
+            {
+              "id": "ch7-4-1",
+              "label": "监管沙盒模式（Regulatory Sandbox）",
+              "tag": {
+                "type": "hot",
+                "text": "高频必考"
+              },
+              "children": [
+                {
+                  "id": "ch7-4-1-1",
+                  "label": "① 核心机制与三阶段：监管机构划定受控安全空间，经申请、测试与评估三阶段允许企业实测创新产品模式"
+                },
+                {
+                  "id": "ch7-4-1-2",
+                  "label": "② 避坑辨析：监管沙盒绝非放松或放任不管，而是在严格风险隔离与消费者保护前提下化解法律滞后矛盾"
+                }
+              ]
+            },
+            {
+              "id": "ch7-4-2",
+              "label": "区块链监管模式（Regchain）",
+              "children": [
+                {
+                  "id": "ch7-4-2-1",
+                  "label": "① 双重架构设计：采用声誉链加交易链双重区块链架构，实现监管数据实时共享与链上透明穿透监控"
+                },
+                {
+                  "id": "ch7-4-2-2",
+                  "label": "② 核心优势：在强化审计留痕与数据安全透明度的同时显著简化合规流程、降低监管机构与企业合规成本"
+                }
+              ]
+            },
+            {
+              "id": "ch7-4-3",
+              "label": "创新中心模式（Innovation Hub）",
+              "children": [
+                {
+                  "id": "ch7-4-3-1",
+                  "label": "① 功能定位：由监管机构设立专门部门或服务平台，为企业提供权威政策咨询、合规指导与技术培训支持"
+                },
+                {
+                  "id": "ch7-4-3-2",
+                  "label": "② 国内实例：北京市设立金融科技示范区，提供一站式合规辅导服务，帮助企业在守法前提下稳健创新"
+                }
+              ]
+            },
+            {
+              "id": "ch7-4-4",
+              "label": "创新加速器模式（Innovation Accelerator）",
+              "children": [
+                {
+                  "id": "ch7-4-4-1",
+                  "label": "① 政府全方位扶持：由政府整合提供资金补贴、技术支撑、市场准入与合规指导等多维度孵化加速资源"
+                },
+                {
+                  "id": "ch7-4-4-2",
+                  "label": "② 发展目标：助力优质金融科技初创企业在较短周期内突破成长瓶颈，快速实现商业化落地与规模化运营"
+                }
+              ]
+            },
+            {
+              "id": "ch7-4-5",
+              "label": "美德英日新五国监管实践对比",
+              "tag": {
+                "type": "trap",
+                "text": "单选易混"
+              },
+              "children": [
+                {
+                  "id": "ch7-4-5-1",
+                  "label": "① 英国与新加坡：英国FCA于2016年5月全球率先推出监管沙盒；新加坡MAS亦实施监管沙盒促创新发展"
+                },
+                {
+                  "id": "ch7-4-5-2",
+                  "label": "② 美国实践：实行功能性监管，美国CFPB在法律未明令禁止时对创新产品采取相对宽松的无异议函政策"
+                },
+                {
+                  "id": "ch7-4-5-3",
+                  "label": "③ 德国与日本：德国属典型规则型监管，呈命令与服从关系并重RegTech；日本采取宽松包容式监管架构"
+                }
+              ]
+            },
+            {
+              "id": "ch7-4-6",
+              "label": "金融科技监管七大发展趋势",
+              "children": [
+                {
+                  "id": "ch7-4-6-1",
+                  "label": "① 动态与智能监管：从静态事后检查转向实时动态监测，广泛引入智能监管工具自动捕获异常交易"
+                },
+                {
+                  "id": "ch7-4-6-2",
+                  "label": "② 适度监管与消费者保护：采取包容适度策略平衡创新与风险，强化隐私保护与算法产品透明度监管"
+                },
+                {
+                  "id": "ch7-4-6-3",
+                  "label": "③ 穿透协同与国际合作：透过业务表象看清资金来源与投向实施穿透监管，推进跨界协同及FSB/IMF国际合作"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch7-5",
+          "label": "7.5 我国金融科技监管演进与框架",
+          "children": [
+            {
+              "id": "ch7-5-1",
+              "label": "我国监管三阶段演进历程",
+              "children": [
+                {
+                  "id": "ch7-5-1-1",
+                  "label": "① 初期鼓励创新：2013年BAT入局金融，2015年十部委出台互联网金融指导意见，宽松环境激发市场活力"
+                },
+                {
+                  "id": "ch7-5-1-2",
+                  "label": "② 中期加强监管：2016年4月开展互金风险专项整治遏制P2P跑路乱象，陆续出台网贷与支付办法步入法制化"
+                },
+                {
+                  "id": "ch7-5-1-3",
+                  "label": "③ 现阶段监管创新并重：2017年5月央行设金融科技委员会，2019年12月起在全国多城推监管沙盒创新试点"
+                }
+              ]
+            },
+            {
+              "id": "ch7-5-2",
+              "label": "我国“网格式”协同监管架构",
+              "tag": {
+                "type": "star",
+                "text": "核心架构"
+              },
+              "children": [
+                {
+                  "id": "ch7-5-2-1",
+                  "label": "① 目标与主体：聚焦防风险、促公平竞争与保消费者三大目标，以一委一行两会一局及互金协会自律为主体"
+                },
+                {
+                  "id": "ch7-5-2-2",
+                  "label": "② 纵横网格式模式：垂直坚持中央为主地方为辅双层监管，水平按条块结合以金融监管部门为核心协同发散"
+                },
+                {
+                  "id": "ch7-5-2-3",
+                  "label": "③ 对象与三大工具：同时覆盖传统金融机构与具重大影响的科技企业，综合运用监管政策、RegTech与金融教育"
+                }
+              ]
+            },
+            {
+              "id": "ch7-5-3",
+              "label": "我国金融科技监管四大发展趋势",
+              "children": [
+                {
+                  "id": "ch7-5-3-1",
+                  "label": "① 理念与沙盒：形成规则加原则并重的监管理念，持续深化探索具有中国特色的金融科技监管沙盒模式"
+                },
+                {
+                  "id": "ch7-5-3-2",
+                  "label": "② 穿透与立体协同：依央行2022–2025规划，发展RegTech与穿透式监管，建综合立体协同体系"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+// ============================================================
+// 2. 状态管理与预处理
+// ============================================================
+const STORAGE_MASTERED = 'mindmap_mastered_v1';
+const STORAGE_DARK = 'strategy_mm_dark_v1';
+
+let state = {
+  layout: 'balanced', // 'balanced' | 'right'
+  recallMode: false,
+  darkMode: false,
+  selectedId: null,
+  activeChapterId: 'all',
+  searchQuery: '',
+  searchHits: new Set(),
+  collapsed: new Set(),
+  revealed: new Set(),
+  mastered: new Set(),
+  scale: 1,
+  tx: 0,
+  ty: 0
+};
+
+const nodeMap = new Map();
+const parentMap = new Map();
+const chapterMap = new Map();
+
+function indexTree(node, parent = null, level = 0, chapter = null) {
+  node._level = level;
+  node._parent = parent;
+  node._chapter = level === 1 ? node : chapter;
+  node._color = level === 0 ? '#1e293b' : (level === 1 ? node.color : node._chapter.color);
+  node._isLeaf = !node.children || node.children.length === 0;
+  nodeMap.set(node.id, node);
+  if (parent) parentMap.set(node.id, parent);
+  if (level === 1) chapterMap.set(node.id, node);
+  if (node.children) {
+    node.children.forEach(c => indexTree(c, node, level + 1, node._chapter));
+  }
+}
+indexTree(MINDMAP_DATA);
+
+// Default initial view: expand level 0 & 1 (show level 2 skeleton clearly without overwhelm)
+// Actually let's expand Ch 5 (the #1 exam priority!) to level 3, and others to level 2 so it looks gorgeous & immediately useful!
+function setExpandDepth(maxVisibleLevel) {
+  state.collapsed.clear();
+  nodeMap.forEach(n => {
+    if (!n._isLeaf && n._level >= maxVisibleLevel) {
+      state.collapsed.add(n.id);
+    }
+  });
+}
+
+// Load saved mastery & dark mode
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_MASTERED) || '[]');
+  saved.forEach(id => state.mastered.add(id));
+  if (localStorage.getItem(STORAGE_DARK) === 'true') {
+    state.darkMode = true;
+    document.body.classList.add('dark');
+  }
+} catch {}
+
+// Start at Level 2 skeleton (clean, intuitive XMind overview!)
+setExpandDepth(2);
+
+function countDescendants(node) {
+  if (!node.children || !node.children.length) return 0;
+  let sum = 0;
+  for (const c of node.children) {
+    sum += 1 + countDescendants(c);
+  }
+  return sum;
+}
+
+// ============================================================
+// 3. 构建顶部章节快捷跳转条
+// ============================================================
+const chapterBar = document.getElementById('chapterBar');
+function buildChapterBar() {
+  chapterBar.innerHTML = '';
+  const allBtn = document.createElement('button');
+  allBtn.type = 'button';
+  allBtn.className = 'ch-pill active';
+  allBtn.dataset.ch = 'all';
+  allBtn.style.background = '#1e293b';
+  allBtn.innerHTML = '🗺️ 全书全景';
+  allBtn.addEventListener('click', () => {
+    state.activeChapterId = 'all';
+    setExpandDepth(2);
+    setActiveDepthBtn('lvl2Btn');
+    updateChapterBarUI();
+    render();
+    fitToScreen(true);
+  });
+  chapterBar.appendChild(allBtn);
+
+  MINDMAP_DATA.children.forEach(ch => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ch-pill';
+    btn.dataset.ch = ch.id;
+    btn.innerHTML = `<span class="ch-dot" style="background:${ch.color}"></span>${ch.short}`;
+    btn.addEventListener('click', () => focusChapter(ch.id));
+    chapterBar.appendChild(btn);
+  });
+}
+
+function updateChapterBarUI() {
+  chapterBar.querySelectorAll('.ch-pill').forEach(btn => {
+    const isAct = btn.dataset.ch === state.activeChapterId;
+    btn.classList.toggle('active', isAct);
+    if (isAct) {
+      const ch = chapterMap.get(btn.dataset.ch);
+      btn.style.background = ch ? ch.color : '#1e293b';
+    } else {
+      btn.style.background = '';
+    }
+  });
+}
+
+function expandSubtreeAll(node) {
+  state.collapsed.delete(node.id);
+  if (node.children) node.children.forEach(expandSubtreeAll);
+}
+
+function focusChapter(chId) {
+  state.activeChapterId = chId;
+  updateChapterBarUI();
+  const ch = chapterMap.get(chId);
+  if (!ch) return;
+  // Collapse other chapters to Level 1 so this chapter's full 4-level details shine cleanly!
+  setExpandDepth(1);
+  state.collapsed.delete('root');
+  expandSubtreeAll(ch);
+  setActiveDepthBtn('lvlAllBtn');
+  render();
+  fitSubtree(ch, true);
+  selectNode(ch.id, false);
+}
+
+// ============================================================
+// 4. 测量与 XMind 树形排版算法
+// ============================================================
+const stage = document.getElementById('stage');
+const viewport = document.getElementById('viewport');
+const edgesSvg = document.getElementById('edges-svg');
+const nodesLayer = document.getElementById('nodes-layer');
+
+const GAP_X = [64, 50, 40, 34]; // horizontal spacing per level
+const GAP_Y = [22, 14, 10, 6];  // vertical sibling spacing per level
+
+function isVisible(node) {
+  let p = node._parent;
+  while (p) {
+    if (state.collapsed.has(p.id)) return false;
+    p = p._parent;
+  }
+  return true;
+}
+
+function buildNodeEl(node, dir) {
+  const el = document.createElement('div');
+  el.className = `mm-node lvl-${Math.min(node._level, 4)}`;
+  if (node._isLeaf) el.classList.add('is-leaf');
+  if (state.selectedId === node.id) el.classList.add('selected');
+  if (state.mastered.has(node.id)) el.classList.add('mastered');
+  if (state.revealed.has(node.id)) el.classList.add('revealed');
+  if (state.searchHits.size > 0) {
+    if (state.searchHits.has(node.id)) el.classList.add('search-hit');
+    else el.classList.add('dimmed');
+  }
+
+  el.dataset.id = node.id;
+  el.style.setProperty('--branch-color', node._color);
+  if (node._level === 1) {
+    el.style.background = `linear-gradient(135deg, ${node._color}, color-mix(in srgb, ${node._color} 82%, #000))`;
+  }
+
+  let html = '';
+  if (state.mastered.has(node.id)) {
+    html += `<span class="mastered-badge" title="已背熟">✓</span>`;
+  }
+  if (node._level === 0) {
+    html += `<div><div class="node-label">${node.label}</div><span class="node-sub">${node.sub}</span></div>`;
+  } else {
+    html += `<span class="node-label">${node.label}</span>`;
+  }
+  if (node.tag) {
+    html += `<span class="ntag ${node.tag.type}">${node.tag.text}</span>`;
+  }
+  el.innerHTML = html;
+
+  // Expand/collapse toggle button for non-leaf nodes (except root)
+  if (!node._isLeaf && node._level > 0) {
+    const isCol = state.collapsed.has(node.id);
+    const tgl = document.createElement('button');
+    tgl.type = 'button';
+    tgl.className = `mm-toggle ${dir === -1 ? 'left' : 'right'} ${isCol ? 'collapsed' : ''}`;
+    tgl.textContent = isCol ? String(node.children.length) : '−';
+    tgl.title = isCol ? `展开 (${countDescendants(node)} 项)` : '折叠此分支';
+    tgl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleCollapse(node.id);
+    });
+    el.appendChild(tgl);
+  }
+
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (state.recallMode && node._isLeaf) {
+      if (state.revealed.has(node.id)) state.revealed.delete(node.id);
+      else state.revealed.add(node.id);
+      el.classList.toggle('revealed', state.revealed.has(node.id));
+    }
+    selectNode(node.id, true);
+  });
+
+  el.addEventListener('dblclick', (e) => {
+    e.stopPropagation();
+    if (!node._isLeaf && node._level > 0) toggleCollapse(node.id);
+  });
+
+  return el;
+}
+
+function toggleCollapse(id) {
+  if (state.collapsed.has(id)) state.collapsed.delete(id);
+  else state.collapsed.add(id);
+  render();
+}
+
+function layoutSubtree(node, dir) {
+  const isCol = state.collapsed.has(node.id);
+  const children = (!isCol && node.children) ? node.children : [];
+  if (children.length === 0) {
+    node._subH = node._h;
+    return;
+  }
+  const gapY = GAP_Y[Math.min(node._level, GAP_Y.length - 1)];
+  let totalH = 0;
+  children.forEach((c, idx) => {
+    layoutSubtree(c, dir);
+    totalH += c._subH;
+    if (idx > 0) totalH += gapY;
+  });
+  node._subH = Math.max(node._h, totalH);
+}
+
+function positionSubtree(node, x, centerY, dir) {
+  node._dir = dir;
+  node._y = centerY - node._h / 2;
+  node._x = dir === 1 ? x : (x - node._w);
+
+  const isCol = state.collapsed.has(node.id);
+  const children = (!isCol && node.children) ? node.children : [];
+  if (children.length === 0) return;
+
+  const gapX = GAP_X[Math.min(node._level, GAP_X.length - 1)];
+  const gapY = GAP_Y[Math.min(node._level, GAP_Y.length - 1)];
+  let totalH = 0;
+  children.forEach((c, idx) => {
+    totalH += c._subH;
+    if (idx > 0) totalH += gapY;
+  });
+
+  let curY = centerY - totalH / 2;
+  const childAnchorX = dir === 1 ? (node._x + node._w + gapX) : (node._x - gapX);
+
+  children.forEach(c => {
+    const childCenterY = curY + c._subH / 2;
+    positionSubtree(c, childAnchorX, childCenterY, dir);
+    curY += c._subH + gapY;
+  });
+}
+
+function render() {
+  nodesLayer.innerHTML = '';
+  edgesSvg.innerHTML = '';
+
+  const visibleNodes = [];
+
+  function collect(node, dir) {
+    visibleNodes.push({ node, dir });
+    if (!state.collapsed.has(node.id) && node.children) {
+      node.children.forEach(c => {
+        const cDir = (node._level === 0)
+          ? (state.layout === 'right' ? 1 : (c.side === 'left' ? -1 : 1))
+          : dir;
+        collect(c, cDir);
+      });
+    }
+  }
+  collect(MINDMAP_DATA, 1);
+
+  // 1. Mount DOM elements to measure exact width & height
+  const domMap = new Map();
+  visibleNodes.forEach(({ node, dir }) => {
+    const el = buildNodeEl(node, dir);
+    el.style.left = '0px';
+    el.style.top = '0px';
+    nodesLayer.appendChild(el);
+    domMap.set(node.id, el);
+  });
+
+  visibleNodes.forEach(({ node }) => {
+    const el = domMap.get(node.id);
+    node._w = el.offsetWidth;
+    node._h = el.offsetHeight;
+  });
+
+  // 2. Compute layout coordinates
+  const root = MINDMAP_DATA;
+  root._x = -root._w / 2;
+  root._y = -root._h / 2;
+  root._dir = 0;
+
+  const rightKids = [];
+  const leftKids = [];
+  if (!state.collapsed.has(root.id) && root.children) {
+    root.children.forEach(c => {
+      if (state.layout === 'right' || c.side !== 'left') rightKids.push(c);
+      else leftKids.push(c);
+    });
+  }
+
+  function layoutSide(kids, dir) {
+    if (!kids.length) return;
+    kids.forEach(k => layoutSubtree(k, dir));
+    const gapY = GAP_Y[0];
+    let totalH = 0;
+    kids.forEach((k, i) => {
+      totalH += k._subH;
+      if (i > 0) totalH += gapY;
+    });
+    let curY = -totalH / 2;
+    const startX = dir === 1 ? (root._x + root._w + GAP_X[0]) : (root._x - GAP_X[0]);
+    kids.forEach(k => {
+      positionSubtree(k, startX, curY + k._subH / 2, dir);
+      curY += k._subH + gapY;
+    });
+  }
+
+  layoutSide(rightKids, 1);
+  layoutSide(leftKids, -1);
+
+  // 3. Apply positions to DOM
+  visibleNodes.forEach(({ node }) => {
+    const el = domMap.get(node.id);
+    el.style.left = `${Math.round(node._x)}px`;
+    el.style.top = `${Math.round(node._y)}px`;
+  });
+
+  // 4. Draw smooth XMind Cubic Bezier SVG curves
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const frag = document.createDocumentFragment();
+
+  visibleNodes.forEach(({ node }) => {
+    if (!node._parent) return;
+    const p = node._parent;
+    const dir = node._dir;
+
+    let x1, y1, x2, y2;
+    if (p._level === 0) {
+      x1 = dir === 1 ? (p._x + p._w - 4) : (p._x + 4);
+      y1 = p._y + p._h / 2;
+    } else {
+      x1 = dir === 1 ? (p._x + p._w) : p._x;
+      y1 = p._y + p._h / 2;
+    }
+    x2 = dir === 1 ? node._x : (node._x + node._w);
+    y2 = node._y + node._h / 2;
+
+    const dx = Math.abs(x2 - x1);
+    const cp1x = x1 + dir * dx * 0.46;
+    const cp2x = x2 - dir * dx * 0.46;
+
+    const path = document.createElementNS(svgNS, 'path');
+    path.setAttribute('d', `M ${x1} ${y1} C ${cp1x} ${y1}, ${cp2x} ${y2}, ${x2} ${y2}`);
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', node._color);
+    path.setAttribute('stroke-linecap', 'round');
+
+    const sw = node._level === 1 ? 3.4 : (node._level === 2 ? 2.2 : (node._level === 3 ? 1.6 : 1.2));
+    path.setAttribute('stroke-width', sw);
+    const op = (state.searchHits.size > 0 && !state.searchHits.has(node.id)) ? 0.18 : (node._level === 1 ? 0.85 : 0.62);
+    path.setAttribute('stroke-opacity', op);
+
+    frag.appendChild(path);
+  });
+
+  edgesSvg.appendChild(frag);
+  updateMasteryUI();
+}
+
+// ============================================================
+// 5. 画布平移、缩放与视角定位
+// ============================================================
+function applyTransform(animate = false) {
+  viewport.style.transition = animate ? 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+  viewport.style.transform = `translate(${state.tx}px, ${state.ty}px) scale(${state.scale})`;
+  document.getElementById('zoomPct').textContent = `${Math.round(state.scale * 100)}%`;
+}
+
+function getBounds(rootNode = MINDMAP_DATA) {
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  function walk(n) {
+    if (typeof n._x !== 'number') return;
+    minX = Math.min(minX, n._x);
+    maxX = Math.max(maxX, n._x + n._w);
+    minY = Math.min(minY, n._y);
+    maxY = Math.max(maxY, n._y + n._h);
+    if (!state.collapsed.has(n.id) && n.children) {
+      n.children.forEach(walk);
+    }
+  }
+  walk(rootNode);
+  return { minX, maxX, minY, maxY, w: maxX - minX, h: maxY - minY };
+}
+
+function fitSubtree(rootNode = MINDMAP_DATA, animate = false) {
+  const b = getBounds(rootNode);
+  if (!isFinite(b.w) || b.w <= 0) return;
+  const topOffset = document.querySelector('.topbar').offsetHeight + 18;
+  const padX = 48, padY = 44;
+  const availW = Math.max(300, window.innerWidth - padX * 2);
+  const availH = Math.max(240, window.innerHeight - topOffset - padY * 2);
+
+  let s = Math.min(availW / b.w, availH / b.h);
+  s = Math.max(0.28, Math.min(1.18, s));
+  state.scale = s;
+
+  const cx = (b.minX + b.maxX) / 2;
+  const cy = (b.minY + b.maxY) / 2;
+  state.tx = window.innerWidth / 2 - cx * s;
+  state.ty = topOffset + (window.innerHeight - topOffset) / 2 - cy * s;
+  applyTransform(animate);
+}
+
+function fitToScreen(animate = false) {
+  fitSubtree(MINDMAP_DATA, animate);
+}
+
+function centerOnNode(node, targetScale = null, animate = true) {
+  if (typeof node._x !== 'number') return;
+  if (targetScale) state.scale = targetScale;
+  const topOffset = document.querySelector('.topbar').offsetHeight;
+  const cx = node._x + node._w / 2;
+  const cy = node._y + node._h / 2;
+  state.tx = window.innerWidth / 2 - cx * state.scale;
+  state.ty = topOffset + (window.innerHeight - topOffset) / 2 - cy * state.scale;
+  applyTransform(animate);
+}
+
+// Mouse drag panning
+let isDragging = false, dragStartX = 0, dragStartY = 0, startTx = 0, startTy = 0;
+
+stage.addEventListener('mousedown', (e) => {
+  if (e.button !== 0) return;
+  isDragging = true;
+  dragStartX = e.clientX;
+  dragStartY = e.clientY;
+  startTx = state.tx;
+  startTy = state.ty;
+  stage.classList.add('dragging');
+});
+
+window.addEventListener('mousemove', (e) => {
+  if (!isDragging) return;
+  state.tx = startTx + (e.clientX - dragStartX);
+  state.ty = startTy + (e.clientY - dragStartY);
+  applyTransform(false);
+});
+
+window.addEventListener('mouseup', () => {
+  if (!isDragging) return;
+  isDragging = false;
+  stage.classList.remove('dragging');
+});
+
+// Touch panning & two-finger pinch-to-zoom (mobile)
+let isPinching = false;
+let pinchStartDist = 0;
+let pinchStartScale = 1;
+let pinchWorldX = 0;
+let pinchWorldY = 0;
+
+function getTouchDist(t1, t2) {
+  return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+}
+
+function getTouchMid(t1, t2) {
+  return {
+    x: (t1.clientX + t2.clientX) / 2,
+    y: (t1.clientY + t2.clientY) / 2
+  };
+}
+
+stage.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 2) {
+    isDragging = false;
+    isPinching = true;
+    const [t1, t2] = e.touches;
+    pinchStartDist = Math.max(10, getTouchDist(t1, t2));
+    pinchStartScale = state.scale;
+    const mid = getTouchMid(t1, t2);
+    pinchWorldX = (mid.x - state.tx) / state.scale;
+    pinchWorldY = (mid.y - state.ty) / state.scale;
+  } else if (e.touches.length === 1) {
+    isPinching = false;
+    const t = e.touches[0];
+    isDragging = true;
+    dragStartX = t.clientX;
+    dragStartY = t.clientY;
+    startTx = state.tx;
+    startTy = state.ty;
+  }
+}, { passive: true });
+
+stage.addEventListener('touchmove', (e) => {
+  if (isPinching && e.touches.length === 2) {
+    e.preventDefault();
+    const [t1, t2] = e.touches;
+    const dist = getTouchDist(t1, t2);
+    const mid = getTouchMid(t1, t2);
+    const newScale = Math.max(0.22, Math.min(2.2, pinchStartScale * (dist / pinchStartDist)));
+    state.scale = newScale;
+    state.tx = mid.x - pinchWorldX * newScale;
+    state.ty = mid.y - pinchWorldY * newScale;
+    applyTransform(false);
+  } else if (isDragging && e.touches.length === 1) {
+    e.preventDefault();
+    const t = e.touches[0];
+    state.tx = startTx + (t.clientX - dragStartX);
+    state.ty = startTy + (t.clientY - dragStartY);
+    applyTransform(false);
+  }
+}, { passive: false });
+
+function handleTouchEnd(e) {
+  if (e.touches.length === 2) {
+    // Still 2 fingers down: re-anchor pinch
+    const [t1, t2] = e.touches;
+    isPinching = true;
+    isDragging = false;
+    pinchStartDist = Math.max(10, getTouchDist(t1, t2));
+    pinchStartScale = state.scale;
+    const mid = getTouchMid(t1, t2);
+    pinchWorldX = (mid.x - state.tx) / state.scale;
+    pinchWorldY = (mid.y - state.ty) / state.scale;
+  } else if (e.touches.length === 1) {
+    // Seamless transition from pinch to 1-finger pan without jump
+    isPinching = false;
+    isDragging = true;
+    const t = e.touches[0];
+    dragStartX = t.clientX;
+    dragStartY = t.clientY;
+    startTx = state.tx;
+    startTy = state.ty;
+  } else {
+    isPinching = false;
+    isDragging = false;
+  }
+}
+
+stage.addEventListener('touchend', handleTouchEnd, { passive: true });
+stage.addEventListener('touchcancel', handleTouchEnd, { passive: true });
+
+// Prevent Safari native pinch-zoom hijacking on the canvas
+stage.addEventListener('gesturestart', (e) => e.preventDefault());
+stage.addEventListener('gesturechange', (e) => e.preventDefault());
+
+// Wheel zoom toward cursor
+stage.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const factor = e.deltaY < 0 ? 1.1 : 0.91;
+  zoomAt(e.clientX, e.clientY, state.scale * factor);
+}, { passive: false });
+
+function zoomAt(clientX, clientY, newScale) {
+  newScale = Math.max(0.22, Math.min(2.2, newScale));
+  const ratio = newScale / state.scale;
+  state.tx = clientX - (clientX - state.tx) * ratio;
+  state.ty = clientY - (clientY - state.ty) * ratio;
+  state.scale = newScale;
+  applyTransform(false);
+}
+
+stage.addEventListener('dblclick', () => fitToScreen(true));
+stage.addEventListener('click', () => closeDetailCard());
+
+// ============================================================
+// 6. 节点速记卡 & 背熟进度
+// ============================================================
+const detailCard = document.getElementById('detailCard');
+const dcCrumb = document.getElementById('dcCrumb');
+const dcTitle = document.getElementById('dcTitle');
+const dcBody = document.getElementById('dcBody');
+const dcMasterBtn = document.getElementById('dcMasterBtn');
+const dcToggleChildren = document.getElementById('dcToggleChildren');
+const dcFocusBtn = document.getElementById('dcFocusBtn');
+
+function getBreadcrumb(node) {
+  const parts = [];
+  let cur = node._parent;
+  while (cur && cur._level > 0) {
+    parts.unshift(cur.short || cur.label);
+    cur = cur._parent;
+  }
+  return parts.length ? parts.join(' › ') : MINDMAP_DATA.label;
+}
+
+function selectNode(id, openCard = true) {
+  state.selectedId = id;
+  document.querySelectorAll('.mm-node.selected').forEach(el => el.classList.remove('selected'));
+  const el = nodesLayer.querySelector(`.mm-node[data-id="${CSS.escape(id)}"]`);
+  if (el) el.classList.add('selected');
+
+  const node = nodeMap.get(id);
+  if (!node || !openCard) return;
+
+  dcCrumb.textContent = getBreadcrumb(node);
+  dcTitle.textContent = node.label;
+
+  let bodyHtml = node.note || '';
+  if (!bodyHtml) {
+    // Inherit parent note if leaf has no dedicated note
+    if (node._parent && node._parent.note) {
+      bodyHtml = `<div style="font-size:11px;color:var(--text-3);margin-bottom:4px">所属考点速记提示：</div>${node._parent.note}`;
+    } else if (node.children && node.children.length) {
+      bodyHtml = `包含 <strong>${node.children.length}</strong> 个直接子分支（共 ${countDescendants(node)} 个知识点）。点击右侧小圆点或双击节点可展开/折叠。`;
+    } else {
+      bodyHtml = '💡 建议结合所属章节框架默背本条关键词，点击下方「标记已背熟」记录冲刺进度。';
+    }
+  }
+  dcBody.innerHTML = bodyHtml;
+
+  const isDone = state.mastered.has(id);
+  dcMasterBtn.classList.toggle('done', isDone);
+  dcMasterBtn.textContent = isDone ? '✓ 已背熟（点击取消）' : '✅ 标记已背熟';
+
+  dcToggleChildren.style.display = (!node._isLeaf && node._level > 0) ? 'inline-flex' : 'none';
+  detailCard.classList.add('open');
+}
+
+function closeDetailCard() {
+  detailCard.classList.remove('open');
+}
+
+document.getElementById('dcClose').addEventListener('click', closeDetailCard);
+
+dcMasterBtn.addEventListener('click', () => {
+  if (!state.selectedId) return;
+  if (state.mastered.has(state.selectedId)) state.mastered.delete(state.selectedId);
+  else state.mastered.add(state.selectedId);
+  try {
+    localStorage.setItem(STORAGE_MASTERED, JSON.stringify([...state.mastered]));
+  } catch {}
+  render();
+  selectNode(state.selectedId, true);
+});
+
+dcToggleChildren.addEventListener('click', () => {
+  if (!state.selectedId) return;
+  toggleCollapse(state.selectedId);
+  selectNode(state.selectedId, true);
+});
+
+dcFocusBtn.addEventListener('click', () => {
+  const node = nodeMap.get(state.selectedId);
+  if (node) centerOnNode(node, Math.max(state.scale, 1.05), true);
+});
+
+function updateMasteryUI() {
+  // Count level 2 branch points as trackable core checkpoints
+  let total = 0, done = 0;
+  nodeMap.forEach(n => {
+    if (n._level === 2) {
+      total++;
+      if (state.mastered.has(n.id)) done++;
+    }
+  });
+  const totalMastered = state.mastered.size;
+  document.getElementById('masteryText').textContent = `${done}/${total} 考点` + (totalMastered > done ? ` (+${totalMastered - done})` : '');
+}
+
+// ============================================================
+// 7. 工具栏交互绑定
+// ============================================================
+function setActiveDepthBtn(activeId) {
+  ['lvl1Btn', 'lvl2Btn', 'lvl3Btn', 'lvlAllBtn'].forEach(id => {
+    document.getElementById(id).classList.toggle('active', id === activeId);
+  });
+}
+
+document.getElementById('layoutBalanced').addEventListener('click', () => {
+  state.layout = 'balanced';
+  document.getElementById('layoutBalanced').classList.add('active');
+  document.getElementById('layoutRight').classList.remove('active');
+  render();
+  fitToScreen(true);
+});
+
+document.getElementById('layoutRight').addEventListener('click', () => {
+  state.layout = 'right';
+  document.getElementById('layoutRight').classList.add('active');
+  document.getElementById('layoutBalanced').classList.remove('active');
+  render();
+  fitToScreen(true);
+});
+
+document.getElementById('lvl1Btn').addEventListener('click', () => {
+  setExpandDepth(1); setActiveDepthBtn('lvl1Btn');
+  state.activeChapterId = 'all'; updateChapterBarUI();
+  render(); fitToScreen(true);
+});
+
+document.getElementById('lvl2Btn').addEventListener('click', () => {
+  setExpandDepth(2); setActiveDepthBtn('lvl2Btn');
+  state.activeChapterId = 'all'; updateChapterBarUI();
+  render(); fitToScreen(true);
+});
+
+document.getElementById('lvl3Btn').addEventListener('click', () => {
+  setExpandDepth(3); setActiveDepthBtn('lvl3Btn');
+  state.activeChapterId = 'all'; updateChapterBarUI();
+  render(); fitToScreen(true);
+});
+
+document.getElementById('lvlAllBtn').addEventListener('click', () => {
+  setExpandDepth(99); setActiveDepthBtn('lvlAllBtn');
+  state.activeChapterId = 'all'; updateChapterBarUI();
+  render(); fitToScreen(true);
+});
+
+// Recall / Cloze Mode
+const recallBtn = document.getElementById('recallBtn');
+recallBtn.addEventListener('click', () => {
+  state.recallMode = !state.recallMode;
+  state.revealed.clear();
+  document.body.classList.toggle('recall-mode', state.recallMode);
+  recallBtn.classList.toggle('recall-on', state.recallMode);
+  recallBtn.textContent = state.recallMode ? '🧠 背诵中（点击揭晓）' : '🧠 背诵遮罩';
+  if (state.recallMode) {
+    // Expand active chapter (or entire map if viewing all) to Level 4 so all concrete leaf points can be self-tested!
+    if (state.activeChapterId !== 'all' && chapterMap.has(state.activeChapterId)) {
+      expandSubtreeAll(chapterMap.get(state.activeChapterId));
+    } else {
+      setExpandDepth(99);
+    }
+    setActiveDepthBtn('lvlAllBtn');
+    render();
+  } else {
+    render();
+  }
+});
+
+// Search
+const searchInput = document.getElementById('searchInput');
+const searchClear = document.getElementById('searchClear');
+const searchCount = document.getElementById('searchCount');
+
+function runSearch(q) {
+  q = q.trim().toLowerCase();
+  state.searchQuery = q;
+  state.searchHits.clear();
+  searchClear.style.display = q ? 'block' : 'none';
+
+  if (!q) {
+    searchCount.textContent = '';
+    render();
+    return;
+  }
+
+  let firstHit = null;
+  nodeMap.forEach(n => {
+    const hay = `${n.label} ${n.sub || ''} ${n.note || ''}`.toLowerCase();
+    if (hay.includes(q)) {
+      state.searchHits.add(n.id);
+      if (!firstHit) firstHit = n;
+      // Expand all ancestors of matching nodes
+      let p = n._parent;
+      while (p) {
+        state.collapsed.delete(p.id);
+        p = p._parent;
+      }
+    }
+  });
+
+  searchCount.textContent = state.searchHits.size ? `${state.searchHits.size} 处` : '无匹配';
+  render();
+  if (firstHit) {
+    centerOnNode(firstHit, Math.max(state.scale, 1.0), true);
+    selectNode(firstHit.id, true);
+  }
+}
+
+let searchTimer = null;
+searchInput.addEventListener('input', (e) => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => runSearch(e.target.value), 160);
+});
+searchClear.addEventListener('click', () => {
+  searchInput.value = '';
+  runSearch('');
+  searchInput.focus();
+});
+
+// Zoom buttons
+document.getElementById('zoomIn').addEventListener('click', () => {
+  zoomAt(window.innerWidth / 2, window.innerHeight / 2, state.scale * 1.18);
+});
+document.getElementById('zoomOut').addEventListener('click', () => {
+  zoomAt(window.innerWidth / 2, window.innerHeight / 2, state.scale * 0.85);
+});
+document.getElementById('zoomPct').addEventListener('click', () => {
+  zoomAt(window.innerWidth / 2, window.innerHeight / 2, 1);
+});
+document.getElementById('fitBtn').addEventListener('click', () => fitToScreen(true));
+
+// Dark mode
+const darkBtn = document.getElementById('darkBtn');
+darkBtn.textContent = state.darkMode ? '☀️' : '🌙';
+darkBtn.addEventListener('click', () => {
+  state.darkMode = !state.darkMode;
+  document.body.classList.toggle('dark', state.darkMode);
+  darkBtn.textContent = state.darkMode ? '☀️' : '🌙';
+  try { localStorage.setItem(STORAGE_DARK, String(state.darkMode)); } catch {}
+});
+
+// Fullscreen
+document.getElementById('fullBtn').addEventListener('click', () => {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+  }
+});
+
+// Keyboard shortcuts
+window.addEventListener('keydown', (e) => {
+  if (document.activeElement === searchInput) {
+    if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+    return;
+  }
+  if (e.key === '/' || (e.ctrlKey && e.key.toLowerCase() === 'f')) {
+    e.preventDefault(); searchInput.focus();
+  } else if (e.key === '0') {
+    fitToScreen(true);
+  } else if (e.key === 'Escape') {
+    closeDetailCard();
+  }
+});
+
+// ============================================================
+// 8. 初始化渲染
+// ============================================================
+buildChapterBar();
+render();
+// Slight delay to guarantee fonts & layout settled before initial fit
+requestAnimationFrame(() => fitToScreen(false));
+window.addEventListener('resize', () => {
+  // Keep canvas responsive without jarring jumps
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第3讲 金融科技的核心技术——云计算</title>
+  <link rel="stylesheet" href="../unit.css">
+  <link rel="stylesheet" href="../theme-apple-frost.css">
+</head>
+<body data-unit-id="3">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">第3讲</span>
+        <span class="hero-star-pill s5">★★★★★ 核心重点</span>
+      </div>
+      <h1>第3讲 金融科技的核心技术——云计算</h1>
+      <div class="hero-tags"><span class="hero-tag">☁️ 算力底座（ABCD-C）</span>
+        <span class="hero-tag">🏗️ IaaS / PaaS / SaaS</span>
+        <span class="hero-tag">🌐 五大部署与九大技术</span>
+        <span class="hero-tag">🏦 金融云标杆案例</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 知识导图与考情</button>
+<button class="nav-tab" type="button" data-target="tab2">☁️ 定义、特征与服务模式</button>
+<button class="nav-tab" type="button" data-target="tab3">⚙️ 部署模式、原理与核心技术</button>
+<button class="nav-tab" type="button" data-target="tab4">🏦 金融云应用与安全合规</button>
+<button class="nav-tab" type="button" data-target="tab5">✏️ 模拟自测题</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card">
+  <div class="card-header">
+    <h2>全章知识框架导图</h2>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart LR
+  R[&quot;第3讲 云计算（ABCD-C 算力底座）&quot;]:::root
+  R --&gt; A[&quot;定义、特征与服务模式 ★★★★★&quot;]:::s5
+  R --&gt; B[&quot;部署模式、原理与技术 ★★★★★&quot;]:::s5
+  R --&gt; C[&quot;金融云应用与安全合规 ★★★★★&quot;]:::s5
+  R --&gt; D[&quot;发展历程与未来趋势 ★★★&quot;]:::s3
+  A --&gt; A1[&quot;水电气比喻 / NIST与科技部定义&quot;]:::s5
+  A --&gt; A2[&quot;NIST五大特征 + 四大扩展特征&quot;]:::s5
+  A --&gt; A3[&quot;IaaS / PaaS / SaaS + 智能云MaaS&quot;]:::s5
+  B --&gt; B1[&quot;公有/私有/社区/混合/专属云&quot;]:::s5
+  B --&gt; B2[&quot;五大原理关键词 + 九大核心技术&quot;]:::s5
+  C --&gt; C1[&quot;银行/证券/保险/支付五大案例&quot;]:::s5
+  C --&gt; C2[&quot;两地三中心 / 自主可控 / 绿色云&quot;]:::s4
+  D --&gt; D1[&quot;1965-2022里程碑 / 边缘+量子云&quot;]:::s3
+  classDef root fill:#0f3d3e,stroke:#092627,color:#f8f6f1,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold
+  classDef s3 fill:#e6f0ef,stroke:#0f3d3e,stroke-width:1.2px,color:#092627</div></div>
+<div class="callout exam"><p><strong>考情提示</strong>：本讲属于闭卷期末考试核心范围（前 5 讲）的 <strong>ABCD 核心技术之 C（Cloud）</strong>，核心定位是<strong>提供算力，使算力像水、电、气一样可获取</strong>。点击右上角 <strong><code class="inline-code">🧠 默写模式</code></strong> 可对所有加粗必背关键词打模糊滤镜，单击任意一处核对记忆。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>期末考情速览与答题铁律</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>题型</th><th>题量与分值</th><th>本讲高频考点</th><th>答题铁律与避坑指南</th></tr></thead><tbody><tr><td><strong>选择题</strong></td><td>5道 × 3分 = 15分</td><td>NIST 五大特征、IaaS/PaaS/SaaS 归类、机构定义辨析</td><td>无考点提示，<strong>表述可能变式，切忌死记选项，务必审清边界</strong></td></tr><tr><td><strong>简答题</strong></td><td>3道 × 10分 = 30分</td><td>基本原理、三大服务模式、五大部署模式、金融领域应用</td><td><strong>绝不能只写一句话</strong>，须分点展开并结合课件案例（<em>工行/百信/富途/众安/银联云</em>）</td></tr><tr><td><strong>判断题</strong></td><td>3道 × 10分 = 30分</td><td>“东数西算”归属、私有云物理位置、IaaS/PaaS 职责边界</td><td><strong>必须先明确立场（对/错），再分条阐述理由</strong>，无立场或无理由最多得一半</td></tr><tr><td><strong>开放性综合题</strong></td><td>1道 × 25分 = 25分</td><td>跨讲联动（云计算算力底座 + 大数据 + AI/MaaS + 安全监管）</td><td>基于 2026 年真实新闻案例设多小问，结合经济金融与监管逻辑展开</td></tr></tbody></table></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点一：云计算的定义、水电气比喻与机构定义辨析</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 通用定义与 ABCD 核心定位</h4>
+<ol>
+<li><strong>通用定义</strong>：云计算是通过互联网<strong>远程访问</strong>庞大的计算资源集合，用户可<strong>按需获取</strong>计算能力、存储空间或应用程序服务，<strong>无需了解、管理底层硬件和软件细节</strong>，只需<strong>根据实际使用量支付费用</strong>。</li>
+<li><strong>ABCD 定位（C = Cloud）</strong>：<strong>提供算力</strong>，让算力像<strong>水、电、气（自来水）</strong>一样可获取——“<strong>拧开即用，按量付费</strong>”，降低科技使用门槛，这是云计算从诞生至今始终不变的本质。</li>
+</ol>
+<h4>2. 权威机构定义与“东数西算”辨析</h4>
+<div class="table-wrap"><table><thead><tr><th>机构 / 战略</th><th>核心口径</th><th>关键词记忆锚点</th><th>考试辨析提醒</th></tr></thead><tbody><tr><td><strong>美国 NIST（2011年标准定义）</strong></td><td>允许<strong>随时随地、便捷地、随需应变地</strong>从<strong>可配置的计算资源共享池</strong>获取所需资源（网络、服务器、存储、应用、服务），资源的<strong>快速供应和释放</strong>仅需<strong>极小管理工作量或服务商协助</strong>。</td><td><code class="inline-code">ubiquitous, on-demand</code>、<code class="inline-code">shared pool</code>、<code class="inline-code">rapidly provisioned</code></td><td>国际最权威标准定义，同时提出<strong>五大基本特征</strong>与 <strong>NIST 云计算参考架构</strong></td></tr><tr><td><strong>中国科技部（2012年“十二五”专项规划）</strong></td><td>云计算是<strong>互联网时代信息基础设施与应用服务模式的重要形态</strong>，是<strong>新一代信息技术集约化发展的必然趋势</strong>；以<strong>资源聚合和虚拟化、应用服务和专业化、按需供给和灵便使用</strong>模式，提供<strong>高效能、低成本、低功耗</strong>的计算与数据服务。</td><td>信息基础设施重要形态、集约化发展、三组服务模式、三项效能指标</td><td><strong>科技部定义的是云计算本身</strong>，并非“东数西算”</td></tr><tr><td><strong>“东数西算”国家战略</strong></td><td>我国优化全国算力基础设施布局的重大工程战略（将东部算力需求有序引导至西部），在算力协同语境下由不同机构给出相应界定与阐释。</td><td>国家算力布局战略、不同机构定义</td><td><strong>非科技部定义！</strong>切勿将其归入科技部云计算定义</td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>易错避坑（本讲最高频陷阱）</strong>：复习重点明确警示——<strong>“东数西算”属于不同机构给出的定义与国家算力布局战略，并非中国科技部在《中国云科技发展“十二五”专项规划》中给出的定义！</strong>判断题若将“东数西算”安在科技部名下，必须先答<strong>错误</strong>，再分别还原两者原口径。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点二：云计算的核心特征（NIST 五大特征 + 四大扩展特征）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. NIST 五大基本特征（必背）</h4>
+<ol>
+<li><strong>按需自助服务（On-Demand Self-Service）</strong>：用户通过网络按需自行申请和管理计算资源，<strong>无需人工干预</strong>，实现快速配置与释放。</li>
+<li><strong>广泛的网络接入（Broad Network Access）</strong>：通过互联网在多种终端设备（PC、移动端等）上访问，确保用户在<strong>任何地点</strong>都能接入数据与应用。</li>
+<li><strong>资源池化 / 资源共享（Resource Pooling）</strong>：将服务器、存储、网络汇集到<strong>虚拟化的资源池</strong>中，用户<strong>无需了解资源的具体物理位置</strong>即可按需访问，大幅提升资源利用率。</li>
+<li><strong>快速弹性伸缩（Rapid Elasticity）</strong>：根据负载变化快速增减资源，且伸缩是<strong>自动化的（Automatic Scaling）</strong>，从容应对<em>双 11、春节红包、证券开盘</em>等瞬时高峰。</li>
+<li><strong>服务度量与优化 / 可度量服务（Measured Service）</strong>：对资源消耗进行监控、控制与报告，按量计费并优化成本；服务商提供清晰的<strong>服务级别协议（SLA, Service Level Agreement）</strong>。</li>
+</ol>
+<h4>2. 四大扩展特征（补充展开）</h4>
+<ul>
+<li><strong>易于维护（Ease of Maintenance）</strong>：云厂商负责系统维护与更新，减轻用户运维负担。</li>
+<li><strong>经济适用（Economical）</strong>：降低传统一次性重资产投入，提供更高成本效益的 IT 方案。</li>
+<li><strong>安全性（Security）</strong>：通过数据备份、加密和访问控制提供高级别数据保护。</li>
+<li><strong>随用随付（Pay-as-you-go）</strong>：仅为实际使用量付费，避免高额前期资本支出（<strong>CAPEX 转 OPEX</strong>）。</li>
+</ul>
+<div class="callout warn"><p><strong>易错避坑</strong>：在<strong>资源池化</strong>模式下，用户<strong>无需了解</strong>资源的具体物理位置即可按需访问；若判断题称“用户必须明确指定底层物理服务器所在机房位置”，应判为<strong>错误</strong>。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点三：云计算的服务模式（三大基础模式 + 智能云演进）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 三大核心服务模式（IaaS / PaaS / SaaS）分层对比</h4>
+<div class="table-wrap"><table><thead><tr><th>对比维度</th><th>IaaS（基础设施即服务）</th><th>PaaS（平台即服务）</th><th>SaaS（软件即服务）</th></tr></thead><tbody><tr><td><strong>英文全称</strong></td><td><strong>Infrastructure as a Service</strong></td><td><strong>Platform as a Service</strong></td><td><strong>Software as a Service</strong></td></tr><tr><td><strong>提供核心内容</strong></td><td>虚拟化服务器、存储、网络等底层 IT 基础设施</td><td>应用开发、测试、部署平台（含运行环境、数据库、中间件）</td><td>免安装、通过浏览器或客户端直接使用的完整软件</td></tr><tr><td><strong>服务商管理范围</strong></td><td>底层硬件、虚拟化层、网络与存储</td><td>底层设施 + 操作系统 + <strong>运行环境、数据库、中间件</strong></td><td><strong>全部</strong>（基础设施、中间件、应用软件、数据运维）</td></tr><tr><td><strong>用户负责范围</strong></td><td>操作系统、中间件、运行环境、业务代码、数据</td><td><strong>仅专注编写和提交业务代码、管理应用数据</strong></td><td>无需安装维护，按订阅或使用量直接使用与配置</td></tr><tr><td><strong>灵活性与门槛</strong></td><td><strong>最灵活</strong>，对用户 IT 运维能力要求最高</td><td>灵活性居中，面向开发者，显著降低运维门槛</td><td>灵活性最低，零技术门槛，面向终端业务用户</td></tr><tr><td><strong>典型代表案例</strong></td><td><em>AWS（S3/EC2）、微软 Azure、Google Cloud、阿里云</em></td><td><em>Google App Engine、Heroku、托管数据库 / Serverless</em></td><td><em>Salesforce（CRM）、Office 365、Zoom、钉钉</em></td></tr><tr><td><strong>工行金融云映射</strong></td><td><em>基础设施云（资源池化、两地三中心）</em></td><td><em>应用平台云（容器技术、分布式架构）</em></td><td><em>金融生态云（多租户、行业生态服务）</em></td></tr></tbody></table></div>
+<h4>2. 通用云向“智能云”演进的新兴服务模式</h4>
+<p>随着大语言模型与人工智能爆发，通用云计算正加速升级为<strong>智能云</strong>：</p>
+<ul>
+<li><strong>AIaaS（人工智能即服务）</strong>：通过云平台提供各类 AI 能力，用户无需自建或维护 AI 模型与底层设施。</li>
+<li><strong>AIPaaS（人工智能平台即服务）</strong>：提供简化 AI 开发平台，使非深度 AI 背景开发者也能构建、训练、部署和管理模型。</li>
+<li><strong>MaaS（模型即服务，Model as a Service）</strong>：将<strong>大模型本身</strong>作为即用型云服务交付，是 <strong>AIaaS 的一个子集</strong>，特别强调<strong>模型的即用性</strong>。<em>2022 年大模型爆发后，云厂商竞争已从“卖算力、卖存储”升级为“卖 AI 模型和智能服务”</em>。</li>
+<li><strong>AISaaS（人工智能软件即服务）</strong>：直接面向终端用户提供 AI 增强型应用，如<em>智能客服系统、个性化推荐引擎、自动化财务分析工具</em>。</li>
+</ul>
+<div class="callout warn"><p><strong>易错避坑</strong>：</p>
+<ol>
+<li><strong>灵活性误区</strong>：<strong>IaaS 才是最灵活</strong>的服务模式，而非 SaaS。</li>
+<li><strong>PaaS 职责边界</strong>：PaaS 厂商已搭好运行环境、数据库与<strong>中间件（middleware）</strong>，用户<strong>无需</strong>自行搭建。</li>
+<li><strong>MaaS 与 AIaaS 关系</strong>：<strong>MaaS 是 AIaaS 的一个子集</strong>，并非相互独立或 MaaS 包含 AIaaS。</li>
+</ol></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点四：云计算的五大部署模式</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="callout term"><p><strong>术语对照</strong>：课件列举了<strong>四种标准部署模式</strong>（私有云、公有云、社区云、混合云），复习重点与<em>富途证券</em>案例额外强调了第五种<strong>专属云（专有云）</strong>。简答题建议<strong>完整答出五种</strong>以拿满采分点。</p></div>
+<div class="table-wrap"><table><thead><tr><th>部署模式</th><th>资源归属与服务对象</th><th>安全性与合规性</th><th>成本与弹性</th><th>典型代表 / 金融适用场景</th></tr></thead><tbody><tr><td><strong>私有云（Private Cloud）</strong></td><td>专为<strong>单一组织</strong>设计与构建（可部署在企业内部或<strong>第三方托管地点</strong>）</td><td><strong>极高</strong>，数据与系统控制权完全自主</td><td>前期建设与运维成本高，弹性受限于自有规模</td><td>大型商业银行核心系统；<em>中信百信银行（基于百度智能云构建私有云）</em></td></tr><tr><td><strong>公有云（Public Cloud）</strong></td><td>第三方云厂商拥有，面向<strong>公众多租户共享</strong></td><td>共享基础设施，物理隔离度相对较低</td><td><strong>成本最低、弹性最强</strong>，按需付费</td><td><em>阿里云、腾讯云、AWS</em>；<em>众安保险（核心业务系统搭建在阿里云上）</em></td></tr><tr><td><strong>社区云（Community Cloud）</strong></td><td>服务于<strong>特定社区或行业</strong>，共同管理或第三方运营</td><td>较高，满足同行业共同的安全与合规标准</td><td>成本由社区/行业成员共同分摊</td><td><em>上海基层治理数字化平台（新版“社区云”）</em>；行业金融云</td></tr><tr><td><strong>混合云（Hybrid Cloud）</strong></td><td>结合<strong>私有云与公有云</strong>，数据与应用可在两者间灵活移动</td><td>兼顾核心数据私密性与外围业务弹性</td><td>成本与弹性取得平衡，跨云治理较复杂</td><td>大中型金融机构主流选择（核心账务放私有云 + 高并发渠道放公有云）</td></tr><tr><td><strong>专属云（Dedicated Cloud）</strong></td><td>为<strong>特定单一客户独享隔离的物理资源</strong>（可依托公有云底座）</td><td><strong>极高</strong>（物理级隔离 + 金融级强合规）</td><td>成本介于公有云与完全自建私有云之间，兼具较好弹性</td><td><em>富途证券“金融专有云”（依托腾讯云）</em>、对物理隔离有硬性要求的持牌机构</td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>易错避坑</strong>：<strong>私有云不一定必须建在企业自有物理机房内</strong>，也可以部署在<strong>第三方托管地点</strong>；同样，<strong>公有云并非完全不能承载持牌金融机构核心业务</strong>，<em>众安保险</em>的核心系统便搭建在<em>阿里云</em>上并实现了“两地三中心”秒级灾备切换。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点五：云计算的基本原理与九大核心技术</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 云计算的基本原理与分布式运转流程</h4>
+<ul>
+<li><strong>复习重点五大原理关键词</strong>：<strong>按需获取算力、远程访问、按量付费、资源池化、弹性伸缩</strong>。</li>
+<li><strong>核心运转机制</strong>：通过互联网将计算任务分配到<strong>大量分布式计算机</strong>上，经虚拟化聚合形成资源池；任务被<strong>自动分拆</strong>为子任务交由多节点<strong>并行处理</strong>后汇总回传；底层虽分布广泛，但由<strong>中心化管理系统</strong>统一监控、调度与弹性扩缩容。</li>
+</ul>
+<div class="mermaid-wrap"><div class="mermaid">flowchart LR
+  U[&quot;用户终端远程提交任务&quot;]:::s4 --&gt; C[&quot;中心化管理系统（调度/监控/计费）&quot;]:::root
+  C --&gt; S[&quot;任务自动分拆&quot;]:::s5
+  S --&gt; N1[&quot;分布式节点 1（虚拟化资源池）&quot;]:::s3
+  S --&gt; N2[&quot;分布式节点 2（并行处理）&quot;]:::s3
+  S --&gt; N3[&quot;分布式节点 N（弹性扩缩容）&quot;]:::s3
+  N1 --&gt; M[&quot;结果汇总与高可用校验&quot;]:::s4
+  N2 --&gt; M
+  N3 --&gt; M
+  M --&gt; R[&quot;按量计费并回传用户&quot;]:::root
+  classDef root fill:#0f3d3e,stroke:#092627,color:#f8f6f1,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold
+  classDef s3 fill:#e6f0ef,stroke:#0f3d3e,stroke-width:1.2px,color:#092627</div></div>
+<h4>2. 云计算的九大核心技术</h4>
+<ol>
+<li><strong>虚拟化技术（Virtualization）</strong>：<strong>实现云计算的关键</strong>；通过软件模拟硬件创建多个独立<strong>虚拟机（VM）</strong>，允许多用户共享单一物理主机而不互相干扰，大幅提升硬件利用率。</li>
+<li><strong>分布式存储（Distributed Storage）</strong>：将数据分散存储于多台服务器，通过<strong>智能定位服务</strong>管理位置，确保<strong>高可用性</strong>与<strong>可扩展性</strong>。</li>
+<li><strong>面向服务的架构（SOA, Service-Oriented Architecture）</strong>：将应用拆分为独立服务，通过<strong>标准通信协议和接口</strong>交互；核心理念是“<strong>一切皆服务</strong>”，强调<strong>自治、可重用性、松耦合性</strong>（“搭积木”）。</li>
+<li><strong>网格计算（Grid Computing）</strong>：将异地分散资源通过互联网组织为逻辑上的“<strong>超级计算机</strong>”，核心机制为<strong>任务并行分布式处理</strong>与<strong>动态调度</strong>。</li>
+<li><strong>分布式资源管理</strong>：通过算法实现<strong>资源调度</strong>与<strong>自动分配</strong>，应对负载波动。</li>
+<li><strong>分布式编程模型</strong>：以 <strong>MapReduce</strong> 为代表，降低海量数据并行计算编程门槛。</li>
+<li><strong>分布式数据管理技术</strong>：以 <strong>BigTable、HBase</strong> 为代表，支持海量数据高效存储与查询。</li>
+<li><strong>云计算平台管理技术</strong>：负责<strong>监控、安全、计费、用户管理</strong>，保障平台稳定与易用。</li>
+<li><strong>智能管理平台（容器与编排）</strong>：以 <strong>Docker（容器化）</strong> 与 <strong>Kubernetes / K8s（自动化部署与编排）</strong> 为代表，实现快速部署、<strong>故障自愈、自动扩缩容、资源调度</strong>。</li>
+</ol>
+<h4>3. 单体架构 vs SOA 架构 vs 微服务架构</h4>
+<div class="table-wrap"><table><thead><tr><th>维度</th><th>传统单体架构</th><th>SOA（面向服务的架构）</th><th>微服务（Microservices）</th></tr></thead><tbody><tr><td><strong>形象比喻</strong></td><td>“将所有鸡蛋放在一个篮子里”</td><td>“将鸡蛋分篮存放，通过标准化接口协同工作”</td><td>由 <strong>SOA 演进衍生</strong>而来，拆分更细粒度、更独立</td></tr><tr><td><strong>核心优缺点</strong></td><td>简单直接，但<strong>风险集中</strong>、难以扩展</td><td><strong>自治、可重用、松耦合</strong>，灵活稳健但初期复杂度高</td><td>配合容器（Docker/K8s）更易独立部署与秒级弹性伸缩</td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="3">
+  <div class="card-header">
+    <h2>考点六：云计算的发展历程与四大未来趋势</h2>
+    <span class="star-badge s3">★★★ 基础掌握</span>
+  </div>
+  <h4>1. 四大演进阶段与关键里程碑</h4>
+<ol>
+<li><strong>理论与技术萌芽（1960s–1990s）</strong>：<strong>1965 年</strong> <em>Christopher Strachey</em> 提出<strong>虚拟化</strong>概念；<strong>1999 年</strong> <em>VMware</em> 推出 VMware Workstation，同年 <em>Salesforce</em> 成立开启 <strong>SaaS</strong> 革命。</li>
+<li><strong>初步发展与商业化落地（2000s 初）</strong>：<strong>2006 年</strong> <em>亚马逊 AWS</em> 推出 <strong>S3 和 EC2</strong> 标志 <strong>IaaS 商业化落地</strong>，同年 <em>Google CEO Eric Schmidt</em> <strong>首次公开提出“云计算”概念</strong>；<strong>2008 年</strong> <em>Google App Engine</em> 推出（PaaS 雏形），<em>微软</em>宣布 Azure（2010 年商用）。</li>
+<li><strong>标准化与容器兴起（2008–2010s）</strong>：<strong>2011 年</strong>美国 <strong>NIST 发布云计算标准定义</strong>；<strong>2013 年</strong> <strong>Docker 发布</strong>，推动容器化灵活部署。</li>
+<li><strong>普及深化与智能云时代（2010s 中后期–至今）</strong>：<strong>混合云与边缘计算</strong>成为主流；<strong>2022 年大语言模型爆发</strong>引发 <strong>MaaS</strong> 浪潮。</li>
+</ol>
+<h4>2. 四大未来发展方向</h4>
+<ul>
+<li><strong>更高的安全与隐私保护、更智能的服务与管理</strong>。</li>
+<li><strong>边缘计算 + 云计算协同</strong>：将数据处理与决策下沉至<strong>数据生成源头</strong>，实现<strong>即时处理、降低延迟、减轻网络负担、增强隐私安全</strong>（<em>注意：边缘计算是与云计算协同，而非取代云计算</em>）。</li>
+<li><strong>绿色云计算</strong>：聚焦能源效率、低碳可持续与环境影响。</li>
+<li><strong>量子云计算</strong>：量子计算与云计算深度融合。</li>
+</ul>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点七：云计算在金融领域的应用与五大标杆案例</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 银行业应用（资产 / 负债 / 中间业务）与双标杆案例</h4>
+<ul>
+<li><strong>资产业务</strong>：自动化贷款审批与云端大数据信用评分、自动化合规监控与审计、数据加密与灾备、流动性风险实时监控与资金预测。</li>
+<li><strong>负债业务</strong>：快速开发个性化存款产品、提升反洗钱能力、大数据精准营销、24/7 在线客户关系管理（CRM）。</li>
+<li><strong>中间业务</strong>：高并发实时支付与低成本跨境支付、云端<strong>智能投顾</strong>、<strong>API 银行与开放银行</strong>（开放 API 集成第三方生态，创造新收入流）。</li>
+<li>**标杆案例 1：*中国工商银行金融云***</li>
+<ul>
+<li>基于 <strong>OpenStack</strong> 自主研发，完整覆盖 <strong>IaaS（基础设施云）+ PaaS（应用平台云）+ SaaS（金融生态云）</strong> 三层。</li>
+<li>基础设施云采用“<strong>两地三中心</strong>”高可用布局，支持<strong>分钟级资源调度</strong>；应用平台云借助<strong>容器技术与分布式架构</strong>实现<strong>秒级弹性伸缩</strong>；成功支撑<em>电子银行、春节红包、双 11</em> 等高并发场景，峰值达<strong>数万交易/秒</strong>。</li>
+</ul>
+<li>**标杆案例 2：*中信百信银行（百信银行）***</li>
+<ul>
+<li>2017 年由中信银行（70%）与百度（30%）发起，<strong>国内首个独立法人直销银行牌照</strong>。</li>
+<li>采用全面分布式架构，依托<strong>百度智能云</strong>构建<strong>私有云</strong>；打造“<strong>百信金融大脑</strong>”提供 AI 个性化服务；开放银行对接近 <strong>400 个生活场景</strong>、开放超 <strong>3000 个 API 接口</strong>。</li>
+</ul>
+</ul>
+<h4>2. 证券业应用与案例</h4>
+<ul>
+<li><strong>核心场景</strong>：海量实时行情分发（如<em>阿里云行情服务</em>接入交易所 <strong>Tick 级数据</strong>支持超低时延）、弹性伸缩防交易高峰过载、高性能分布式系统支持<strong>高频交易</strong>、自动化运维与 AI 自动交易机器人。</li>
+<li>**标杆案例 3：*富途证券（Futu Securities）***</li>
+<ul>
+<li>建设<strong>金融专有云</strong>并依托<strong>腾讯云</strong>，应对高并发交易与海量数据存储；定制 <strong>DDoS 攻击防护和协同防御方案</strong>提升抗风险能力；高峰快速扩容、低谷缩容优化 IT 成本。</li>
+</ul>
+</ul>
+<h4>3. 保险业应用（投保 / 核保 / 理赔全环节）与案例</h4>
+<ul>
+<li><strong>核心场景</strong>：个性化产品精准推荐、在线自助投保、大数据精准定价与自动核保、弹性应对理赔高峰与自动化赔付、<strong>OCR（光学字符识别）+ 深度学习</strong>自动识别医疗理赔单据、24/7 聊天机器人服务。</li>
+<li>**标杆案例 4：*众安在线财产保险（众安保险）***</li>
+<ul>
+<li><strong>中国首家互联网保险公司</strong>（不设传统分支机构），核心业务系统搭建在<strong>阿里云（公有云）</strong>上。</li>
+<li>依托弹性伸缩构建分布式架构，实现<strong>与监管机构数据实时对接</strong>；实施“<strong>两地三中心</strong>”灾备体系实现数据库<strong>秒级灾备切换</strong>；通过自动化运维测试快速推出<em>运动险、宠物险</em>等创新产品。</li>
+</ul>
+</ul>
+<h4>4. 支付领域应用（银行 / 收单 / 清算三侧）与案例</h4>
+<ul>
+<li><strong>电子支付 8 步流程</strong>：消费者发起 → 信息传输 → 商家服务器处理 → <strong>支付网关</strong>转发 → 银行验证 → 授权与扣款 → 交易确认与结算 → 记录与通知（涉及 7 类参与者：发起者、商家、<strong>认证中心 CA</strong>、支付网关、发卡行、收单行、<strong>金融专网</strong>）。</li>
+<li><strong>三侧上云</strong>：<strong>银行侧</strong>（云存储、反欺诈实时监控、移动支付扩展）；<strong>收单机构侧</strong>（多终端处理、<strong>智能路由</strong>分发、商户门户、弹性扩容）；<strong>清算机构侧</strong>（跨行清算加速、<strong>多地域备份与快速恢复</strong>、推动 API 标准化）。</li>
+<li>**标杆案例 5：*中国银联“银联云”***</li>
+<ul>
+<li>2020 年推出，采用<strong>多地多中心智网互联方案</strong>，强调从硬件到软件<strong>全栈自主可控</strong>；代表应用“<strong>云闪付</strong>”集成银行卡、NFC、二维码，实现无卡便捷支付。</li>
+</ul>
+</ul>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点八：云计算安全、合规与五大挑战</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <ol>
+<li><strong>数据安全与隐私保护</strong>：强化数据加密、访问控制与防网络攻击（如<em>富途证券定制 DDoS 协同防御</em>），严防云端数据泄露。</li>
+<li><strong>业务连续性与灾备高可用</strong>：金融中断后果严重，须通过“<strong>两地三中心</strong>”（<em>工行、众安</em>）、“<strong>多地多中心智网互联</strong>”（<em>银联云</em>）实现秒级灾备切换。</li>
+<li><strong>自主可控与供应商锁定风险</strong>：强调硬件到软件<strong>全栈自主可控</strong>（<em>银联云、工行基于 OpenStack 自研</em>），通过混合云/多云策略避免对单一厂商过度依赖。</li>
+<li><strong>严苛监管与合规治理</strong>：落实自动化合规监控、审计追踪、与监管机构数据实时对接及明确 <strong>SLA 服务级别协议</strong>。</li>
+<li><strong>能耗约束与绿色可持续</strong>：应对超大规模数据中心高能耗，推进<strong>绿色云计算</strong>与全国集约化算力布局。</li>
+</ol>
+</article>
+<article class="card kp-card" data-stars="3">
+  <div class="card-header">
+    <h2>核心术语中英文速查表</h2>
+    <span class="star-badge s3">★★★ 基础掌握</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>中文术语</th><th>英文全称 / 缩写</th><th>一句话定位</th></tr></thead><tbody><tr><td><strong>服务级别协议</strong></td><td>SLA (Service Level Agreement)</td><td>云服务商与用户间的服务质量与可用性契约</td></tr><tr><td><strong>基础设施 / 平台 / 软件即服务</strong></td><td>IaaS / PaaS / SaaS</td><td>云计算三大分层服务模式（灵活性依次递减）</td></tr><tr><td><strong>人工智能 / 模型即服务</strong></td><td>AIaaS / MaaS</td><td>智能云演进模式，MaaS 是 AIaaS 的子集</td></tr><tr><td><strong>面向服务的架构</strong></td><td>SOA (Service-Oriented Architecture)</td><td>“一切皆服务”，强调自治、可重用、松耦合</td></tr><tr><td><strong>容器与编排工具</strong></td><td>Docker / Kubernetes (K8s)</td><td>应用容器化打包与自动化部署、故障自愈编排</td></tr><tr><td><strong>光学字符识别 / 认证中心</strong></td><td>OCR / CA (Certificate Authority)</td><td>保险理赔单据自动识别 / 电子支付权威认证机构</td></tr></tbody></table></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab5">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<div class="qa-section-title">一、单项选择题</div>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 1</span></div>
+  <div class="qa-question"><p>某金融科技初创企业计划快速上线一款智能投顾 App，团队希望仅专注编写核心投资算法与业务逻辑代码、管理应用数据，而由云厂商全权负责底层服务器、运行环境、数据库和中间件的搭建与维护。该企业最适合选择以下哪种云计算服务模式？（ ）</p>
+<ul>
+<li>A. IaaS（基础设施即服务）</li>
+<li>B. PaaS（平台即服务）</li>
+<li>C. SaaS（软件即服务）</li>
+<li>D. 边缘计算（Edge Computing）</li>
+</ul></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：B</strong>。</p>
+<ul>
+<li><strong>解析</strong>：<strong>PaaS（平台即服务）</strong>由云厂商提供底层硬件、运行环境、数据库和中间件，用户只需专注编写和提交业务代码、管理应用数据；A 项 IaaS 需用户自管系统与环境；C 项 SaaS 直接使用成品软件无需开发。</li>
+</ul></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 2</span></div>
+  <div class="qa-question"><p>当“双 11”大促或证券市场开盘迎来瞬时海量交易请求时，金融云系统无需人工干预即可自动快速扩容计算节点，高峰过后再自动缩减资源以节约成本。这最主要体现了 NIST 概括的云计算五大基本特征中的哪一项？（ ）</p>
+<ul>
+<li>A. 广泛的网络接入（Broad Network Access）</li>
+<li>B. 资源池化（Resource Pooling）</li>
+<li>C. 快速弹性伸缩（Rapid Elasticity）</li>
+<li>D. 服务度量与优化（Measured Service）</li>
+</ul></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：C</strong>。</p>
+<ul>
+<li><strong>解析</strong>：<strong>快速弹性伸缩（Rapid Elasticity）</strong>指根据业务负载变化快速、自动化（Automatic Scaling）地增加或减少计算资源，确保服务从容应对峰值与低谷波动。</li>
+</ul></div>
+</article>
+<div class="qa-section-title">二、判断题（必须先明确立场，再分条阐述理由）</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">判断题 1 · 10分</span></div>
+  <div class="qa-question"><p>“东数西算”是我国科技部在《中国云科技发展“十二五”专项规划》中正式给出的云计算官方定义。</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>明确立场（2分）</strong>：<strong>错误</strong>。</li>
+<li><strong>辨析“东数西算”归属（4分）</strong>：“东数西算”是我国优化全国算力基础设施布局的重大工程战略，属于不同机构在不同语境下给出的定义与解读，<strong>并非中国科技部给出的定义</strong>。</li>
+<li><strong>还原科技部原口径（4分）</strong>：科技部在《中国云科技发展“十二五”专项规划》（2012）中定义的是<strong>云计算</strong>，将其界定为“互联网时代信息基础设施与应用服务模式的重要形态，是新一代信息技术集约化发展的必然趋势”，强调以资源聚合和虚拟化、应用服务和专业化、按需供给和灵便使用的服务模式，提供高效能、低成本、低功耗的计算与数据服务。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">判断题 2 · 10分</span></div>
+  <div class="qa-question"><p>在云计算的部署模式中，私有云必须完全建设在金融机构自有的物理机房内部，而公有云因资源向公众开放，完全无法应用于持牌金融机构的核心业务系统。</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>明确立场（2分）</strong>：<strong>错误</strong>。</li>
+<li><strong>驳斥前半句（4分）</strong>：私有云专为单一组织设计和构建，提供高度的数据安全性与可用性控制，但其物理位置<strong>既可以位于企业内部，也可以位于第三方托管地点</strong>，并非必须建在自有物理机房内。</li>
+<li><strong>驳斥后半句并结合案例（4分）</strong>：公有云通过云上安全加密、分布式架构与高可用灾备，同样可支撑持牌金融机构核心业务。例如中国首家互联网保险公司<em>众安保险</em>，其核心业务系统搭建在<em>阿里云（公有云）</em>上，利用弹性伸缩应对高并发，并实施“两地三中心”秒级灾备切换与监管数据实时对接；此外金融机构也可通过<strong>混合云</strong>或<strong>专属云</strong>（如<em>富途证券金融专有云</em>）兼顾安全与弹性。</li>
+</ol></div>
+</article>
+<div class="qa-section-title">三、简答题（切忌只写一句话，须分点展开并结合案例）</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 1 · 10分</span></div>
+  <div class="qa-question"><p><strong>请简述云计算的基本原理，并对比说明 IaaS、PaaS、SaaS 三种服务模式的核心区别，结合具体实例加以说明。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>云计算的基本原理（4分）</strong>：</li>
+<ul>
+<li>核心是通过互联网将计算任务分配到大量分布式计算机上，使算力像水、电、气一样拧开即用，五大核心关键词为<strong>按需获取算力、远程访问、按量付费、资源池化、弹性伸缩</strong>。</li>
+<li>具体运作上，借助<strong>虚拟化</strong>将硬件与存储聚合为资源池；将用户任务<strong>自动分拆</strong>为子任务交由多节点<strong>并行处理</strong>后汇总回传；由<strong>中心化管理系统</strong>统一监控、调度与动态扩缩容。</li>
+</ul>
+<li><strong>三种服务模式的核心区别与实例（6分，每项2分）</strong>：</li>
+<ul>
+<li><strong>IaaS（基础设施即服务）</strong>：提供虚拟化服务器、存储、网络等底层设施，<strong>最灵活</strong>，用户需自行管理操作系统、中间件与应用代码。<em>实例</em>：<em>AWS（EC2/S3）、阿里云</em>，或<em>工行金融云的“基础设施云”</em>。</li>
+<li><strong>PaaS（平台即服务）</strong>：厂商进一步提供运行环境、数据库和中间件，用户<strong>只需专注编写业务代码和管理应用数据</strong>。<em>实例</em>：<em>Google App Engine、Heroku</em>，或<em>工行金融云基于容器的“应用平台云”</em>。</li>
+<li><strong>SaaS（软件即服务）</strong>：厂商管理基础设施、中间件、应用软件和数据在内的一切，用户免安装、通过浏览器或客户端按订阅/按量直接使用。<em>实例</em>：<em>Salesforce、Office 365、钉钉</em>，或<em>工行“金融生态云”</em>。</li>
+</ul>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 2 · 10分</span></div>
+  <div class="qa-question"><p><strong>云计算如何赋能金融行业的数字化转型？请结合银行、证券、保险或支付领域中至少两个真实案例，阐述云计算在金融业务中的核心价值。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>云计算赋能金融业的四大核心价值（4分）</strong>：</li>
+<ul>
+<li><strong>弹性应对高并发与降本增效</strong>：依托资源池化与快速弹性伸缩从容应对大促、开盘、春节红包等瞬时峰值，实现按量付费、CAPEX 转 OPEX。</li>
+<li><strong>加速产品创新与开放生态</strong>：支持敏捷开发、自动化运维测试与 API 开放银行，快速推出个性化金融产品。</li>
+<li><strong>强化大数据风控与智能决策</strong>：为信用评分、智能投顾、反欺诈、精准核保与 OCR+深度学习理赔提供底层算力底座。</li>
+<li><strong>提升金融级安全与业务连续性</strong>：通过加密、定制 DDoS 防护与“两地三中心”/多地多中心灾备保障极端故障下的秒级恢复与严苛合规。</li>
+</ul>
+<li><strong>结合真实金融案例展开（6分，任选两个，每个3分）</strong>：</li>
+<ul>
+<li>**案例 A（银行业——<em>中国工商银行金融云</em>）<strong>：基于 OpenStack 自主研发，覆盖 IaaS/PaaS/SaaS 三层；采用“</strong>两地三中心<strong>”实现分钟级资源调度，借助容器与分布式架构实现</strong>秒级弹性伸缩**，成功支撑电子银行、春节红包、“双 11”等高并发场景（峰值数万交易/秒）。</li>
+<li>**案例 B（保险业——<em>众安保险</em>）**：中国首家互联网保险公司，核心系统搭建在<em>阿里云</em>上，依托弹性伸缩实现与监管机构数据实时对接；实施“<strong>两地三中心</strong>”秒级灾备切换，通过自动化运维测试快速推出<em>运动险、宠物险</em>等创新产品。</li>
+<li><em>（亦可选答：<strong>中信百信银行</strong>私有云与“百信金融大脑”开放超 3000 个 API；<strong>富途证券</strong>金融专有云与定制 DDoS 防护；<strong>中国银联“银联云”</strong>全栈自主可控、多地多中心智网互联并支撑“云闪付”。）</em></li>
+</ul>
+</ol></div>
+</article>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 第3讲 金融科技的核心技术-云计算（原始课件 PDF）</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../pdf/%E7%AC%AC3%E8%AE%B2%20%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80%E7%9A%84%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF-%E4%BA%91%E8%AE%A1%E7%AE%97.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../pdf/%E7%AC%AC3%E8%AE%B2%20%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80%E7%9A%84%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF-%E4%BA%91%E8%AE%A1%E7%AE%97.pdf" download="第3讲 金融科技的核心技术-云计算.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <iframe class="pdf-viewer" data-src="../pdf/%E7%AC%AC3%E8%AE%B2%20%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80%E7%9A%84%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF-%E4%BA%91%E8%AE%A1%E7%AE%97.pdf" title="第3讲 金融科技的核心技术-云计算（原始课件 PDF）"></iframe>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>

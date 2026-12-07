@@ -1,0 +1,222 @@
+\documentclass[12pt,a4paper,fontset=fandol]{ctexart}
+
+% === Packages ===
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,CJKbookmarks=true]{hyperref}
+\usepackage{geometry}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{xcolor}
+\usepackage{array,multirow,booktabs}
+\usepackage{enumitem}
+\usepackage[normalem]{ulem}
+
+% === Fix headheight warning ===
+\setlength{\headheight}{14.5pt}
+
+% === Colors ===
+\definecolor{boxorange}{RGB}{255,165,0}
+\definecolor{bgorange}{RGB}{255,245,230}
+\definecolor{boxblue}{RGB}{0,102,204}
+\definecolor{bgblue}{RGB}{230,242,255}
+\definecolor{boxgreen}{RGB}{0,128,0}
+\definecolor{bggreen}{RGB}{230,255,230}
+\definecolor{boxred}{RGB}{204,0,0}
+\definecolor{bgred}{RGB}{255,230,230}
+\definecolor{boxpurple}{RGB}{128,0,128}
+\definecolor{bgpurple}{RGB}{245,230,255}
+\definecolor{boxgray}{RGB}{100,100,100}
+\definecolor{bggray}{RGB}{245,245,245}
+\definecolor{noteyellow}{RGB}{255,255,220}
+\definecolor{notebg}{RGB}{255,255,220}
+
+% === tcolorbox styles ===
+\newtcolorbox{keybox}[1][]{colback=bgorange,colframe=boxorange,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{defbox}[1][]{colback=bgblue,colframe=boxblue,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{warnbox}[1][]{colback=bgred,colframe=boxred,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{formulabox}[1][]{colback=bggray,colframe=boxgray,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{infobox}[1][]{colback=bgpurple,colframe=boxpurple,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{notebox}[1][]{colback=noteyellow,colframe=boxorange,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+
+% === Text Labels (no emoji) ===
+\newcommand{\core}[1]{\textbf{\textcolor{boxred}{[核心] #1}}}
+\newcommand{\key}[1]{\textbf{\textcolor{boxorange}{[重点] #1}}}
+\newcommand{\nb}[1]{\textbf{\textcolor{boxblue}{[注意] #1}}}
+\newcommand{\correct}{\textbf{\textcolor{boxgreen}{[对]}}}
+\newcommand{\incorrect}{\textbf{\textcolor{boxred}{[错]}}}
+\newcommand{\exam}[1]{\textbf{\textcolor{boxpurple}{[考点] #1}}}
+\newcommand{\tip}[1]{\textcolor{boxgreen}{[提示] #1}}
+
+% === Headers (English only) ===
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Mock Exam B}
+\fancyhead[R]{FinTech Final Review}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% === Exam Header ===
+\begin{center}
+  {\LARGE \textbf{《金融科技》期末模拟试卷（B卷）}}\\[0.3cm]
+  {\large \textbf{核心技术专题卷：云计算与人工智能}}\\[0.35cm]
+  {\normalsize 考试形式：闭卷 \qquad 满分：100分 \qquad 建议时长：120分钟}\\[0.35cm]
+  \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    \textbf{题号} & \textbf{一、单选题} & \textbf{二、简答题} & \textbf{三、判断题} & \textbf{四、综合题} & \textbf{总分} \\
+    \hline
+    \textbf{满分} & 15 & 30 & 30 & 25 & 100 \\
+    \hline
+    \textbf{得分} & \qquad & \qquad & \qquad & \qquad & \qquad \\
+    \hline
+  \end{tabular}
+\end{center}
+
+\vspace{0.2cm}
+\begin{notebox}[考生答题须知]
+\begin{enumerate}[nosep,leftmargin=1.5em]
+  \item 本试卷为\textbf{闭卷考试}，严禁携带任何教材、笔记或电子设备作答。
+  \item \textbf{单项选择题}请仔细审题，切忌凭记忆盲选，将唯一正确选项字母填入题干括号内。
+  \item \textbf{简答题}不得仅写一句话概括，必须分点清晰阐述基本概念与原理，并结合金融科技真实案例适当展开。
+  \item \textbf{判断题}必须\textbf{先明确表态（对或错）再阐述理由}；未表态或无理由最多得一半分，蒙对不给分。
+  \item \textbf{开放性综合题}请紧密结合案例材料与课程核心技术及伦理监管思想分问作答，条理清晰、言之成理。
+\end{enumerate}
+\end{notebox}
+
+% ============================================================
+\section*{一、单项选择题（共5小题，每小题3分，共15分）}
+% ============================================================
+
+% D:easy
+\noindent\textbf{1.} 某区域性商业银行计划上线一套全新的移动信贷审批应用，该行研发团队希望只专注于编写信贷风控业务代码和管理应用数据，而将底层服务器、操作系统、运行环境、数据库及中间件的部署与维护全部交由云服务商托管。下列云计算服务模式及典型代表中，最契合该行需求的是（\hspace{1.2cm}）。
+\begin{enumerate}[label=\Alph*.,nosep,leftmargin=2em]
+  \item IaaS（基础设施即服务），如 Amazon EC2
+  \item PaaS（平台即服务），如 Google App Engine
+  \item SaaS（软件即服务），如 Salesforce CRM
+  \item 边缘计算（Edge Computing），如本地终端传感器节点
+\end{enumerate}
+\vspace{0.4cm}
+
+% D:easy
+\noindent\textbf{2.} 按智能程度（Level）划分，人工智能可分为弱人工智能（ANI）、强人工智能（AGI）与超人工智能（ASI）。下列关于三类人工智能的判断与实例匹配中，\textbf{正确}的是（\hspace{1.2cm}）。
+\begin{enumerate}[label=\Alph*.,nosep,leftmargin=2em]
+  \item 战胜围棋世界冠军李世石的 AlphaGo 具备跨领域泛化能力，属于强人工智能（AGI）
+  \item 银行日常使用的智能语音客服与人脸识别系统，属于已经实现并广泛应用的弱人工智能（ANI）
+  \item 强人工智能（AGI）已在自动驾驶与量化交易领域全面商业化落地，不再面临核心技术瓶颈
+  \item 超人工智能（ASI）仅指算力与运算速度超越人类，不涉及科学创新、社交技能与创造性思维
+\end{enumerate}
+\vspace{0.4cm}
+
+% D:medium
+\noindent\textbf{3.} 某银行信用卡中心希望利用海量\textbf{未标记}的历史消费流水数据，自动发现不同客群的消费偏好以实现精准客户分群（聚类），并对高维用户特征进行压缩降维。该业务场景最适合采用的机器学习类型及对应算法是（\hspace{1.2cm}）。
+\begin{enumerate}[label=\Alph*.,nosep,leftmargin=2em]
+  \item 监督学习 —— 逻辑回归、支持向量机（SVM）
+  \item 无监督学习 —— K-means 聚类、主成分分析（PCA）
+  \item 半监督学习 —— 线性回归、随机森林
+  \item 强化学习 —— 决策树、分层聚类
+\end{enumerate}
+\vspace{0.4cm}
+
+% D:medium
+\noindent\textbf{4.} 在云计算的底层核心技术体系中，下列关于各项技术定位与作用的表述，\textbf{不正确}的是（\hspace{1.2cm}）。
+\begin{enumerate}[label=\Alph*.,nosep,leftmargin=2em]
+  \item 虚拟化技术通过软件模拟硬件功能，使单台物理主机可运行多个相互隔离的虚拟机，是实现云计算的关键
+  \item 面向服务的架构（SOA）强调“一切皆服务”，具备自治、可重用与松耦合特征，微服务正是由 SOA 演进衍生而来
+  \item Kubernetes（K8s）是一种底层物理虚拟化芯片，而 Docker 主要用于公有云之间的跨区域电费结算
+  \item NIST 提出的快速弹性伸缩（Rapid Elasticity）特征允许系统按负载波动自动增减计算资源，有效应对交易峰值
+\end{enumerate}
+\vspace{0.4cm}
+
+% D:hard
+\noindent\textbf{5.} 关于人工神经网络的工作机制以及云计算与人工智能的前沿演进趋势，下列说法\textbf{全部正确}的一组是（\hspace{1.2cm}）。
+\begin{itemize}[nosep,leftmargin=2em]
+  \item[①] 神经网络由输入层、隐藏层和输出层构成，其中激活函数（如 ReLU、sigmoid）的作用是引入非线性以学习复杂模式；
+  \item[②] 反向传播（Backpropagation）通过计算损失函数对权重的梯度，沿梯度反方向调整权重与偏置以降低误差；
+  \item[③] 模型即服务（MaaS）是 AIaaS 的子集，随着大模型爆发正推动云计算从“卖算力”向“卖智能服务”升级；
+  \item[④] 量子计算与 AI 结合（Quantum AI）以及具身智能（Embodied AI）属于人工智能的重要未来发展趋势。
+\end{itemize}
+\begin{enumerate}[label=\Alph*.,nosep,leftmargin=2em]
+  \item 仅 ①②
+  \item 仅 ①②③
+  \item 仅 ②③④
+  \item ①②③④
+\end{enumerate}
+\vspace{0.4cm}
+
+% ============================================================
+\section*{二、简答题（共3小题，每小题10分，共30分）}
+% ============================================================
+
+% D:easy
+\noindent\textbf{6.} \textbf{【考点提示：云计算的基本原理、五大部署模式与金融云行业案例】}\\
+请简述云计算的核心定义与基本原理（如按需获取算力、资源池化、弹性伸缩等），说明云计算五种部署模式（公有云、私有云、社区云、混合云、专属云）的主要特点，并结合至少两个金融云真实案例（如工商银行金融云、中信百信银行、富途证券、众安保险或银联云）说明不同部署模式在金融业中的落地价值。（10分）
+\vspace{3.8cm}
+
+% D:medium
+\noindent\textbf{7.} \textbf{【考点提示：人工智能五大核心关键技术与人类能力类比及金融应用】}\\
+人工智能包含多项支撑其模仿并扩展人类智能的关键技术。请列举课程重点强调的\textbf{五大核心关键技术}，将每项技术与人类的对应能力进行一对一类比，并结合银行、证券或保险领域的具体应用场景（如智能风控、智能投顾、车险定损、知识图谱反欺诈等）展开说明。（10分）
+\vspace{3.8cm}
+
+% D:medium
+\noindent\textbf{8.} \textbf{【考点提示：人工神经网络三层结构、工作闭环与深度学习特征及局限】}\\
+请简述人工神经网络的三层基本结构（输入层、隐藏层、输出层）及其核心工作流程（含权重、激活函数、前向传播、损失函数与反向传播），并对比说明深度学习作为机器学习子集的突出优势与在金融应用中的主要局限性（可结合 FICO 信用评估、智能投研或车险图像定损等案例展开）。（10分）
+\vspace{3.8cm}
+
+% ============================================================
+\section*{三、判断题（共3小题，每小题10分，共30分）}
+% ============================================================
+\noindent\textit{答题要求：请先在句首明确写出“对”或“错”，再分条阐述充分理由；未明确表态或未给理由最多得一半分，蒙对不给分。}
+
+\vspace{0.3cm}
+
+% D:easy
+\noindent\textbf{9.} \textbf{【考点提示：云计算权威机构定义与“东数西算”战略归属辨析】}\\
+“‘东数西算’是我国科技部在《中国云科技发展“十二五”专项规划》中正式提出的云计算官方定义，二者在内涵与制定机构上完全等同。”（10分）
+\vspace{3.5cm}
+
+% D:easy
+\noindent\textbf{10.} \textbf{【考点提示：人工智能自1950年代以来的发展阶段、三次浪潮与两次“AI冬天”】}\\
+“自 1956 年达特茅斯会议提出人工智能概念以来，人工智能技术始终保持直线上升、平稳加速的发展态势，从未出现过研究低谷或技术瓶颈。”（10分）
+\vspace{3.5cm}
+
+% D:medium
+\noindent\textbf{11.} \textbf{【考点提示：机器学习分类核心差异与人工智能终极目标辨析】}\\
+“机器学习中的有监督学习、无监督学习和半监督学习的根本区别在于算法是否需要输入数据；同时，人工智能的设计初衷仅仅是模仿人类既有智能，并不会以超越人类智能为终极追求。”（10分）
+\vspace{3.5cm}
+
+% ============================================================
+\newpage
+\section*{四、开放性综合题（共1小题，共25分）}
+% ============================================================
+
+% D:hard
+\begin{infobox}[案例材料：2026年华信银行金融云架构升级与大模型智能风控治理实践]
+2026年初，在国家推进“人工智能+”行动及《2026人工智能安全治理框架3.0版》落地的背景下，国内某股份制商业银行（简称“华信银行”）正式启动“云智融合”战略升级，以提升普惠金融效率与智能化风控水平。
+
+在算力架构方面，华信银行告别“将所有鸡蛋放在一个篮子里”的传统单体核心系统，构建“混合云 + 专属金融云”双活底座：核心账务、客户授信主数据及监管报送模块部署于自建私有云与物理隔离的金融专属云，落实“两地三中心”秒级灾备切换与全栈自主可控；手机银行高并发获客、大促营销及开放银行 API 则部署在公有云上，借助 Docker 容器与 Kubernetes（K8s）编排实现秒级弹性伸缩，并通过 MaaS（模型即服务）平台统一纳管多家基础大模型算力。
+
+在智能应用方面，该行依托云端底座融合知识图谱（挖掘企业股权与担保网络）、深度学习反欺诈模型与生成式大语言模型，上线“智能信贷风控与投研助手”。但在 2026 年一季度试运行中暴露出三大痛点：一是大模型生成授信尽调报告与研报时多次出现“AI 幻觉”，编造不存在的监管处罚记录与财务指标，险些导致优质科创小微企业被误拒贷；二是深度学习风控模型呈现“算法黑箱”，对部分新市民与女性创业者给出偏高风险评分却无法合理解释，引发算法歧视质疑；三是个别员工私自将未脱敏客户财报与征信信息粘贴至外部公有云通用大模型接口，触发严重的数据隐私泄露与合规预警。
+\end{infobox}
+
+\vspace{0.2cm}
+\noindent\textbf{12.} 请结合上述案例材料以及《金融科技》课程中云计算、人工智能与伦理监管相关知识，回答以下三个问题（共25分）：
+
+\vspace{0.2cm}
+\noindent\textbf{（1）} 结合云计算的部署模式（私有云、公有云、混合云、专属云）与核心技术（容器与 K8s、资源池化、弹性伸缩、MaaS），分析华信银行采用“混合云 + 专属金融云 + MaaS”架构相比传统单体架构的核心优势与金融合规考量。（8分）
+\vspace{3.5cm}
+
+\noindent\textbf{（2）} 从人工智能关键技术（机器学习、知识图谱、NLP/大模型）以及神经网络/深度学习特征的角度，剖析华信银行试运行中暴露出的“AI 幻觉”“算法黑箱与歧视”及“数据隐私泄露”三大风险的技术成因与经济金融危害。（8分）
+\vspace{3.5cm}
+
+\noindent\textbf{（3）} 结合课程强调的技术“双刃剑”属性、伦理治理与监管科技（RegTech）理念，为华信银行设计一套兼顾技术创新与合规安全的综合治理方案（请从技术防线、组织流程与外部监管协同三个维度展开）。（9分）
+\vspace{3.5cm}
+
+% ============================================================
+\newpage
+\section*{草稿区}
+\mbox{}
+
+\end{document}
